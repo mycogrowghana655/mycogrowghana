@@ -18,6 +18,7 @@ nav{display:flex;gap:18px;flex-wrap:wrap}
 nav a{color:white;text-decoration:none;font-size:14px}
 nav a:hover{color:var(--gold)}
 button,.btn{cursor:pointer;font-weight:bold;border:0;border-radius:6px;padding:12px 17px}
+button:disabled{opacity:.55;cursor:not-allowed}
 .btn,.cart-button{background:var(--gold);color:#17271d}
 .cart-button{border-radius:25px}
 .small-btn{background:var(--green);color:white}
@@ -50,7 +51,6 @@ textarea{min-height:90px}
 .product p{color:var(--muted);font-size:13px;line-height:1.5;flex:1}
 .price{font-weight:900;color:#9b741c;font-size:20px;margin-bottom:13px}
 .invest{width:100%;background:var(--green);color:white}
-.photo-credit{font-size:10px;padding:0 16px 12px}
 .investment-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #e7eae5}
 .qty button{background:#e7eee8;padding:7px 11px}
 .total{font-size:22px;font-weight:900;text-align:right;color:var(--green);margin:20px 0}
@@ -69,15 +69,23 @@ textarea{min-height:90px}
 footer{background:var(--dark);color:#e9eee8;text-align:center;padding:30px 5%;line-height:1.7}
 footer strong{color:var(--gold)}
 small{color:var(--muted)}
+.checkout-balance{background:#f0f5ef;border-radius:9px;padding:17px;margin:15px 0}
+.checkout-balance strong{display:block;color:var(--green)}
+.checkout-balance span{display:block;font-size:25px;font-weight:900;margin-top:7px}
+.insufficient{background:#fff0ed;border-left:4px solid #c94b38;padding:15px;border-radius:6px;margin:15px 0;line-height:1.6}
 @media(max-width:600px){
-header{justify-content:center;text-align:center}nav{justify-content:center}
+header{justify-content:center;text-align:center}
+nav{justify-content:center}
 .hero{min-height:340px;padding:40px 6%}
 .form-grid{grid-template-columns:1fr}
 section{padding:35px 4%}
 .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.product img{height:145px}.product-info{padding:11px}
-.product h3{font-size:15px}.product p{font-size:12px}
-.price{font-size:17px}.invest{font-size:12px;padding:11px 5px}
+.product img{height:145px}
+.product-info{padding:11px}
+.product h3{font-size:15px}
+.product p{font-size:12px}
+.price{font-size:17px}
+.invest{font-size:12px;padding:11px 5px}
 }
 </style>
 </head>
@@ -86,11 +94,13 @@ section{padding:35px 4%}
 <header>
  <div class="brand">🍄 MYCOGROW GHANA</div>
  <nav>
-  <a href="#home">Home</a><a href="#products">Projects</a>
-  <a href="#account">Account</a><a href="#how">How to Invest</a>
+  <a href="#home">Home</a>
+  <a href="#products">Projects</a>
+  <a href="#account">Account</a>
+  <a href="#how">How to Invest</a>
   <a href="#contact">Contact</a>
  </nav>
- <button class="cart-button" onclick="document.getElementById('investments').scrollIntoView()">My Investments (<span id="investmentCount">0</span>)</button>
+ <button class="cart-button" onclick="goCheckout()">Checkout (<span id="investmentCount">0</span>)</button>
 </header>
 
 <div class="hero" id="home">
@@ -107,10 +117,14 @@ section{padding:35px 4%}
 
  <div class="panel" id="authPanel">
   <h3>Create Your Account / Sign In</h3>
-  <label>Full Name (new accounts)</label><input id="authName" placeholder="Enter your full name">
-  <label>Phone Number</label><input id="authPhone" type="tel" placeholder="Enter your phone number">
-  <label>Email Address</label><input id="authEmail" type="email" placeholder="Enter your email">
-  <label>Password</label><input id="authPassword" type="password" placeholder="Enter your password">
+  <label>Full Name (new accounts)</label>
+  <input id="authName" placeholder="Enter your full name">
+  <label>Phone Number</label>
+  <input id="authPhone" type="tel" placeholder="Enter your phone number">
+  <label>Email Address</label>
+  <input id="authEmail" type="email" placeholder="Enter your email">
+  <label>Password</label>
+  <input id="authPassword" type="password" placeholder="Enter your password">
   <div class="button-row">
    <button class="small-btn" onclick="signUp()">CREATE ACCOUNT</button>
    <button class="small-btn secondary" onclick="signIn()">SIGN IN</button>
@@ -121,8 +135,11 @@ section{padding:35px 4%}
  <div class="panel hidden" id="customerPanel">
   <h3>Welcome, <span id="welcomeName">Customer</span>!</h3>
   <p id="customerEmail"></p>
+
   <div class="button-row">
-   <button class="small-btn" onclick="refreshDashboard()">REFRESH DASHBOARD</button>
+   <button class="small-btn" onclick="goDeposit()">DEPOSIT</button>
+   <button class="small-btn" onclick="goWithdraw()">WITHDRAW</button>
+   <button class="small-btn secondary" onclick="refreshDashboard()">REFRESH DASHBOARD</button>
    <button class="small-btn secondary" onclick="signOut()">LOG OUT</button>
   </div>
 
@@ -133,23 +150,28 @@ section{padding:35px 4%}
    <div class="wallet-card"><strong>PENDING WITHDRAWALS</strong><span id="pendingWithdrawals">GH₵0.00</span></div>
   </div>
 
-  <div class="payment-box">
+  <div class="payment-box" id="depositArea">
    <h3>Deposit to Wallet</h3>
    <p>Send your deposit to the Vodafone Cash account below. Then submit your transaction reference. Your wallet is credited only after admin verification.</p>
    <strong>Account name: Joycelyn Obeng</strong>
    <div class="payment-number">0501101288</div>
-   <label>Deposit Amount (GH₵)</label><input id="depositAmount" type="number" min="1" step="0.01" placeholder="Enter amount">
-   <label>Vodafone Cash Transaction Reference</label><input id="depositReference" placeholder="Enter transaction reference">
+   <label>Deposit Amount (GH₵)</label>
+   <input id="depositAmount" type="number" min="1" step="0.01" placeholder="Enter amount">
+   <label>Vodafone Cash Transaction Reference</label>
+   <input id="depositReference" placeholder="Enter transaction reference">
    <button class="small-btn" onclick="submitDeposit()">SUBMIT DEPOSIT</button>
    <p id="depositStatus" class="status"></p>
   </div>
 
-  <div class="payment-box">
+  <div class="payment-box" id="withdrawArea">
    <h3>Request a Withdrawal</h3>
    <p>Withdrawal requests are reviewed by the MYCOGROW GHANA admin team.</p>
-   <label>Amount (GH₵)</label><input id="withdrawAmount" type="number" min="1" step="0.01" placeholder="Enter amount">
-   <label>Mobile Money Number</label><input id="withdrawPhone" type="tel" placeholder="Number to receive payment">
-   <label>Account Name</label><input id="withdrawName" placeholder="Mobile Money account name">
+   <label>Amount (GH₵)</label>
+   <input id="withdrawAmount" type="number" min="1" step="0.01" placeholder="Enter amount">
+   <label>Mobile Money Number</label>
+   <input id="withdrawPhone" type="tel" placeholder="Number to receive payment">
+   <label>Account Name</label>
+   <input id="withdrawName" placeholder="Mobile Money account name">
    <button class="small-btn" onclick="requestWithdrawal()">REQUEST WITHDRAWAL</button>
    <p id="withdrawStatus" class="status"></p>
   </div>
@@ -167,7 +189,7 @@ section{padding:35px 4%}
 
 <section id="products">
  <h2 class="section-title">Our Mushroom Projects</h2>
- <p class="section-sub">Choose a project and add it to your investment selection.</p>
+ <p class="section-sub">Choose a project and tap INVEST NOW to proceed to checkout.</p>
  <div class="filters">
   <button class="active" onclick="filterProducts('all',this)">All Projects</button>
   <button onclick="filterProducts('fresh',this)">Fresh Mushrooms</button>
@@ -178,22 +200,53 @@ section{padding:35px 4%}
  <div class="products" id="productGrid"></div>
 </section>
 
-<section class="investment-area" id="investments">
- <h2 class="section-title">My Investment Selection</h2>
- <p class="section-sub">Investments are deducted from your wallet when submitted successfully.</p>
+<section class="investment-area" id="checkout">
+ <h2 class="section-title">Investment Checkout</h2>
+ <p class="section-sub">Review your selected projects, check your wallet balance and submit your investment.</p>
+
  <div class="investment-box">
+  <h3>Your Selected Projects</h3>
   <div id="investmentItems">Your investment selection is empty.</div>
-  <div class="total">Estimated Selection: <span id="investmentTotal">GH₵0.00</span></div>
+
+  <div class="total">Total Cost: <span id="investmentTotal">GH₵0.00</span></div>
+
+  <div class="checkout-balance">
+   <strong>YOUR AVAILABLE WALLET BALANCE</strong>
+   <span id="checkoutBalance">GH₵0.00</span>
+   <small id="checkoutBalanceStatus">Sign in to check your wallet balance.</small>
+  </div>
+
+  <div id="insufficientBalanceBox" class="insufficient hidden">
+   <strong>Insufficient wallet balance!</strong>
+   <p id="insufficientMessage">You don't have enough balance to perform this investment. Please deposit funds into your wallet.</p>
+   <button class="small-btn" onclick="goDeposit()">GO TO DEPOSIT PAGE</button>
+  </div>
+
   <h3>Applicant Details</h3>
   <div class="form-grid">
-   <div><label>Full Name</label><input id="customerName" placeholder="Enter your full name"></div>
-   <div><label>Phone Number</label><input id="customerPhone" type="tel" placeholder="Enter your phone number"></div>
+   <div>
+    <label>Full Name</label>
+    <input id="customerName" placeholder="Enter your full name">
+   </div>
+   <div>
+    <label>Phone Number</label>
+    <input id="customerPhone" type="tel" placeholder="Enter your phone number">
+   </div>
   </div>
-  <label>Location</label><input id="customerLocation" placeholder="Enter your town or location">
-  <label>Additional Information</label><textarea id="customerNote" placeholder="Additional information"></textarea>
-  <div class="notice"><strong>Important:</strong> Your wallet will be charged when an investment application is successfully submitted. Applications are subject to admin review. If an investment is rejected, the amount will be returned to your wallet. Returns are not guaranteed.</div>
-  <button class="btn" style="width:100%" id="submitInvestmentButton" onclick="submitInvestment()">INVEST FROM MY WALLET</button>
+
+  <label>Location</label>
+  <input id="customerLocation" placeholder="Enter your town or location">
+
+  <label>Additional Information</label>
+  <textarea id="customerNote" placeholder="Additional information"></textarea>
+
+  <div class="notice">
+   <strong>Important:</strong> Your wallet will be charged when an investment application is successfully submitted. Applications are subject to admin review. If an investment is rejected, the amount will be returned to your wallet. Returns are not guaranteed.
+  </div>
+
+  <button class="btn" style="width:100%" id="submitInvestmentButton" onclick="submitInvestment()">CONFIRM AND INVEST</button>
   <p id="applicationStatus" class="status"></p>
+  <button class="small-btn secondary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">CONTINUE SHOPPING</button>
  </div>
 </section>
 
@@ -204,7 +257,7 @@ section{padding:35px 4%}
   <div class="step"><strong>1. Create an Account</strong>Register or sign in.</div>
   <div class="step"><strong>2. Deposit Funds</strong>Send Vodafone Cash and submit your reference.</div>
   <div class="step"><strong>3. Admin Verification</strong>Wait for your deposit to be verified.</div>
-  <div class="step"><strong>4. Select a Project</strong>Choose an investment within your wallet balance.</div>
+  <div class="step"><strong>4. Checkout</strong>Select a project and check your wallet balance.</div>
   <div class="step"><strong>5. Admin Review</strong>Track your application in your account.</div>
  </div>
 </section>
@@ -226,8 +279,6 @@ section{padding:35px 4%}
 
 <script>
 const SUPABASE_URL="https://rpzaszzznbrkjzaaqlel.supabase.co";
-
-/* Corrected publishable key: capital QQ */
 const SUPABASE_KEY="sb_publishable_avNAOq_QQ3-L9Pznbr7gfQ_W4ZXlX2g";
 
 if(!window.supabase) alert("Supabase library failed to load. Please refresh the page.");
@@ -254,11 +305,52 @@ const products=[
 let investments={};
 let currentUser=null;
 let busy=false;
+let currentBalance=null;
 
 function money(v){return "GH₵"+Number(v||0).toFixed(2)}
 function msg(id,text){document.getElementById(id).textContent=text}
 function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function getTotal(){
+ return Object.entries(investments).reduce((sum,[id,qty])=>{
+  const p=products.find(x=>x.id===Number(id));
+  return sum+(p?p.price*Number(qty):0);
+ },0);
+}
+function goCheckout(){
+ if(!Object.keys(investments).length){
+  document.getElementById("products").scrollIntoView({behavior:"smooth"});
+  msg("applicationStatus","Please select a project first.");
+  return;
+ }
+ renderInvestments();
+ document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
+ checkCheckoutBalance();
+}
+function goDeposit(){
+ if(!currentUser){
+  document.getElementById("account").scrollIntoView({behavior:"smooth"});
+  msg("authStatus","Please sign in before making a deposit.");
+  return;
+ }
+ document.getElementById("account").scrollIntoView({behavior:"smooth"});
+ setTimeout(()=>{
+  document.getElementById("depositArea").scrollIntoView({behavior:"smooth",block:"center"});
+  document.getElementById("depositAmount").focus();
+ },350);
+}
+function goWithdraw(){
+ if(!currentUser){
+  document.getElementById("account").scrollIntoView({behavior:"smooth"});
+  msg("authStatus","Please sign in before requesting a withdrawal.");
+  return;
+ }
+ document.getElementById("account").scrollIntoView({behavior:"smooth"});
+ setTimeout(()=>{
+  document.getElementById("withdrawArea").scrollIntoView({behavior:"smooth",block:"center"});
+  document.getElementById("withdrawAmount").focus();
+ },350);
 }
 
 async function signUp(){
@@ -294,23 +386,34 @@ function updateAccountView(){
  const auth=document.getElementById("authPanel");
  const panel=document.getElementById("customerPanel");
  if(currentUser){
-  auth.classList.add("hidden");panel.classList.remove("hidden");
+  auth.classList.add("hidden");
+  panel.classList.remove("hidden");
   document.getElementById("welcomeName").textContent=currentUser.user_metadata?.full_name||currentUser.email||"Customer";
   document.getElementById("customerEmail").textContent=currentUser.email||"";
   if(!document.getElementById("customerName").value)document.getElementById("customerName").value=currentUser.user_metadata?.full_name||"";
   if(!document.getElementById("customerPhone").value)document.getElementById("customerPhone").value=currentUser.user_metadata?.phone||"";
  }else{
-  auth.classList.remove("hidden");panel.classList.add("hidden");
+  auth.classList.remove("hidden");
+  panel.classList.add("hidden");
  }
 }
 
-/* WALLET BALANCE AND HISTORY */
+/* WALLET */
 async function loadWallet(){
- if(!currentUser)return;
+ if(!currentUser)return null;
  const {data:wallet,error}=await db.from("wallets").select("balance").eq("user_id",currentUser.id).maybeSingle();
- if(error){msg("walletBalance","Unavailable");console.error(error);return}
- msg("walletBalance",money(wallet?.balance||0));
-
+ if(error){
+  currentBalance=null;
+  msg("walletBalance","Unavailable");
+  msg("checkoutBalance","Unavailable");
+  msg("checkoutBalanceStatus","Could not verify your wallet balance.");
+  console.error(error);
+  return null;
+ }
+ currentBalance=Number(wallet?.balance||0);
+ msg("walletBalance",money(currentBalance));
+ msg("checkoutBalance",money(currentBalance));
+ msg("checkoutBalanceStatus","Your latest available wallet balance.");
  const [{data:deposits,error:de},{data:withdrawals,error:we}]=await Promise.all([
   db.from("wallet_deposits").select("amount,status").eq("user_id",currentUser.id),
   db.from("wallet_withdrawals").select("amount,status").eq("user_id",currentUser.id)
@@ -321,8 +424,32 @@ async function loadWallet(){
  if(we){console.error(we);msg("pendingWithdrawals","Unavailable")}else{
   msg("pendingWithdrawals",money((withdrawals||[]).filter(x=>x.status==="pending").reduce((s,x)=>s+Number(x.amount),0)));
  }
+ return currentBalance;
 }
 
+async function checkCheckoutBalance(){
+ const total=getTotal();
+ const warning=document.getElementById("insufficientBalanceBox");
+ warning.classList.add("hidden");
+ if(!currentUser){
+  msg("checkoutBalanceStatus","Sign in to check your wallet balance.");
+  return;
+ }
+ msg("checkoutBalanceStatus","Checking your latest wallet balance...");
+ const balance=await loadWallet();
+ if(balance===null){
+  msg("checkoutBalanceStatus","Wallet balance could not be checked. Please refresh and try again.");
+  return;
+ }
+ if(total>balance){
+  msg("insufficientMessage","Your selected projects cost "+money(total)+", but your available balance is "+money(balance)+". You don't have enough balance to perform this investment. Please deposit funds into your wallet.");
+  warning.classList.remove("hidden");
+ }else{
+  msg("checkoutBalanceStatus","Your wallet has enough balance for this selection.");
+ }
+}
+
+/* DEPOSIT */
 async function submitDeposit(){
  if(!currentUser){msg("depositStatus","Please sign in first.");return}
  const amount=Number(document.getElementById("depositAmount").value);
@@ -341,6 +468,7 @@ async function submitDeposit(){
  await refreshDashboard();
 }
 
+/* WITHDRAWAL */
 async function requestWithdrawal(){
  if(!currentUser){msg("withdrawStatus","Please sign in first.");return}
  const amount=Number(document.getElementById("withdrawAmount").value);
@@ -359,9 +487,13 @@ async function requestWithdrawal(){
  await refreshDashboard();
 }
 
-/* INVESTMENT */
+/* INVESTMENT CHECKOUT */
 async function submitInvestment(){
- if(!currentUser){msg("applicationStatus","Please sign in before investing.");document.getElementById("account").scrollIntoView({behavior:"smooth"});return}
+ if(!currentUser){
+  msg("applicationStatus","Please sign in before investing.");
+  document.getElementById("account").scrollIntoView({behavior:"smooth"});
+  return;
+ }
  const entries=Object.entries(investments);
  if(!entries.length){msg("applicationStatus","Select at least one project.");return}
  const phone=document.getElementById("customerPhone").value.trim();
@@ -370,18 +502,40 @@ async function submitInvestment(){
  const note=document.getElementById("customerNote").value.trim();
  if(!name||!phone||!location){msg("applicationStatus","Enter your full name, phone number and location.");return}
  if(busy)return;
+
  busy=true;
  const button=document.getElementById("submitInvestmentButton");
- button.disabled=true;button.textContent="SUBMITTING...";
- msg("applicationStatus","Checking your selected projects and wallet balance...");
+ button.disabled=true;
+ button.textContent="CHECKING WALLET...";
+ msg("applicationStatus","Checking your wallet balance...");
+ document.getElementById("insufficientBalanceBox").classList.add("hidden");
 
  try{
-  const selected=entries.map(([id,quantity])=>({product:products.find(p=>p.id===Number(id)),quantity:Number(quantity)}));
+  const balance=await loadWallet();
+  if(balance===null)throw new Error("We could not verify your wallet balance. Please refresh and try again.");
+
+  const total=getTotal();
+  if(balance<total){
+   msg("insufficientMessage","Your selected projects cost "+money(total)+", but your available balance is "+money(balance)+". You don't have enough balance to perform this investment. Please deposit funds into your wallet.");
+   document.getElementById("insufficientBalanceBox").classList.remove("hidden");
+   msg("applicationStatus","Investment not submitted. Please deposit enough funds first.");
+   return;
+  }
+
+  button.textContent="SUBMITTING INVESTMENT...";
+
+  const selected=entries.map(([id,quantity])=>({
+   product:products.find(p=>p.id===Number(id)),
+   quantity:Number(quantity)
+  }));
+
   const names=selected.map(x=>x.product.name);
   const {data:projects,error:projectError}=await db.from("projects").select("id,name,minimum_amount,is_open").in("name",names);
   if(projectError)throw projectError;
+
   const projectMap={};
   (projects||[]).forEach(p=>projectMap[p.name]=p);
+
   const missing=selected.filter(x=>!projectMap[x.product.name]||!projectMap[x.product.name].is_open);
   if(missing.length)throw new Error("A selected project is unavailable: "+missing.map(x=>x.product.name).join(", "));
 
@@ -390,28 +544,51 @@ async function submitInvestment(){
    quantity:x.quantity
   }));
 
+  /*
+    The Supabase RPC must perform its own balance check and
+    deduction atomically. The browser check above is only an
+    early warning and does not replace the database check.
+  */
   const {data,error}=await db.rpc("submit_wallet_investments",{
    p_items:items,
    p_applicant_phone:phone,
    p_applicant_location:location,
    p_additional_information:"Applicant: "+name+". "+(note||"No additional information.")
   });
-  if(error)throw error;
+
+  if(error){
+   const errorText=error.message||"";
+   if(/insufficient|balance|not enough/i.test(errorText)){
+    const freshBalance=await loadWallet();
+    msg("insufficientMessage","Your wallet does not have enough available balance for this investment. Current balance: "+money(freshBalance||0)+". Please deposit funds and try again.");
+    document.getElementById("insufficientBalanceBox").classList.remove("hidden");
+    msg("applicationStatus","Investment not submitted. Please deposit funds first.");
+    return;
+   }
+   throw error;
+  }
+
   if(data?.success===false)throw new Error(data.message||"Investment could not be submitted.");
 
   msg("applicationStatus","Investment application submitted successfully. Amount deducted: "+money(data?.total_deducted)+". Remaining wallet balance: "+money(data?.remaining_balance)+". Your application is awaiting admin review.");
-  investments={};renderInvestments();
+
+  investments={};
+  renderInvestments();
   document.getElementById("customerNote").value="";
   document.getElementById("customerLocation").value="";
   await refreshDashboard();
+  await checkCheckoutBalance();
+
  }catch(error){
   msg("applicationStatus","Investment was not submitted: "+(error.message||"Please try again."));
  }finally{
-  busy=false;button.disabled=false;button.textContent="INVEST FROM MY WALLET";
+  busy=false;
+  button.disabled=false;
+  button.textContent="CONFIRM AND INVEST";
  }
 }
 
-/* DASHBOARD */
+/* NOTIFICATIONS */
 async function loadNotifications(){
  if(!currentUser)return;
  const box=document.getElementById("myNotifications");
@@ -429,7 +606,9 @@ async function loadNotifications(){
   const d=document.createElement("small");d.textContent=n.created_at?new Date(n.created_at).toLocaleString():"";
   card.append(h,p,d);
   if(!n.is_read){
-   const b=document.createElement("button");b.className="small-btn secondary";b.textContent="MARK AS READ";
+   const b=document.createElement("button");
+   b.className="small-btn secondary";
+   b.textContent="MARK AS READ";
    b.onclick=async()=>{
     b.disabled=true;
     const {error}=await db.from("notification_logs").update({is_read:true}).eq("id",n.id).eq("user_id",currentUser.id);
@@ -450,12 +629,15 @@ async function loadTransactions(){
  if(!data?.length){box.textContent="No wallet transactions yet.";return}
  box.innerHTML="";
  data.forEach(t=>{
-  const card=document.createElement("div");card.className="application-card";
-  const title=document.createElement("strong");title.textContent=(t.transaction_type||"Transaction").replaceAll("_"," ").toUpperCase();
+  const card=document.createElement("div");
+  card.className="application-card";
+  const title=document.createElement("strong");
+  title.textContent=(t.transaction_type||"Transaction").replaceAll("_"," ").toUpperCase();
   const amount=document.createElement("p");amount.textContent=money(t.amount);
   const desc=document.createElement("p");desc.textContent=t.description||"";
   const date=document.createElement("small");date.textContent=t.created_at?new Date(t.created_at).toLocaleString():"";
-  card.append(title,amount,desc,date);box.appendChild(card);
+  card.append(title,amount,desc,date);
+  box.appendChild(card);
  });
 }
 
@@ -471,12 +653,14 @@ async function loadApplications(){
  const names={};(projects||[]).forEach(p=>names[p.id]=p.name);
  box.innerHTML="";
  apps.forEach(a=>{
-  const card=document.createElement("div");card.className="application-card";
+  const card=document.createElement("div");
+  card.className="application-card";
   const h=document.createElement("strong");h.textContent=names[a.project_id]||"Mushroom project";
   const p=document.createElement("p");p.textContent="Quantity: "+a.quantity+" | Amount: "+money(a.amount);
   const s=document.createElement("p");s.textContent="Status: "+(a.status||"submitted").replaceAll("_"," ");
   const d=document.createElement("small");d.textContent=a.created_at?new Date(a.created_at).toLocaleString():"";
-  card.append(h,p,s,d);box.appendChild(card);
+  card.append(h,p,s,d);
+  box.appendChild(card);
  });
 }
 
@@ -485,19 +669,33 @@ async function refreshDashboard(){
  await Promise.all([loadWallet(),loadNotifications(),loadTransactions(),loadApplications()]);
 }
 
-/* PRODUCTS AND SELECTION */
+/* PRODUCTS */
 function renderProducts(list=products){
- const grid=document.getElementById("productGrid");grid.innerHTML="";
+ const grid=document.getElementById("productGrid");
+ grid.innerHTML="";
  list.forEach(p=>{
-  const card=document.createElement("article");card.className="product";
-  const img=document.createElement("img");img.src=p.img;img.alt=p.name;img.loading="lazy";
-  img.onerror=function(){this.onerror=null;this.src="https://commons.wikimedia.org/wiki/Special:FilePath/Oyster_mushroom.jpg?width=900"};
-  const info=document.createElement("div");info.className="product-info";
+  const card=document.createElement("article");
+  card.className="product";
+  const img=document.createElement("img");
+  img.src=p.img;
+  img.alt=p.name;
+  img.loading="lazy";
+  img.onerror=function(){
+   this.onerror=null;
+   this.src="https://commons.wikimedia.org/wiki/Special:FilePath/Oyster_mushroom.jpg?width=900";
+  };
+  const info=document.createElement("div");
+  info.className="product-info";
   const h=document.createElement("h3");h.textContent=p.name;
   const desc=document.createElement("p");desc.textContent=p.desc;
   const price=document.createElement("div");price.className="price";price.textContent=money(p.price);
-  const b=document.createElement("button");b.className="invest";b.textContent="INVEST NOW";b.onclick=()=>addInvestment(p.id);
-  info.append(h,desc,price,b);card.append(img,info);grid.appendChild(card);
+  const b=document.createElement("button");
+  b.className="invest";
+  b.textContent="INVEST NOW";
+  b.onclick=()=>addInvestment(p.id);
+  info.append(h,desc,price,b);
+  card.append(img,info);
+  grid.appendChild(card);
  });
 }
 
@@ -507,46 +705,66 @@ function filterProducts(category,button){
  renderProducts(category==="all"?products:products.filter(p=>p.cat===category));
 }
 
+/* ADD PROJECT AND GO TO CHECKOUT */
 function addInvestment(id){
  investments[id]=(investments[id]||0)+1;
  renderInvestments();
- document.getElementById("investments").scrollIntoView({behavior:"smooth"});
+ document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
+ checkCheckoutBalance();
 }
 
 function changeInvestment(id,amount){
  investments[id]=(investments[id]||0)+amount;
  if(investments[id]<=0)delete investments[id];
  renderInvestments();
+ checkCheckoutBalance();
 }
 
 function renderInvestments(){
  const area=document.getElementById("investmentItems");
  const entries=Object.entries(investments);
- let total=0,count=0;
- if(!entries.length){area.textContent="Your investment selection is empty. Tap INVEST NOW on a project to select it."}
- else{
+ let count=0;
+ if(!entries.length){
+  area.textContent="Your investment selection is empty. Tap INVEST NOW on a project to select it.";
+ }else{
   area.innerHTML="";
   entries.forEach(([id,qty])=>{
    const p=products.find(x=>x.id===Number(id));
-   const subtotal=p.price*qty;total+=subtotal;count+=qty;
-   const row=document.createElement("div");row.className="investment-row";
+   if(!p)return;
+   const subtotal=p.price*qty;
+   count+=qty;
+   const row=document.createElement("div");
+   row.className="investment-row";
    const details=document.createElement("div");
    const strong=document.createElement("strong");strong.textContent=p.name;
    const small=document.createElement("small");small.textContent=money(p.price)+" each · "+money(subtotal);
    details.append(strong,document.createElement("br"),small);
-   const controls=document.createElement("div");controls.className="qty";
-   const minus=document.createElement("button");minus.textContent="−";minus.onclick=()=>changeInvestment(p.id,-1);
-   const number=document.createElement("strong");number.style.padding="0 7px";number.textContent=qty;
-   const plus=document.createElement("button");plus.textContent="+";plus.onclick=()=>changeInvestment(p.id,1);
-   controls.append(minus,number,plus);row.append(details,controls);area.appendChild(row);
+   const controls=document.createElement("div");
+   controls.className="qty";
+   const minus=document.createElement("button");
+   minus.textContent="−";
+   minus.onclick=()=>changeInvestment(p.id,-1);
+   const number=document.createElement("strong");
+   number.style.padding="0 7px";
+   number.textContent=qty;
+   const plus=document.createElement("button");
+   plus.textContent="+";
+   plus.onclick=()=>changeInvestment(p.id,1);
+   controls.append(minus,number,plus);
+   row.append(details,controls);
+   area.appendChild(row);
   });
  }
- msg("investmentTotal",money(total));msg("investmentCount",count);
+ msg("investmentTotal",money(getTotal()));
+ msg("investmentCount",count);
+ const warning=document.getElementById("insufficientBalanceBox");
+ if(!entries.length)warning.classList.add("hidden");
 }
 
 /* STARTUP */
 document.getElementById("year").textContent=new Date().getFullYear();
-renderProducts();renderInvestments();
+renderProducts();
+renderInvestments();
 
 db.auth.getSession().then(({data,error})=>{
  if(error)msg("authStatus",error.message);
@@ -558,11 +776,18 @@ db.auth.getSession().then(({data,error})=>{
 db.auth.onAuthStateChange((_event,session)=>{
  currentUser=session?.user||null;
  updateAccountView();
- if(currentUser)setTimeout(refreshDashboard,0);
- else{
+ if(currentUser){
+  setTimeout(()=>{
+   refreshDashboard();
+   checkCheckoutBalance();
+  },0);
+ }else{
+  currentBalance=null;
   ["myNotifications","myTransactions","myApplications"].forEach(id=>msg(id,""));
   msg("unreadCount","");
   msg("walletBalance","GH₵0.00");
+  msg("checkoutBalance","GH₵0.00");
+  msg("checkoutBalanceStatus","Sign in to check your wallet balance.");
   msg("pendingDeposits","GH₵0.00");
   msg("pendingWithdrawals","GH₵0.00");
  }
