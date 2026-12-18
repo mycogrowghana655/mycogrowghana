@@ -4,320 +4,287 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#123b29">
-<title>MYCOGROW GHANA | Mushroom Farming</title>
-
+<meta name="theme-color" content="#123b2b">
+<title>MYCOGROW GHANA | Fresh Mushrooms</title>
 <style>
-:root {
-  --green:#123b29;
-  --dark:#092419;
-  --gold:#d6ad55;
-  --cream:#f7f6ef;
-  --white:#fff;
-  --muted:#68776d;
-}
-* {box-sizing:border-box;margin:0;padding:0}
-html {scroll-behavior:smooth}
-body {
-  font-family:Arial, sans-serif;
-  background:var(--cream);
-  color:#17251c;
-  line-height:1.6;
-}
-header {
-  background:var(--green);
-  color:white;
-  padding:15px 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  flex-wrap:wrap;
-}
-.logo {
-  font-size:21px;
-  font-weight:900;
-  color:var(--gold);
-}
-nav {display:flex;gap:19px;flex-wrap:wrap}
-nav a {
-  color:white;
-  text-decoration:none;
-  font-size:13px;
-}
-nav a:hover {color:var(--gold)}
-.hero {
-  min-height:440px;
-  padding:75px 7%;
-  display:flex;
-  align-items:center;
-  background:
-  linear-gradient(90deg,rgba(5,30,18,.94),rgba(5,30,18,.55)),
-  url('https://images.unsplash.com/photo-1504545102780-26774c1bb073?auto=format&fit=crop&w=1800&q=85') center/cover;
-  color:white;
-}
-.hero-content {max-width:650px}
-.eyebrow {
-  color:var(--gold);
-  font-weight:bold;
-  letter-spacing:2px;
-  font-size:12px;
-}
-h1 {
-  font-size:clamp(36px,6vw,62px);
-  line-height:1.1;
-  margin:18px 0;
-}
-.hero p {max-width:520px;color:#e5eee7}
-.btn {
-  display:inline-block;
-  padding:13px 22px;
-  border-radius:7px;
-  background:var(--gold);
-  color:var(--dark);
-  text-decoration:none;
-  font-weight:bold;
-  margin:22px 10px 0 0;
-}
-.btn-outline {
-  background:transparent;
-  border:1px solid var(--gold);
-  color:white;
-}
-section {padding:65px 7%}
-.section-heading {
-  text-align:center;
-  margin-bottom:35px;
-}
-.section-heading h2 {
-  font-size:30px;
-  color:var(--green);
-}
-.section-heading p {color:var(--muted);margin-top:7px}
-.products {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:22px;
-}
-.product {
-  background:white;
-  border-radius:13px;
-  overflow:hidden;
-  box-shadow:0 5px 20px rgba(0,0,0,.07);
-}
-.product img {
-  width:100%;
-  height:190px;
-  object-fit:cover;
-  display:block;
-  background:#e3e8df;
-}
-.product-info {padding:17px}
-.product h3 {color:var(--green);font-size:18px}
-.price {
-  color:#a77a22;
-  font-size:21px;
-  font-weight:900;
-  margin:8px 0;
-}
-.product p {font-size:13px;color:var(--muted)}
-.buy {
-  display:block;
-  text-align:center;
-  background:var(--green);
-  color:white;
-  text-decoration:none;
-  padding:11px;
-  border-radius:6px;
-  margin-top:14px;
-  font-weight:bold;
-}
-.buy:hover {background:#20563b}
-.notice {
-  background:#fff6df;
-  color:#70551d;
-  padding:13px;
-  border-radius:8px;
-  font-size:12px;
-  margin-top:25px;
-}
-.investment {
-  background:var(--green);
-  color:white;
-  text-align:center;
-}
-.investment h2 {color:var(--gold);font-size:30px}
-.investment p {max-width:650px;margin:12px auto;color:#e3eee6}
-.features {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-  gap:20px;
-}
-.feature {
-  padding:25px;
-  background:white;
-  border-radius:10px;
-  text-align:center;
-  border:1px solid #e6e9e2;
-}
-.feature .symbol {font-size:34px}
-.feature h3 {color:var(--green);margin:10px 0}
-.contact {
-  background:#e9eee6;
-  text-align:center;
-}
-footer {
-  background:var(--dark);
-  color:#dce6dd;
-  text-align:center;
-  padding:30px 7%;
-  font-size:13px;
-}
-footer strong {color:var(--gold)}
-@media(max-width:600px) {
-  header {justify-content:center}
-  nav {justify-content:center;gap:13px}
-  .hero {padding:65px 7%;min-height:400px}
-  section {padding:48px 6%}
-}
+:root{--green:#123b2b;--deep:#0b251b;--gold:#d7b45a;--cream:#f7f6ef;--white:#fff;--muted:#68766d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:#203329}
+header{background:var(--deep);color:white;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:900;letter-spacing:1px;color:var(--gold)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+.cart-button{background:var(--gold);border:0;border-radius:25px;padding:11px 17px;font-weight:bold;cursor:pointer}
+.hero{background:linear-gradient(90deg,rgba(5,30,19,.88),rgba(5,30,19,.45)),url('https://commons.wikimedia.org/wiki/Special:FilePath/Oyster_Mushrooms.jpg?width=1600') center/cover;min-height:390px;color:white;display:flex;align-items:center;padding:55px 7%}
+.hero-content{max-width:650px}
+.hero h1{font-size:clamp(34px,6vw,58px);margin:0 0 15px;line-height:1.08}
+.hero p{font-size:18px;line-height:1.6}
+.gold{color:var(--gold)}
+.btn{display:inline-block;background:var(--gold);color:#17271d;text-decoration:none;padding:13px 22px;border-radius:6px;font-weight:bold;border:0;cursor:pointer}
+section{padding:48px 5%}
+.section-title{text-align:center;margin:0 0 10px;color:var(--green);font-size:30px}
+.section-sub{text-align:center;color:var(--muted);margin:0 auto 28px;max-width:650px;line-height:1.5}
+.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:20px 0 28px}
+.filters button{border:1px solid #cbd4cc;background:white;color:var(--green);padding:10px 15px;border-radius:22px;cursor:pointer}
+.filters button.active,.filters button:hover{background:var(--green);color:white}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.product{background:white;border-radius:12px;overflow:hidden;box-shadow:0 5px 18px #102d1c12;display:flex;flex-direction:column}
+.product img{width:100%;height:190px;object-fit:cover;background:#e5e8e2}
+.product-info{padding:16px;display:flex;flex-direction:column;flex:1}
+.product h3{margin:0 0 8px;color:var(--green);font-size:18px}
+.product p{margin:0 0 13px;color:var(--muted);font-size:13px;line-height:1.5;flex:1}
+.price{font-weight:900;color:#9b741c;font-size:20px;margin-bottom:13px}
+.add{width:100%;border:0;background:var(--green);color:white;padding:12px;border-radius:6px;font-weight:bold;cursor:pointer}
+.add:hover{background:#20563d}
+.photo-credit{font-size:10px;color:#66756b;padding:0 16px 12px}
+.photo-credit a{color:inherit}
+.cart-area{background:#e9eee8}
+.cart-box{max-width:850px;margin:auto;background:white;border-radius:12px;padding:22px;box-shadow:0 4px 15px #0000000d}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #e7eae5}
+.qty button{border:0;background:#e7eee8;border-radius:5px;padding:6px 10px;cursor:pointer}
+.total{font-size:22px;font-weight:900;text-align:right;color:var(--green);margin:20px 0}
+label{display:block;font-weight:bold;margin:13px 0 6px;color:var(--green)}
+input,textarea{width:100%;padding:13px;border:1px solid #cbd4cc;border-radius:6px;font:inherit;background:white}
+textarea{min-height:130px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.notice{background:#fff7df;border-left:4px solid var(--gold);padding:14px;margin:18px 0;line-height:1.5;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.step{background:white;padding:20px;border-radius:10px;text-align:center}
+.step strong{display:block;color:var(--green);font-size:18px;margin-bottom:8px}
+footer{background:var(--deep);color:#e9eee8;text-align:center;padding:30px 5%;line-height:1.7}
+footer strong{color:var(--gold)}
+@media(max-width:600px){header{justify-content:center;text-align:center}nav{justify-content:center}.hero{min-height:340px;padding:40px 6%}.form-grid{grid-template-columns:1fr}section{padding:38px 4%}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product img{height:145px}.product-info{padding:11px}.product h3{font-size:15px}.product p{font-size:12px}.price{font-size:17px}.add{font-size:12px;padding:10px}}
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">🍄 MYCOGROW GHANA</div>
+  <div class="brand">🍄 MYCOGROW GHANA</div>
   <nav>
     <a href="#home">Home</a>
     <a href="#products">Products</a>
-    <a href="#investment">Projects</a>
-    <a href="#about">About</a>
+    <a href="#how">How to Order</a>
     <a href="#contact">Contact</a>
   </nav>
+  <button class="cart-button" onclick="document.getElementById('cart').scrollIntoView()">🛒 Cart (<span id="cartCount">0</span>)</button>
 </header>
 
-<main>
-<section class="hero" id="home">
+<div class="hero" id="home">
   <div class="hero-content">
-    <div class="eyebrow">MUSHROOM FARMING • GHANA</div>
-    <h1>Growing Nature.<br>Feeding the Future.</h1>
-    <p>
-      Discover fresh mushrooms and explore opportunities
-      in modern mushroom farming with MYCOGROW GHANA.
-    </p>
-    <a class="btn" href="#products">Explore Products</a>
-    <a class="btn btn-outline" href="#investment">Our Projects</a>
+    <h1>Growing Nature.<br><span class="gold">Feeding the Future.</span></h1>
+    <p>Discover fresh mushrooms, dried mushroom products and growing supplies from MYCOGROW GHANA.</p>
+    <a class="btn" href="#products">Explore Our Products</a>
   </div>
-</section>
+</div>
 
 <section id="products">
-  <div class="section-heading">
-    <h2>Our Mushroom Products</h2>
-    <p>Fresh mushroom varieties for your home and business.</p>
+  <h2 class="section-title">Our Mushroom Products</h2>
+  <p class="section-sub">Explore our mushroom collection. Select your products and add them to your shopping cart.</p>
+  <div class="filters">
+    <button class="active" onclick="filterProducts('all',this)">All Products</button>
+    <button onclick="filterProducts('fresh',this)">Fresh</button>
+    <button onclick="filterProducts('dried',this)">Dried & Processed</button>
+    <button onclick="filterProducts('supplies',this)">Growing Supplies</button>
+    <button onclick="filterProducts('bundles',this)">Bundles</button>
   </div>
-
-  <div class="products">
-
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1504545102780-26774c1bb073?auto=format&fit=crop&w=700&q=80" alt="Fresh mushrooms">
-      <div class="product-info">
-        <h3>Fresh Oyster Mushrooms</h3>
-        <div class="price">GH₵50</div>
-        <p>Freshly harvested oyster mushrooms. Sample listing price.</p>
-        <a class="buy" href="#contact">Order Now</a>
-      </div>
-    </article>
-
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=700&q=80" alt="Fresh mushroom variety">
-      <div class="product-info">
-        <h3>Premium Mushroom Pack</h3>
-        <div class="price">GH₵75</div>
-        <p>A larger pack for households and food businesses.</p>
-        <a class="buy" href="#contact">Order Now</a>
-      </div>
-    </article>
-
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt="Mushroom food">
-      <div class="product-info">
-        <h3>Selected Mushroom Pack</h3>
-        <div class="price">GH₵100</div>
-        <p>Carefully selected mushrooms for your kitchen.</p>
-        <a class="buy" href="#contact">Order Now</a>
-      </div>
-    </article>
-
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1603903631889-b5f3ba8c3f34?auto=format&fit=crop&w=700&q=80" alt="Dried mushrooms">
-      <div class="product-info">
-        <h3>Dried Mushrooms</h3>
-        <div class="price">GH₵120</div>
-        <p>Dried mushroom product for convenient storage.</p>
-        <a class="buy" href="#contact">Order Now</a>
-      </div>
-    </article>
-
-  </div>
-
-  <div class="notice">
-    Product prices are initial sample prices. Pack weights, stock availability
-    and final prices must be confirmed before accepting customer orders.
-  </div>
+  <div class="products" id="productGrid"></div>
 </section>
 
-<section class="investment" id="investment">
-  <h2>Explore Mushroom Farming Projects</h2>
-  <p>
-    Discover opportunities to support mushroom production and
-    agricultural development in Ghana.
-  </p>
-  <a class="btn" href="#contact">Learn More</a>
-  <p style="font-size:12px">
-    Project terms, risks and any potential returns will be disclosed
-    clearly before applications are accepted. Returns are not guaranteed.
-  </p>
-</section>
+<section class="cart-area" id="cart">
+  <h2 class="section-title">Your Shopping Cart</h2>
+  <p class="section-sub">Review your selection and prepare your order request.</p>
+  <div class="cart-box">
+    <div id="cartItems">Your cart is empty. Add some products to begin.</div>
+    <div class="total">Estimated total: <span id="cartTotal">GH₵0.00</span></div>
 
-<section id="about">
-  <div class="section-heading">
-    <h2>Why MYCOGROW GHANA?</h2>
-    <p>Building a modern mushroom farming business.</p>
-  </div>
-  <div class="features">
-    <div class="feature">
-      <div class="symbol">🍄</div>
-      <h3>Quality Products</h3>
-      <p>Different mushroom products for customers.</p>
+    <h3>Customer Details</h3>
+    <div class="form-grid">
+      <div>
+        <label for="customerName">Full Name</label>
+        <input id="customerName" placeholder="Enter your full name">
+      </div>
+      <div>
+        <label for="customerPhone">Phone Number</label>
+        <input id="customerPhone" type="tel" placeholder="Enter your phone number">
+      </div>
     </div>
-    <div class="feature">
-      <div class="symbol">🌱</div>
-      <h3>Modern Farming</h3>
-      <p>Promoting responsible mushroom cultivation.</p>
+    <label for="customerLocation">Delivery Location</label>
+    <input id="customerLocation" placeholder="Town, area and delivery address">
+    <label for="customerNote">Additional Message (optional)</label>
+    <textarea id="customerNote" placeholder="Tell us about your order or delivery needs"></textarea>
+
+    <div class="notice">
+      <strong>Vodafone Cash payment:</strong> Please submit your order request first. MYCOGROW GHANA will confirm product availability, final price, delivery charges and the correct Vodafone Cash payment number. Do not send money to an unconfirmed number.
     </div>
-    <div class="feature">
-      <div class="symbol">🤝</div>
-      <h3>Customer Support</h3>
-      <p>Helping customers with product enquiries.</p>
-    </div>
+    <button class="btn" style="width:100%" onclick="prepareOrder()">Prepare My Order Request</button>
+    <label for="orderMessage">Your Order Message</label>
+    <textarea id="orderMessage" readonly placeholder="Your order summary will appear here after you prepare your order."></textarea>
+    <button class="add" style="margin-top:10px" onclick="copyOrder()">Copy Order Message</button>
+    <p id="copyStatus" style="color:green;text-align:center"></p>
   </div>
 </section>
 
-<section class="contact" id="contact">
-  <div class="section-heading">
-    <h2>Contact MYCOGROW GHANA</h2>
-    <p>Interested in our mushrooms or farming projects?</p>
-    <a class="btn" href="mailto:">Send Us an Email</a>
+<section id="how">
+  <h2 class="section-title">How to Order</h2>
+  <p class="section-sub">A simple way to request your favourite mushroom products.</p>
+  <div class="steps">
+    <div class="step"><strong>1. Choose Products</strong>Select the mushrooms and quantities you want.</div>
+    <div class="step"><strong>2. Prepare Your Order</strong>Enter your name, phone number and delivery location.</div>
+    <div class="step"><strong>3. Get Confirmation</strong>We confirm availability, total cost and delivery details.</div>
+    <div class="step"><strong>4. Make Payment</strong>Pay using the confirmed Vodafone Cash details.</div>
   </div>
 </section>
-</main>
+
+<section id="contact">
+  <h2 class="section-title">Contact MYCOGROW GHANA</h2>
+  <p class="section-sub">Thank you for choosing MYCOGROW GHANA. We look forward to serving you.</p>
+  <div style="text-align:center">
+    <p><strong>Growing Nature. Feeding the Future.</strong></p>
+    <p>For product enquiries and order confirmation, use the order request above.</p>
+  </div>
+</section>
 
 <footer>
-  <strong>MYCOGROW GHANA</strong>
-  <p>Growing Nature. Feeding the Future.</p>
-  <p>© 2026 MYCOGROW GHANA. All rights reserved.</p>
-  <p>Product prices and project terms are subject to confirmation.</p>
+  <strong>MYCOGROW GHANA</strong><br>
+  Growing Nature. Feeding the Future.<br>
+  <small>© <span id="year"></span> MYCOGROW GHANA. All rights reserved.</small>
 </footer>
 
+<script>
+const products = [
+ {id:1,name:"Fresh Oyster Mushrooms",price:50,cat:"fresh",desc:"Fresh oyster mushrooms with delicate flavour.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Oyster_Mushrooms.jpg?width=900",src:"https://commons.wikimedia.org/wiki/File:Oyster_Mushrooms.jpg"},
+ {id:2,name:"Pink Oyster Mushrooms",price:60,cat:"fresh",desc:"Beautiful pink oyster mushrooms.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/20210628_Pleurotus_djamor_3.jpg?width=900",src:"https://commons.wikimedia.org/wiki/File:20210628_Pleurotus_djamor_3.jpg"},
+ {id:3,name:"Golden Oyster Mushrooms",price:70,cat:"fresh",desc:"Golden yellow oyster mushroom variety.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Yellow_oyster_mushrooms_%2850267487963%29.jpg?width=900",src:"https://commons.wikimedia.org/wiki/File:Yellow_oyster_mushrooms_(50267487963).jpg"},
+ {id:4,name:"Fresh Shiitake Mushrooms",price:150,cat:"fresh",desc:"Rich, savoury shiitake mushrooms.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Shiitakegrowing.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Shiitake"},
+ {id:5,name:"Dried Oyster Mushrooms",price:100,cat:"dried",desc:"Dried mushrooms for convenient storage and cooking.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Dried_shiitake_mushrooms.jpg?width=900",src:"https://commons.wikimedia.org/wiki/File:Dried_shiitake_mushrooms.jpg"},
+ {id:6,name:"Mushroom Powder",price:80,cat:"dried",desc:"A mushroom product option for soups and recipes. Product image is illustrative.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Oyster_mushroom.jpg?width=900",src:"https://commons.wikimedia.org/wiki/File:Oyster_mushroom.jpg"},
+ {id:7,name:"Lion's Mane Mushrooms",price:180,cat:"fresh",desc:"Distinctive white Lion's Mane mushroom.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Lion%27s_Mane_Mushroom_%2831744581192%29.jpg?width=900",src:"https://commons.wikimedia.org/wiki/File:Lion%27s_Mane_Mushroom_(31744581192).jpg"},
+ {id:8,name:"Portobello Mushrooms",price:200,cat:"fresh",desc:"Large, rich-flavoured Portobello mushrooms.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Portobello_mushrooms.jpg?width=900",src:"https://commons.wikimedia.org/wiki/File:Portobello_mushrooms.jpg"},
+ {id:9,name:"Mushroom Growing Spawn",price:100,cat:"supplies",desc:"Growing spawn product category. Confirm strain and availability before ordering.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Mycelium_Pleurotus_citrinopileatus_R.H._%283%29.jpg?width=900",src:"https://commons.wikimedia.org/wiki/File:Mycelium_Pleurotus_citrinopileatus_R.H._(3).jpg"},
+ {id:10,name:"Mushroom Starter Pack",price:200,cat:"supplies",desc:"Starter pack listing. Contents to be confirmed before purchase.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Pleurotus_citrinopileatus.jpg?width=900",src:"https://commons.wikimedia.org/wiki/File:Pleurotus_citrinopileatus.jpg"},
+ {id:11,name:"Family Mushroom Bundle",price:200,cat:"bundles",desc:"A family-sized selection of mushroom products.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Portobello_mushrooms_in_Hong_Kong.jpg?width=900",src:"https://commons.wikimedia.org/wiki/File:Portobello_mushrooms_in_Hong_Kong.jpg"},
+ {id:12,name:"Premium Mushroom Bundle",price:250,cat:"bundles",desc:"A premium mixed mushroom selection.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Yellow_Oyster_Mushrooms.jpg?width=900",src:"https://commons.wikimedia.org/wiki/File:Yellow_Oyster_Mushrooms.jpg"}
+];
+
+let cart = {};
+
+function money(value){return "GH₵"+value.toFixed(2)}
+
+function renderProducts(list=products){
+ const grid=document.getElementById("productGrid");
+ grid.innerHTML="";
+ list.forEach(p=>{
+  const card=document.createElement("article");
+  card.className="product";
+  card.innerHTML=`
+   <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Oyster_mushroom.jpg?width=900'">
+   <div class="product-info">
+    <h3>${p.name}</h3>
+    <p>${p.desc}</p>
+    <div class="price">${money(p.price)}</div>
+    <button class="add" onclick="addToCart(${p.id})">Add to Cart</button>
+   </div>
+   <div class="photo-credit"><a href="${p.src}" target="_blank" rel="noopener">View photo source</a></div>`;
+  grid.appendChild(card);
+ });
+}
+
+function filterProducts(category,button){
+ document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderProducts(category==="all"?products:products.filter(p=>p.cat===category));
+}
+
+function addToCart(id){
+ cart[id]=(cart[id]||0)+1;
+ renderCart();
+}
+
+function changeQty(id,amount){
+ cart[id]=(cart[id]||0)+amount;
+ if(cart[id]<=0) delete cart[id];
+ renderCart();
+}
+
+function renderCart(){
+ const area=document.getElementById("cartItems");
+ const entries=Object.entries(cart);
+ let total=0,count=0;
+ if(!entries.length){
+  area.textContent="Your cart is empty. Add some products to begin.";
+ }else{
+  area.innerHTML="";
+  entries.forEach(([id,qty])=>{
+   const p=products.find(x=>x.id===Number(id));
+   const subtotal=p.price*qty;
+   total+=subtotal;count+=qty;
+   const row=document.createElement("div");
+   row.className="cart-row";
+   row.innerHTML=`
+    <div><strong>${p.name}</strong><br><small>${money(p.price)} each · ${money(subtotal)}</small></div>
+    <div class="qty">
+     <button onclick="changeQty(${p.id},-1)">−</button>
+     <strong style="padding:0 7px">${qty}</strong>
+     <button onclick="changeQty(${p.id},1)">+</button>
+    </div>`;
+   area.appendChild(row);
+  });
+ }
+ document.getElementById("cartTotal").textContent=money(total);
+ document.getElementById("cartCount").textContent=count;
+}
+
+function prepareOrder(){
+ const entries=Object.entries(cart);
+ if(!entries.length){alert("Please add at least one product to your cart.");return;}
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const location=document.getElementById("customerLocation").value.trim();
+ const note=document.getElementById("customerNote").value.trim();
+ if(!name||!phone||!location){alert("Please enter your name, phone number and delivery location.");return;}
+ let total=0;
+ let lines=entries.map(([id,qty])=>{
+  const p=products.find(x=>x.id===Number(id));
+  total+=p.price*qty;
+  return `- ${p.name} x ${qty} = ${money(p.price*qty)}`;
+ });
+ const message=
+`MYCOGROW GHANA - ORDER REQUEST
+Customer: ${name}
+Phone: ${phone}
+Delivery location: ${location}
+
+PRODUCTS:
+${lines.join("\n")}
+
+Estimated product total: ${money(total)}
+Additional message: ${note||"None"}
+
+Please confirm product availability, final price and delivery charges.
+I will wait for confirmed Vodafone Cash payment instructions before making payment.`;
+ document.getElementById("orderMessage").value=message;
+ document.getElementById("copyStatus").textContent="Your order message is ready. Copy it to send to MYCOGROW GHANA.";
+}
+
+async function copyOrder(){
+ const message=document.getElementById("orderMessage").value;
+ if(!message){alert("Prepare your order message first.");return;}
+ try{
+  await navigator.clipboard.writeText(message);
+  document.getElementById("copyStatus").textContent="Order message copied. You can now paste and send it.";
+ }catch(e){
+  const box=document.getElementById("orderMessage");
+  box.select();
+  document.execCommand("copy");
+  document.getElementById("copyStatus").textContent="Select and copy your order message.";
+ }
+}
+
+document.getElementById("year").textContent=new Date().getFullYear();
+renderProducts();
+renderCart();
+</script>
 </body>
 </html>
