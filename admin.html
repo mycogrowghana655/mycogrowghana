@@ -1,43 +1,52 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MYCOGROW GHANA Admin</title>
+<meta name="theme-color" content="#193b2a">
+<title>MYCOGROW GHANA | Admin Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f2f5f1;color:#193b2a;font-family:Arial,sans-serif}
-header{background:#193b2a;color:white;padding:22px 16px}
+header{background:#193b2a;color:white;padding:20px 16px}
 header h1{margin:0;font-size:22px}
-main{max-width:1000px;margin:22px auto;padding:0 14px}
-.panel{background:white;padding:18px;border-radius:12px;margin-bottom:16px}
-h2{font-size:18px}
-input{width:100%;padding:13px;border:1px solid #ccd6ce;border-radius:8px;margin:8px 0 12px;font-size:16px}
-button{padding:11px 15px;border:0;border-radius:8px;background:#193b2a;color:white;font-weight:bold;margin:4px;cursor:pointer}
+header p{margin:7px 0 0;color:#dce9df}
+main{max-width:1100px;margin:20px auto;padding:0 13px}
+.panel{background:white;padding:17px;border-radius:13px;margin-bottom:15px}
+h2{font-size:18px;margin:0 0 12px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ccd6ce;border-radius:8px;margin:7px 0 12px;font-size:16px;background:white;color:#193b2a}
+textarea{min-height:110px;resize:vertical}
+button{padding:11px 14px;border:0;border-radius:8px;background:#193b2a;color:white;font-weight:bold;margin:4px 3px 4px 0;cursor:pointer}
 button:disabled{opacity:.5}
-.green{background:#287345}
-.red{background:#a52e2e}
+.green{background:#287345}.red{background:#a52e2e}
 .light{background:#e6eee8;color:#193b2a}
-.status{padding:11px;background:#edf3ee;border-radius:8px;margin:10px 0;white-space:pre-wrap;font-size:13px}
+.status{padding:11px;background:#edf3ee;border-radius:8px;margin:10px 0;white-space:pre-wrap;font-size:13px;line-height:1.5}
 .error{background:#fff0ef;color:#9a2929}
 .good{background:#e9f6ed;color:#216b39}
 .hidden{display:none!important}
-.item{padding:14px;border:1px solid #e0e8e1;border-radius:10px;margin:12px 0}
-.item p{font-size:14px;overflow-wrap:anywhere;line-height:1.5}
-.small{font-size:12px;color:#64766a}
+.item{padding:14px;border:1px solid #e0e8e1;border-radius:10px;margin:11px 0}
+.item p{font-size:14px;overflow-wrap:anywhere;line-height:1.45;margin:7px 0}
+.small,.section-note{font-size:12px;color:#64766a;line-height:1.5}
 .tag{background:#edf2ee;padding:5px 8px;border-radius:6px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:#edf3ee;padding:14px;border-radius:8px}
-.stat strong{display:block;font-size:22px;margin-top:6px}
-.section-note{font-size:13px;color:#64766a;line-height:1.5}
-@media(max-width:600px){
- .grid{grid-template-columns:1fr 1fr}
- header{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:#edf3ee;padding:14px;border-radius:9px;font-size:13px}
+.stat strong{display:block;font-size:23px;margin-top:7px}
+.nav{display:flex;gap:7px;overflow-x:auto;padding:3px 0 12px;margin-bottom:8px}
+.nav button{white-space:nowrap;margin:0;background:#dfe9e1;color:#193b2a}
+.nav button.active{background:#193b2a;color:white}
+.section{display:none}
+.section.active{display:block}
+label{font-size:13px;font-weight:bold}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:650px){
+.grid{grid-template-columns:repeat(2,1fr)}
+header{text-align:center}
+.panel{padding:14px}
 }
 </style>
 </head>
+
 <body>
 <header>
 <h1>🍄 MYCOGROW GHANA</h1>
@@ -45,10 +54,11 @@ button:disabled{opacity:.5}
 </header>
 
 <main>
+
 <section id="pinPanel" class="panel">
-<h2>Admin PIN</h2>
+<h2>Admin Access</h2>
 <p class="small">Enter your administrator PIN.</p>
-<input id="pin" type="password" inputmode="numeric" placeholder="Enter PIN">
+<input id="pin" type="password" inputmode="numeric" placeholder="Enter admin PIN">
 <button id="unlock" style="width:100%">Unlock Dashboard</button>
 <div id="loginMessage" class="status hidden"></div>
 </section>
@@ -56,63 +66,123 @@ button:disabled{opacity:.5}
 <section id="dashboard" class="hidden">
 
 <div class="panel">
-<h2>Admin Dashboard</h2>
+<h2>MYCOGROW GHANA Admin</h2>
 <p id="adminEmail" class="small"></p>
 <button id="refresh">Refresh Dashboard</button>
 <button id="logout" class="light">Sign Out</button>
 <div id="message" class="status hidden"></div>
 </div>
 
+<nav class="nav">
+<button class="active" data-tab="overview">Overview</button>
+<button data-tab="deposits">Deposits</button>
+<button data-tab="withdrawals">Withdrawals</button>
+<button data-tab="wallets">Wallets</button>
+<button data-tab="investments">Investments</button>
+<button data-tab="transactions">Transactions</button>
+<button data-tab="notifications">Notifications</button>
+</nav>
+
+<section id="tab-overview" class="section active">
 <div class="panel">
-<h2>Application Summary</h2>
+<h2>Overview</h2>
 <div class="grid">
-<div class="stat">Total Applications<strong id="total">0</strong></div>
-<div class="stat">Pending<strong id="pending">0</strong></div>
-<div class="stat">Approved<strong id="approved">0</strong></div>
+<div class="stat">Total Customers<strong id="customerCount">0</strong></div>
+<div class="stat">Total Deposits<strong id="depositTotal">GH₵ 0.00</strong></div>
+<div class="stat">Pending Deposits<strong id="pendingDepositCount">0</strong></div>
+<div class="stat">Pending Withdrawals<strong id="pendingWithdrawalCount">0</strong></div>
+<div class="stat">Total Withdrawals<strong id="withdrawalTotal">GH₵ 0.00</strong></div>
+<div class="stat">Total Investments<strong id="investmentTotal">GH₵ 0.00</strong></div>
+<div class="stat">Total Wallet Balances<strong id="walletTotal">GH₵ 0.00</strong></div>
+<div class="stat">Investment Applications<strong id="applicationCount">0</strong></div>
 </div>
 </div>
-
 <div class="panel">
-<h2>Customer Applications</h2>
-<input id="search" placeholder="Search applications">
-<div id="applications">Loading...</div>
+<h2>Recent Activity</h2>
+<div id="recentActivity">Loading...</div>
 </div>
+</section>
 
+<section id="tab-deposits" class="section">
 <div class="panel">
-<h2>Wallet Deposits</h2>
+<h2>Deposits</h2>
 <p class="section-note">
-Check your Vodafone Cash account before verifying a deposit.
-Registered name: Joycelyn Obeng. Number: 0501101288.
+Check your Vodafone Cash account before verifying.
+Registered name: <b>Joycelyn Obeng</b>.
+Number: <b>0501101288</b>.
+Only verify payments that have actually arrived.
 </p>
 <div id="deposits">Loading...</div>
 </div>
+</section>
 
+<section id="tab-withdrawals" class="section">
 <div class="panel">
-<h2>Withdrawal Requests</h2>
+<h2>Withdrawals</h2>
 <p class="section-note">
-Approve only after reviewing the request and arranging the actual Vodafone Cash payment.
+Approve only after arranging the actual Vodafone Cash payment.
 </p>
 <div id="withdrawals">Loading...</div>
 </div>
+</section>
 
+<section id="tab-wallets" class="section">
 <div class="panel">
-<h2>Customer Wallet Overview</h2>
+<h2>Customer Wallets</h2>
+<input id="walletSearch" placeholder="Search customer name, email or phone">
 <div id="wallets">Loading...</div>
 </div>
+</section>
 
+<section id="tab-investments" class="section">
 <div class="panel">
-<h2>Wallet Transaction History</h2>
+<h2>Investment Applications</h2>
+<input id="applicationSearch" placeholder="Search applications">
+<div id="applications">Loading...</div>
+</div>
+</section>
+
+<section id="tab-transactions" class="section">
+<div class="panel">
+<h2>Wallet Transactions</h2>
 <div id="transactions">Loading...</div>
 </div>
+</section>
+
+<section id="tab-notifications" class="section">
+<div class="panel">
+<h2>Send Customer Notification</h2>
+<p class="section-note">Send an in-app message to one customer or all customers.</p>
+
+<label>Recipient</label>
+<select id="noticeRecipient">
+<option value="all">All customers</option>
+</select>
+
+<label>Notification title</label>
+<input id="noticeTitle" maxlength="120" placeholder="Notification title">
+
+<label>Notification type</label>
+<select id="noticeType">
+<option value="general">General update</option>
+<option value="announcement">Announcement</option>
+<option value="deposit">Deposit update</option>
+<option value="investment">Investment update</option>
+<option value="withdrawal">Withdrawal update</option>
+</select>
+
+<label>Message</label>
+<textarea id="noticeMessage" maxlength="2000" placeholder="Write your message..."></textarea>
+
+<button id="sendNotice" class="green">Send Notification</button>
+<div id="noticeStatus" class="status hidden"></div>
+</div>
 
 <div class="panel">
-<h2>Legacy Application Payments</h2>
-<p class="section-note">
-These are records from the previous application payment system.
-They are displayed for reference only and do not credit the new customer wallet.
-</p>
-<div id="legacyPayments">Loading...</div>
+<h2>Customer List</h2>
+<div id="customerList">Loading...</div>
 </div>
+</section>
 
 </section>
 </main>
@@ -122,422 +192,722 @@ They are displayed for reference only and do not credit the new customer wallet.
 "use strict";
 
 const SUPABASE_URL="https://rpzaszzznbrkjzaaqlel.supabase.co";
-
-/* Corrected key: QQ3 is uppercase */
-const SUPABASE_KEY="sb_publishable_avNAOq_QQ3-L9Pznbr7gfQ_W4ZXlX2g";
-
+const SUPABASE_KEY="sb_publishable_avNAOq_qQ3-L9Pznbr7gfQ_W4ZXlX2g";
 const ADMIN_PIN="8505";
 
 const $=id=>document.getElementById(id);
+
 let db=null;
 let apps=[];
 let deposits=[];
 let withdrawals=[];
 let walletRows=[];
 let transactions=[];
+let customers=[];
 let profiles={};
 let projects={};
 
-function message(id,text,type=""){
- $(id).textContent=text;
- $(id).className="status "+type;
- $(id).classList.remove("hidden");
+function showMessage(id,text,type=""){
+$(id).textContent=text;
+$(id).className="status "+type;
+$(id).classList.remove("hidden");
 }
-function hide(id){$(id).classList.add("hidden")}
+
+function hide(id){
+$(id).classList.add("hidden");
+}
+
 function esc(v){
- return String(v??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
- })[c]);
+return String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+}[c]));
 }
-function cash(v){return "GH₵ "+Number(v||0).toFixed(2)}
-function date(v){return v?new Date(v).toLocaleString():"Not available"}
-function statusName(v){return String(v||"pending").replaceAll("_"," ")}
+
+function cash(v){
+return "GH₵ "+Number(v||0).toFixed(2);
+}
+
+function date(v){
+return v?new Date(v).toLocaleString():"Not available";
+}
+
+function statusName(v){
+return String(v||"pending").replaceAll("_"," ");
+}
 
 function init(){
- if(db)return db;
- if(!window.supabase?.createClient)throw new Error("Supabase library did not load.");
- db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
-  auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
- });
- return db;
+if(db)return db;
+
+if(!window.supabase?.createClient){
+throw new Error("Supabase library did not load.");
+}
+
+db=window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY,
+{auth:{
+persistSession:true,
+autoRefreshToken:true,
+detectSessionInUrl:true
+}}
+);
+
+return db;
 }
 
 async function notify(userId,title,text,type){
- if(!userId)return;
- const {error}=await db.from("notification_logs").insert({
-  user_id:userId,title,message:text,type,is_read:false
- });
- if(error)throw error;
+if(!userId)return;
+
+const {error}=await db.from("notification_logs").insert({
+user_id:userId,
+title:title,
+message:text,
+type:type,
+is_read:false
+});
+
+if(error)throw error;
+}
+
+function setTab(name){
+document.querySelectorAll(".nav button").forEach(b=>{
+b.classList.toggle("active",b.dataset.tab===name);
+});
+
+document.querySelectorAll(".section").forEach(s=>{
+s.classList.toggle("active",s.id==="tab-"+name);
+});
 }
 
 async function unlock(){
- $("unlock").disabled=true;
- hide("loginMessage");
- try{
-  if($("pin").value.trim()!==ADMIN_PIN)throw new Error("Incorrect PIN.");
-  init();
+$("unlock").disabled=true;
+hide("loginMessage");
 
-  const {data,error}=await db.auth.getSession();
-  if(error)throw error;
-  if(!data.session?.user)
-   throw new Error("Sign in to your Supabase administrator account first.");
+try{
+if($("pin").value.trim()!==ADMIN_PIN){
+throw new Error("Incorrect PIN.");
+}
 
-  const {data:profile,error:profileError}=await db.from("profiles")
-   .select("id,email,full_name,role")
-   .eq("id",data.session.user.id).maybeSingle();
+init();
 
-  if(profileError)throw profileError;
-  if(!profile||profile.role!=="admin")
-   throw new Error("This account does not have the admin role.");
+const {data,error}=await db.auth.getSession();
 
-  $("adminEmail").textContent="Administrator: "+(profile.email||data.session.user.email||"");
-  $("pinPanel").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
-  await load();
- }catch(e){
-  message("loginMessage","Login failed: "+e.message,"error");
- }finally{$("unlock").disabled=false}
+if(error)throw error;
+
+if(!data.session?.user){
+throw new Error("Sign in to your Supabase administrator account first.");
+}
+
+const {data:profile,error:profileError}=await db
+.from("profiles")
+.select("id,email,full_name,role")
+.eq("id",data.session.user.id)
+.maybeSingle();
+
+if(profileError)throw profileError;
+
+if(!profile||String(profile.role).toLowerCase()!=="admin"){
+throw new Error("This account does not have the admin role.");
+}
+
+$("adminEmail").textContent="Administrator: "+
+(profile.email||data.session.user.email||"");
+
+$("pinPanel").classList.add("hidden");
+$("dashboard").classList.remove("hidden");
+
+await load();
+
+}catch(e){
+showMessage("loginMessage","Login failed: "+e.message,"error");
+}finally{
+$("unlock").disabled=false;
+}
 }
 
 async function load(){
- message("message","Loading dashboard...");
- try{
-  const results=await Promise.all([
-   db.from("applications").select("*").order("created_at",{ascending:false}),
-   db.from("wallet_deposits").select("*").order("created_at",{ascending:false}),
-   db.from("wallet_withdrawals").select("*").order("created_at",{ascending:false}),
-   db.from("wallets").select("user_id,balance,updated_at").order("updated_at",{ascending:false}),
-   db.from("wallet_transactions").select("*").order("created_at",{ascending:false}).limit(100),
-   db.from("profiles").select("id,full_name,email,phone,role"),
-   db.from("projects").select("id,name"),
-   db.from("payments").select("id,application_id,user_id,amount,reference,status,created_at").order("created_at",{ascending:false})
-  ]);
+showMessage("message","Loading dashboard...");
 
-  results.forEach(r=>{if(r.error)throw r.error});
+try{
+const results=await Promise.all([
 
-  apps=results[0].data||[];
-  deposits=results[1].data||[];
-  withdrawals=results[2].data||[];
-  walletRows=results[3].data||[];
-  transactions=results[4].data||[];
+db.from("applications").select("*").order("created_at",{ascending:false}),
 
-  profiles={};
-  (results[5].data||[]).forEach(p=>profiles[p.id]=p);
+db.from("wallet_deposits").select("*").order("created_at",{ascending:false}),
 
-  projects={};
-  (results[6].data||[]).forEach(p=>projects[p.id]=p.name);
+db.from("wallet_withdrawals").select("*").order("created_at",{ascending:false}),
 
-  renderApps();
-  renderDeposits();
-  renderWithdrawals();
-  renderWallets();
-  renderTransactions();
-  renderLegacyPayments(results[7].data||[]);
+db.from("wallets").select("user_id,balance,updated_at").order("updated_at",{ascending:false}),
 
-  $("total").textContent=apps.length;
-  $("pending").textContent=apps.filter(a=>String(a.status).toLowerCase()==="submitted").length;
-  $("approved").textContent=apps.filter(a=>String(a.status).toLowerCase()==="approved").length;
+db.from("wallet_transactions").select("*").order("created_at",{ascending:false}).limit(200),
 
-  message("message","Dashboard updated successfully.","good");
- }catch(e){
-  message("message","Could not load dashboard: "+e.message,"error");
- }
+db.from("profiles").select("id,full_name,email,phone,role").order("created_at",{ascending:false}),
+
+db.from("projects").select("id,name")
+
+]);
+
+for(const r of results){
+if(r.error)throw r.error;
 }
 
-/* APPLICATIONS */
-function renderApps(){
- const term=$("search").value.toLowerCase().trim();
- const list=apps.filter(a=>{
-  const customer=profiles[a.user_id]||{};
-  const name=projects[a.project_id]||"";
-  return [
-   customer.full_name,customer.email,customer.phone,
-   a.applicant_phone,a.applicant_location,a.status,name,
-   a.additional_information
-  ].join(" ").toLowerCase().includes(term);
- });
+apps=results[0].data||[];
+deposits=results[1].data||[];
+withdrawals=results[2].data||[];
+walletRows=results[3].data||[];
+transactions=results[4].data||[];
 
- if(!list.length){
-  $("applications").innerHTML="<p>No applications found.</p>";
-  return;
- }
+customers=(results[5].data||[]).filter(p=>
+String(p.role||"customer").toLowerCase()==="customer"
+);
 
- $("applications").innerHTML=list.map(a=>{
-  const s=String(a.status||"submitted").toLowerCase();
-  const customer=profiles[a.user_id]||{};
-  const canReview=s==="submitted";
+profiles={};
+(results[5].data||[]).forEach(p=>profiles[p.id]=p);
 
-  return `<div class="item">
-   <b>${esc(projects[a.project_id]||"Mushroom project")}</b>
-   <p><b>Customer:</b> ${esc(customer.full_name||"Not provided")}</p>
-   <p><b>Email:</b> ${esc(customer.email||"Not provided")}</p>
-   <p><b>Phone:</b> ${esc(a.applicant_phone||customer.phone||"Not provided")}</p>
-   <p><b>Location:</b> ${esc(a.applicant_location||"Not provided")}</p>
-   <p><b>Amount:</b> ${cash(a.amount)}</p>
-   <p><b>Quantity:</b> ${esc(a.quantity)}</p>
-   <p><b>Information:</b> ${esc(a.additional_information||"None")}</p>
-   <p><b>Date:</b> ${esc(date(a.created_at))}</p>
-   <p><b>Status:</b> <span class="tag">${esc(statusName(s))}</span></p>
-   ${canReview?`
-    <button class="green" data-app="approved" data-id="${esc(a.id)}">Approve</button>
-    <button class="red" data-app="rejected" data-id="${esc(a.id)}">Reject & Refund</button>
-   `:""}
-  </div>`;
- }).join("");
+projects={};
+(results[6].data||[]).forEach(p=>projects[p.id]=p.name);
+
+renderOverview();
+renderDeposits();
+renderWithdrawals();
+renderWallets();
+renderApps();
+renderTransactions();
+renderCustomerChoices();
+
+showMessage("message","Dashboard updated successfully.","good");
+
+}catch(e){
+showMessage("message","Could not load dashboard: "+e.message,"error");
+}
 }
 
-async function appAction(id,decision){
- const a=apps.find(x=>String(x.id)===String(id));
- if(!a)return;
+/* OVERVIEW */
 
- const promptText=decision==="rejected"
-  ?"Reject this investment? The wallet amount will be refunded."
-  :"Approve this investment?";
+function renderOverview(){
 
- if(!confirm(promptText))return;
+const verified=deposits.filter(d=>
+String(d.status).toLowerCase()==="verified"
+);
 
- try{
-  message("message","Processing investment review...");
-  const {data,error}=await db.rpc("admin_review_wallet_investment",{
-   p_application_id:id,
-   p_decision:decision,
-   p_note:null
-  });
-  if(error)throw error;
+const approvedW=withdrawals.filter(w=>
+String(w.status).toLowerCase()==="approved"
+);
 
-  try{
-   await notify(
-    a.user_id,
-    decision==="approved"?"Investment Approved":"Investment Rejected",
-    decision==="approved"
-     ?"Your MYCOGROW GHANA investment has been approved."
-     :"Your investment was rejected. "+cash(a.amount)+" has been returned to your wallet.",
-    "application_"+decision
-   );
-  }catch(notificationError){
-   console.warn("Notification failed:",notificationError);
-  }
+const pendingD=deposits.filter(d=>
+String(d.status||"pending").toLowerCase()==="pending"
+);
 
-  message("message",decision==="rejected"
-   ?"Investment rejected. Refund processed."
-   :"Investment approved successfully.","good");
-  await load();
- }catch(e){
-  message("message","Investment review failed: "+e.message,"error");
- }
+const pendingW=withdrawals.filter(w=>
+String(w.status||"pending").toLowerCase()==="pending"
+);
+
+$("customerCount").textContent=customers.length;
+
+$("depositTotal").textContent=cash(
+verified.reduce((n,d)=>n+Number(d.amount||0),0)
+);
+
+$("pendingDepositCount").textContent=pendingD.length;
+$("pendingWithdrawalCount").textContent=pendingW.length;
+
+$("withdrawalTotal").textContent=cash(
+approvedW.reduce((n,w)=>n+Number(w.amount||0),0)
+);
+
+$("investmentTotal").textContent=cash(
+apps.filter(a=>String(a.status).toLowerCase()==="approved")
+.reduce((n,a)=>n+Number(a.amount||0),0)
+);
+
+$("walletTotal").textContent=cash(
+walletRows.reduce((n,w)=>n+Number(w.balance||0),0)
+);
+
+$("applicationCount").textContent=apps.length;
+
+const recent=[
+...deposits.slice(0,5).map(x=>({
+kind:"Deposit",user:x.user_id,amount:x.amount,
+status:x.status,created_at:x.created_at
+})),
+...withdrawals.slice(0,5).map(x=>({
+kind:"Withdrawal",user:x.user_id,amount:x.amount,
+status:x.status,created_at:x.created_at
+})),
+...apps.slice(0,5).map(x=>({
+kind:"Investment",user:x.user_id,amount:x.amount,
+status:x.status,created_at:x.created_at
+}))
+].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,10);
+
+$("recentActivity").innerHTML=recent.length?
+recent.map(x=>`
+<div class="item">
+<b>${esc(x.kind)}</b>
+<p>${esc(profiles[x.user]?.full_name||"Customer")} · ${cash(x.amount)} · ${esc(statusName(x.status))}</p>
+<p class="small">${esc(date(x.created_at))}</p>
+</div>
+`).join("")
+:"<p>No recent activity.</p>";
 }
 
 /* DEPOSITS */
+
 function renderDeposits(){
- if(!deposits.length){
-  $("deposits").innerHTML="<p>No deposit records found.</p>";
-  return;
- }
- $("deposits").innerHTML=deposits.map(d=>{
-  const customer=profiles[d.user_id]||{};
-  const s=String(d.status||"pending").toLowerCase();
-  return `<div class="item">
-   <b>${esc(customer.full_name||"Customer")}</b>
-   <p><b>Phone:</b> ${esc(customer.phone||"Not provided")}</p>
-   <p><b>Amount:</b> ${cash(d.amount)}</p>
-   <p><b>Method:</b> ${esc(d.payment_method||"Vodafone Cash")}</p>
-   <p><b>Reference:</b> ${esc(d.reference)}</p>
-   <p><b>Date:</b> ${esc(date(d.created_at))}</p>
-   <p><b>Status:</b> <span class="tag">${esc(statusName(s))}</span></p>
-   ${s==="pending"?`
-    <button class="green" data-deposit="verified" data-id="${esc(d.id)}">Verify Deposit</button>
-    <button class="red" data-deposit="rejected" data-id="${esc(d.id)}">Reject Deposit</button>
-   `:""}
-  </div>`;
- }).join("");
+
+if(!deposits.length){
+$("deposits").innerHTML="<p>No deposit records found.</p>";
+return;
+}
+
+$("deposits").innerHTML=deposits.map(d=>{
+
+const p=profiles[d.user_id]||{};
+const s=String(d.status||"pending").toLowerCase();
+
+return `
+<div class="item">
+<b>${esc(p.full_name||"Customer")}</b>
+<p><b>Email:</b> ${esc(p.email||"Not provided")}</p>
+<p><b>Phone:</b> ${esc(p.phone||"Not provided")}</p>
+<p><b>Amount:</b> ${cash(d.amount)}</p>
+<p><b>Method:</b> ${esc(d.payment_method||"Vodafone Cash")}</p>
+<p><b>Reference:</b> ${esc(d.reference||"Not provided")}</p>
+<p><b>Date:</b> ${esc(date(d.created_at))}</p>
+<p><b>Status:</b> <span class="tag">${esc(statusName(s))}</span></p>
+
+${s==="pending"?`
+<button class="green" data-deposit="verified" data-id="${esc(d.id)}">Verify Deposit</button>
+<button class="red" data-deposit="rejected" data-id="${esc(d.id)}">Reject Deposit</button>
+`:""}
+
+</div>
+`;
+}).join("");
 }
 
 async function depositAction(id,decision){
- const d=deposits.find(x=>String(x.id)===String(id));
- if(!d)return;
 
- if(!confirm(decision==="verified"
-  ?"Confirm that this Vodafone Cash payment has arrived before crediting the wallet?"
-  :"Reject this deposit reference?"))return;
+const d=deposits.find(x=>String(x.id)===String(id));
+if(!d)return;
 
- try{
-  const {error}=await db.rpc("admin_review_wallet_deposit",{
-   p_deposit_id:id,
-   p_decision:decision,
-   p_note:null
-  });
-  if(error)throw error;
+if(!confirm(decision==="verified"?
+"Confirm that this Vodafone Cash payment has arrived? The wallet will be credited."
+:"Reject this deposit?"))return;
 
-  try{
-   await notify(
-    d.user_id,
-    decision==="verified"?"Wallet Deposit Verified":"Wallet Deposit Rejected",
-    decision==="verified"
-     ?"Your deposit of "+cash(d.amount)+" has been verified and added to your MYCOGROW GHANA wallet."
-     :"Your deposit of "+cash(d.amount)+" was rejected. Please contact MYCOGROW GHANA if you need assistance.",
-    "deposit_"+decision
-   );
-  }catch(e){console.warn("Notification failed:",e)}
+try{
 
-  message("message",decision==="verified"
-   ?"Deposit verified and wallet credited."
-   :"Deposit rejected.","good");
-  await load();
- }catch(e){
-  message("message","Deposit review failed: "+e.message,"error");
- }
+const {error}=await db.rpc("admin_review_wallet_deposit",{
+p_deposit_id:id,
+p_decision:decision,
+p_note:null
+});
+
+if(error)throw error;
+
+try{
+await notify(
+d.user_id,
+decision==="verified"?"Wallet Deposit Verified":"Wallet Deposit Rejected",
+decision==="verified"
+?"Your deposit of "+cash(d.amount)+" has been verified and added to your MYCOGROW GHANA wallet."
+:"Your deposit of "+cash(d.amount)+" was rejected. Please contact MYCOGROW GHANA if you need help.",
+"deposit_"+decision
+);
+}catch(e){
+console.warn("Notification failed",e);
+}
+
+showMessage("message",
+decision==="verified"?"Deposit verified and wallet credited.":"Deposit rejected.",
+"good");
+
+await load();
+
+}catch(e){
+showMessage("message","Deposit review failed: "+e.message,"error");
+}
 }
 
 /* WITHDRAWALS */
+
 function renderWithdrawals(){
- if(!withdrawals.length){
-  $("withdrawals").innerHTML="<p>No withdrawal requests found.</p>";
-  return;
- }
- $("withdrawals").innerHTML=withdrawals.map(w=>{
-  const customer=profiles[w.user_id]||{};
-  const s=String(w.status||"pending").toLowerCase();
-  return `<div class="item">
-   <b>${esc(customer.full_name||"Customer")}</b>
-   <p><b>Phone:</b> ${esc(customer.phone||"Not provided")}</p>
-   <p><b>Amount:</b> ${cash(w.amount)}</p>
-   <p><b>Withdrawal number:</b> ${esc(w.mobile_number)}</p>
-   <p><b>Account name:</b> ${esc(w.account_name)}</p>
-   <p><b>Date:</b> ${esc(date(w.created_at))}</p>
-   <p><b>Status:</b> <span class="tag">${esc(statusName(s))}</span></p>
-   ${s==="pending"?`
-    <button class="green" data-withdrawal="approved" data-id="${esc(w.id)}">Approve Withdrawal</button>
-    <button class="red" data-withdrawal="rejected" data-id="${esc(w.id)}">Reject & Refund</button>
-   `:""}
-  </div>`;
- }).join("");
+
+if(!withdrawals.length){
+$("withdrawals").innerHTML="<p>No withdrawal requests found.</p>";
+return;
+}
+
+$("withdrawals").innerHTML=withdrawals.map(w=>{
+
+const p=profiles[w.user_id]||{};
+const s=String(w.status||"pending").toLowerCase();
+
+return `
+<div class="item">
+<b>${esc(p.full_name||"Customer")}</b>
+<p><b>Email:</b> ${esc(p.email||"")}</p>
+<p><b>Amount:</b> ${cash(w.amount)}</p>
+<p><b>Withdrawal number:</b> ${esc(w.mobile_number||"Not provided")}</p>
+<p><b>Account name:</b> ${esc(w.account_name||"Not provided")}</p>
+<p><b>Date:</b> ${esc(date(w.created_at))}</p>
+<p><b>Status:</b> <span class="tag">${esc(statusName(s))}</span></p>
+
+${s==="pending"?`
+<button class="green" data-withdrawal="approved" data-id="${esc(w.id)}">Approve Withdrawal</button>
+<button class="red" data-withdrawal="rejected" data-id="${esc(w.id)}">Reject & Refund</button>
+`:""}
+
+</div>
+`;
+}).join("");
 }
 
 async function withdrawalAction(id,decision){
- const w=withdrawals.find(x=>String(x.id)===String(id));
- if(!w)return;
 
- const question=decision==="approved"
-  ?"Have you arranged the actual payment to the customer's withdrawal number? Approve this request?"
-  :"Reject this withdrawal? The reserved amount will be returned to the customer's wallet.";
+const w=withdrawals.find(x=>String(x.id)===String(id));
+if(!w)return;
 
- if(!confirm(question))return;
+const question=decision==="approved"
+?"Have you made or arranged the actual Vodafone Cash payment to the customer's number?"
+:"Reject this withdrawal? The reserved amount will be returned to the customer's wallet.";
 
- try{
-  const {error}=await db.rpc("admin_review_wallet_withdrawal",{
-   p_withdrawal_id:id,
-   p_decision:decision,
-   p_note:null
-  });
-  if(error)throw error;
+if(!confirm(question))return;
 
-  try{
-   await notify(
-    w.user_id,
-    decision==="approved"?"Withdrawal Approved":"Withdrawal Rejected",
-    decision==="approved"
-     ?"Your withdrawal request of "+cash(w.amount)+" has been approved. Please check your mobile money account."
-     :"Your withdrawal request was rejected. "+cash(w.amount)+" has been returned to your wallet.",
-    "withdrawal_"+decision
-   );
-  }catch(e){console.warn("Notification failed:",e)}
+try{
 
-  message("message",decision==="approved"
-   ?"Withdrawal approved. Ensure the customer has actually been paid."
-   :"Withdrawal rejected and funds refunded.","good");
-  await load();
- }catch(e){
-  message("message","Withdrawal review failed: "+e.message,"error");
- }
+const {error}=await db.rpc("admin_review_wallet_withdrawal",{
+p_withdrawal_id:id,
+p_decision:decision,
+p_note:null
+});
+
+if(error)throw error;
+
+try{
+await notify(
+w.user_id,
+decision==="approved"?"Withdrawal Approved":"Withdrawal Rejected",
+decision==="approved"
+?"Your withdrawal request of "+cash(w.amount)+" has been approved. Please check your mobile money account."
+:"Your withdrawal request was rejected. "+cash(w.amount)+" has been returned to your wallet.",
+"withdrawal_"+decision
+);
+}catch(e){
+console.warn("Notification failed",e);
+}
+
+showMessage("message",
+decision==="approved"?"Withdrawal approved. Confirm the customer has actually been paid.":"Withdrawal rejected and funds refunded.",
+"good");
+
+await load();
+
+}catch(e){
+showMessage("message","Withdrawal review failed: "+e.message,"error");
+}
 }
 
 /* WALLETS */
+
 function renderWallets(){
- if(!walletRows.length){
-  $("wallets").innerHTML="<p>No wallet records found.</p>";
-  return;
- }
- $("wallets").innerHTML=walletRows.map(w=>{
-  const customer=profiles[w.user_id]||{};
-  return `<div class="item">
-   <b>${esc(customer.full_name||"Customer")}</b>
-   <p>${esc(customer.email||"")}</p>
-   <p><b>Phone:</b> ${esc(customer.phone||"Not provided")}</p>
-   <p><b>Wallet balance:</b> ${cash(w.balance)}</p>
-   <p class="small">Last updated: ${esc(date(w.updated_at))}</p>
-  </div>`;
- }).join("");
+
+const term=$("walletSearch").value.toLowerCase().trim();
+
+const rows=walletRows.filter(w=>{
+const p=profiles[w.user_id]||{};
+return [p.full_name,p.email,p.phone,w.user_id].join(" ").toLowerCase().includes(term);
+});
+
+$("wallets").innerHTML=rows.length?
+rows.map(w=>{
+const p=profiles[w.user_id]||{};
+return `
+<div class="item">
+<b>${esc(p.full_name||"Customer")}</b>
+<p>${esc(p.email||"")}</p>
+<p><b>Phone:</b> ${esc(p.phone||"Not provided")}</p>
+<p><b>Wallet balance:</b> ${cash(w.balance)}</p>
+<p class="small">Last updated: ${esc(date(w.updated_at))}</p>
+</div>
+`;
+}).join("")
+:"<p>No matching wallet records found.</p>";
+}
+
+/* INVESTMENTS */
+
+function renderApps(){
+
+const term=$("applicationSearch").value.toLowerCase().trim();
+
+const rows=apps.filter(a=>{
+const p=profiles[a.user_id]||{};
+const project=projects[a.project_id]||"";
+
+return [
+p.full_name,p.email,p.phone,
+a.applicant_phone,a.applicant_location,
+a.status,project,a.additional_information
+].join(" ").toLowerCase().includes(term);
+});
+
+if(!rows.length){
+$("applications").innerHTML="<p>No applications found.</p>";
+return;
+}
+
+$("applications").innerHTML=rows.map(a=>{
+
+const p=profiles[a.user_id]||{};
+const s=String(a.status||"submitted").toLowerCase();
+
+return `
+<div class="item">
+<b>${esc(projects[a.project_id]||"Mushroom investment")}</b>
+<p><b>Customer:</b> ${esc(p.full_name||"Not provided")}</p>
+<p><b>Email:</b> ${esc(p.email||"Not provided")}</p>
+<p><b>Phone:</b> ${esc(a.applicant_phone||p.phone||"Not provided")}</p>
+<p><b>Location:</b> ${esc(a.applicant_location||"Not provided")}</p>
+<p><b>Amount:</b> ${cash(a.amount)}</p>
+<p><b>Quantity:</b> ${esc(a.quantity??"Not provided")}</p>
+<p><b>Additional information:</b> ${esc(a.additional_information||"None")}</p>
+<p><b>Date:</b> ${esc(date(a.created_at))}</p>
+<p><b>Status:</b> <span class="tag">${esc(statusName(s))}</span></p>
+
+${s==="submitted"?`
+<button class="green" data-app="approved" data-id="${esc(a.id)}">Approve</button>
+<button class="red" data-app="rejected" data-id="${esc(a.id)}">Reject & Refund</button>
+`:""}
+
+</div>
+`;
+}).join("");
+}
+
+async function appAction(id,decision){
+
+const a=apps.find(x=>String(x.id)===String(id));
+if(!a)return;
+
+if(!confirm(decision==="rejected"?
+"Reject this investment? The wallet amount should be refunded."
+:"Approve this investment?"))return;
+
+try{
+
+const {error}=await db.rpc("admin_review_wallet_investment",{
+p_application_id:id,
+p_decision:decision,
+p_note:null
+});
+
+if(error)throw error;
+
+try{
+await notify(
+a.user_id,
+decision==="approved"?"Investment Approved":"Investment Rejected",
+decision==="approved"
+?"Your MYCOGROW GHANA investment has been approved."
+:"Your investment was rejected. "+cash(a.amount)+" has been returned to your wallet.",
+"application_"+decision
+);
+}catch(e){
+console.warn("Notification failed",e);
+}
+
+showMessage("message",
+decision==="approved"?"Investment approved successfully.":"Investment rejected. Refund process submitted.",
+"good");
+
+await load();
+
+}catch(e){
+showMessage("message","Investment review failed: "+e.message,"error");
+}
 }
 
 /* TRANSACTIONS */
+
 function renderTransactions(){
- if(!transactions.length){
-  $("transactions").innerHTML="<p>No wallet transactions yet.</p>";
-  return;
- }
- $("transactions").innerHTML=transactions.map(t=>{
-  const customer=profiles[t.user_id]||{};
-  return `<div class="item">
-   <b>${esc(customer.full_name||"Customer")}</b>
-   <p><b>Type:</b> ${esc(statusName(t.transaction_type))}</p>
-   <p><b>Amount:</b> ${cash(t.amount)}</p>
-   <p><b>Description:</b> ${esc(t.description||"")}</p>
-   <p><b>Reference:</b> ${esc(t.reference_id||"")}</p>
-   <p><b>Date:</b> ${esc(date(t.created_at))}</p>
-  </div>`;
- }).join("");
+
+$("transactions").innerHTML=transactions.length?
+transactions.map(t=>{
+
+const p=profiles[t.user_id]||{};
+
+return `
+<div class="item">
+<b>${esc(p.full_name||"Customer")}</b>
+<p><b>Email:</b> ${esc(p.email||"")}</p>
+<p><b>Type:</b> ${esc(statusName(t.transaction_type))}</p>
+<p><b>Amount:</b> ${cash(t.amount)}</p>
+<p><b>Description:</b> ${esc(t.description||"")}</p>
+<p><b>Reference:</b> ${esc(t.reference_id??"")}</p>
+<p><b>Date:</b> ${esc(date(t.created_at))}</p>
+</div>
+`;
+}).join("")
+:"<p>No wallet transactions yet.</p>";
 }
 
-/* OLD PAYMENT RECORDS — DISPLAY ONLY */
-function renderLegacyPayments(rows){
- if(!rows.length){
-  $("legacyPayments").innerHTML="<p>No legacy payment records found.</p>";
-  return;
- }
- $("legacyPayments").innerHTML=rows.map(p=>`
-  <div class="item">
-   <p><b>Payment ID:</b> ${esc(p.id)}</p>
-   <p><b>Application:</b> ${esc(p.application_id)}</p>
-   <p><b>Amount:</b> ${cash(p.amount)}</p>
-   <p><b>Reference:</b> ${esc(p.reference)}</p>
-   <p><b>Status:</b> ${esc(statusName(p.status))}</p>
-   <p><b>Date:</b> ${esc(date(p.created_at))}</p>
-  </div>
- `).join("");
+/* NOTIFICATIONS */
+
+function renderCustomerChoices(){
+
+const select=$("noticeRecipient");
+const old=select.value;
+
+select.innerHTML=
+'<option value="all">All customers</option>'+
+customers.map(p=>`
+<option value="${esc(p.id)}">
+${esc(p.full_name||p.email||p.id)}${p.email?" — "+esc(p.email):""}
+</option>
+`).join("");
+
+if([...select.options].some(o=>o.value===old)){
+select.value=old;
+}
+
+$("customerList").innerHTML=customers.length?
+customers.map(p=>`
+<div class="item">
+<b>${esc(p.full_name||"Customer")}</b>
+<p>${esc(p.email||"No email")}</p>
+<p>${esc(p.phone||"No phone number")}</p>
+</div>
+`).join("")
+:"<p>No customer profiles found.</p>";
+}
+
+async function sendNotification(){
+
+const title=$("noticeTitle").value.trim();
+const body=$("noticeMessage").value.trim();
+const recipient=$("noticeRecipient").value;
+const type=$("noticeType").value;
+
+hide("noticeStatus");
+
+if(!title||!body){
+showMessage("noticeStatus","Enter both a notification title and message.","error");
+return;
+}
+
+const targets=recipient==="all"
+?customers
+:customers.filter(p=>p.id===recipient);
+
+if(!targets.length){
+showMessage("noticeStatus","No matching customer was found.","error");
+return;
+}
+
+if(!confirm(`Send this notification to ${targets.length} customer(s)?`)){
+return;
+}
+
+$("sendNotice").disabled=true;
+$("sendNotice").textContent="Sending...";
+
+try{
+
+const rows=targets.map(p=>({
+user_id:p.id,
+title:title,
+message:body,
+type:type,
+is_read:false
+}));
+
+const {error}=await db.from("notification_logs").insert(rows);
+
+if(error)throw error;
+
+showMessage(
+"noticeStatus",
+`Notification sent successfully to ${targets.length} customer(s).`,
+"good"
+);
+
+$("noticeTitle").value="";
+$("noticeMessage").value="";
+
+}catch(e){
+
+showMessage("noticeStatus","Could not send notification: "+e.message,"error");
+
+}finally{
+
+$("sendNotice").disabled=false;
+$("sendNotice").textContent="Send Notification";
+
+}
 }
 
 /* EVENTS */
-$("unlock").addEventListener("click",unlock);
-$("pin").addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
-$("refresh").addEventListener("click",load);
-$("search").addEventListener("input",renderApps);
 
-$("applications").addEventListener("click",e=>{
- const b=e.target.closest("[data-app]");
- if(b)appAction(b.dataset.id,b.dataset.app);
+$("unlock").addEventListener("click",unlock);
+
+$("pin").addEventListener("keydown",e=>{
+if(e.key==="Enter")unlock();
 });
-$("deposits").addEventListener("click",e=>{
- const b=e.target.closest("[data-deposit]");
- if(b)depositAction(b.dataset.id,b.dataset.deposit);
-});
-$("withdrawals").addEventListener("click",e=>{
- const b=e.target.closest("[data-withdrawal]");
- if(b)withdrawalAction(b.dataset.id,b.dataset.withdrawal);
-});
+
+$("refresh").addEventListener("click",load);
 
 $("logout").addEventListener("click",async()=>{
- if(!confirm("Sign out?"))return;
- try{
-  const {error}=await db.auth.signOut();
-  if(error)throw error;
-  $("dashboard").classList.add("hidden");
-  $("pinPanel").classList.remove("hidden");
-  $("pin").value="";
-  message("loginMessage","Signed out successfully.","good");
- }catch(e){
-  message("message","Sign out failed: "+e.message,"error");
- }
+
+if(!confirm("Sign out of the administrator account?"))return;
+
+try{
+
+const {error}=await db.auth.signOut();
+if(error)throw error;
+
+$("dashboard").classList.add("hidden");
+$("pinPanel").classList.remove("hidden");
+$("pin").value="";
+
+showMessage("loginMessage","Signed out successfully.","good");
+
+}catch(e){
+
+showMessage("message","Sign out failed: "+e.message,"error");
+
+}
 });
+
+document.querySelector(".nav").addEventListener("click",e=>{
+const b=e.target.closest("[data-tab]");
+if(b)setTab(b.dataset.tab);
+});
+
+$("deposits").addEventListener("click",e=>{
+const b=e.target.closest("[data-deposit]");
+if(b)depositAction(b.dataset.id,b.dataset.deposit);
+});
+
+$("withdrawals").addEventListener("click",e=>{
+const b=e.target.closest("[data-withdrawal]");
+if(b)withdrawalAction(b.dataset.id,b.dataset.withdrawal);
+});
+
+$("applications").addEventListener("click",e=>{
+const b=e.target.closest("[data-app]");
+if(b)appAction(b.dataset.id,b.dataset.app);
+});
+
+$("walletSearch").addEventListener("input",renderWallets);
+$("applicationSearch").addEventListener("input",renderApps);
+$("sendNotice").addEventListener("click",sendNotification);
+
 })();
 </script>
 </body>
