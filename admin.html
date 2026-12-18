@@ -3,19 +3,17 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MYCOGROW GHANA - Admin V2</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MYCOGROW GHANA | Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f2f5f1;color:#193b2a;font-family:Arial,sans-serif}
-header{background:#10251b;color:white;padding:24px 16px}
+header{background:#10251b;color:white;padding:23px 16px}
 header h1{margin:0;color:#d6ad55}
-header p{margin-bottom:0}
 main{max-width:1050px;margin:24px auto;padding:0 14px}
-.panel{background:white;border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 3px 12px #0001}
-h2{margin-top:0}
-input{width:100%;padding:14px;margin:8px 0;border:1px solid #ccd5cd;border-radius:8px;font-size:15px}
+.panel,.application{background:white;border-radius:12px;padding:19px;margin-bottom:17px;box-shadow:0 3px 12px #0001}
+input{width:100%;padding:14px;border:1px solid #ccd5cd;border-radius:8px;margin:8px 0;font-size:16px}
 button{padding:12px 16px;border:0;border-radius:7px;font-weight:bold;cursor:pointer;margin:4px}
 .gold{background:#d6ad55;color:#10251b}
 .dark{background:#193b2a;color:white}
@@ -24,16 +22,14 @@ button{padding:12px 16px;border:0;border-radius:7px;font-weight:bold;cursor:poin
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
 .stat{background:#193b2a;color:white;padding:18px;border-radius:12px}
 .stat small{color:#e6cb88}
-.stat strong{display:block;font-size:28px;margin-top:9px}
-.application{background:white;padding:18px;border:1px solid #dce5dc;border-radius:12px;margin:14px 0}
-.application h3{margin-top:0}
-.details{line-height:1.9;font-size:14px;overflow-wrap:anywhere}
+.stat strong{display:block;font-size:27px;margin-top:8px}
+.details{font-size:14px;line-height:1.9;overflow-wrap:anywhere}
 .status{display:inline-block;padding:5px 10px;border-radius:20px;background:#fff0ca;color:#805d13;font-weight:bold}
 .status.approved{background:#dff3e5;color:#176b35}
 .status.rejected{background:#fde4e4;color:#a52d2d}
 .hidden{display:none}
-.muted{color:#68766d;font-size:13px}
 .error{color:#b32626}
+.muted{color:#68766d;font-size:13px}
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
@@ -41,25 +37,17 @@ button{padding:12px 16px;border:0;border-radius:7px;font-weight:bold;cursor:poin
 
 <header>
 <h1>MYCOGROW GHANA</h1>
-<p>Admin Dashboard <strong>• VERSION 2</strong></p>
+<p>Admin Dashboard • PIN ACCESS</p>
 </header>
 
 <main>
 
 <section id="pinPanel" class="panel">
-<h2>Admin PIN</h2>
+<h2>Admin Access</h2>
 <p>Enter your admin PIN to continue.</p>
-<input id="pin" type="password" placeholder="Enter PIN">
-<button class="gold" onclick="checkPin()">Continue</button>
+<input id="pin" type="password" inputmode="numeric" placeholder="Enter PIN">
+<button class="gold" onclick="unlock()">OPEN DASHBOARD</button>
 <p id="pinError" class="error"></p>
-</section>
-
-<section id="loginPanel" class="panel hidden">
-<h2>Admin Login</h2>
-<input id="email" type="email" placeholder="Admin email">
-<input id="password" type="password" placeholder="Password">
-<button class="dark" onclick="login()">Sign In</button>
-<p id="loginError" class="error"></p>
 </section>
 
 <section id="dashboard" class="hidden">
@@ -80,8 +68,8 @@ button{padding:12px 16px;border:0;border-radius:7px;font-weight:bold;cursor:poin
 
 <div class="panel">
 <h2>Customer Applications</h2>
-<input id="search" placeholder="Search by customer, phone or project..." oninput="renderApplications()">
-<div id="applicationList">Loading applications...</div>
+<input id="search" placeholder="Search customer, phone or project..." oninput="renderApplications()">
+<div id="applicationList">Loading...</div>
 </div>
 
 </section>
@@ -98,68 +86,62 @@ let applications=[];
 let profiles={};
 let projects={};
 
-function safe(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
+function safe(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  })[c]);
 }
 
-function checkPin(){
- if(document.getElementById("pin").value===ADMIN_PIN){
-  document.getElementById("pinPanel").classList.add("hidden");
-  document.getElementById("loginPanel").classList.remove("hidden");
- }else{
-  document.getElementById("pinError").textContent="Incorrect PIN.";
- }
-}
+async function unlock(){
+ const message=document.getElementById("pinError");
 
-document.getElementById("pin").addEventListener("keydown",e=>{
- if(e.key==="Enter")checkPin();
-});
-
-async function login(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- const message=document.getElementById("loginError");
- message.textContent="Signing in...";
-
- const {data,error}=await db.auth.signInWithPassword({email,password});
-
- if(error){
-  message.textContent=error.message;
+ if(document.getElementById("pin").value!==ADMIN_PIN){
+  message.textContent="Incorrect PIN.";
   return;
  }
+
+ message.textContent="Checking saved admin session...";
+
+ const {data,error}=await db.auth.getSession();
+
+ if(error||!data.session){
+  message.textContent="No active admin session. Sign in to your admin account in this browser first, then return here.";
+  return;
+ }
+
+ const user=data.session.user;
 
  const {data:profile,error:profileError}=await db
- .from("profiles")
- .select("role,email")
- .eq("id",data.user.id)
- .single();
+  .from("profiles")
+  .select("role,email")
+  .eq("id",user.id)
+  .single();
 
  if(profileError||!profile||profile.role!=="admin"){
-  await db.auth.signOut();
-  message.textContent="This account does not have admin access.";
+  message.textContent="This saved session does not have admin access.";
   return;
  }
 
- document.getElementById("loginPanel").classList.add("hidden");
+ document.getElementById("pinPanel").classList.add("hidden");
  document.getElementById("dashboard").classList.remove("hidden");
- document.getElementById("adminEmail").textContent="Signed in as "+(profile.email||data.user.email);
+ document.getElementById("adminEmail").textContent="Admin: "+(profile.email||user.email);
 
  await loadApplications();
 }
+
+document.getElementById("pin").addEventListener("keydown",e=>{
+ if(e.key==="Enter")unlock();
+});
 
 async function loadApplications(){
  const list=document.getElementById("applicationList");
  list.textContent="Loading applications...";
 
- const {data,error}=await db
-  .from("applications")
-  .select("*")
-  .order("created_at",{ascending:false});
+ const {data,error}=await db.from("applications")
+  .select("*").order("created_at",{ascending:false});
 
  if(error){
-  list.innerHTML='<p class="error">Applications error: '+safe(error.message)+'</p>';
+  list.innerHTML='<p class="error">Error: '+safe(error.message)+'</p>';
   return;
  }
 
@@ -171,31 +153,24 @@ async function loadApplications(){
  const projectIds=[...new Set(applications.map(a=>a.project_id).filter(Boolean))];
 
  if(userIds.length){
-  const {data:rows,error:profileError}=await db
-   .from("profiles")
-   .select("id,full_name,email,phone")
-   .in("id",userIds);
+  const {data:rows,error}=await db.from("profiles")
+   .select("id,full_name,email,phone").in("id",userIds);
 
-  if(profileError){
-   list.innerHTML='<p class="error">Could not retrieve customer names: '+safe(profileError.message)+'</p><p>Check the admin profile access policy in Supabase.</p>';
-   updateStats();
+  if(error){
+   list.innerHTML='<p class="error">Could not load customer names: '+safe(error.message)+'</p>';
    return;
   }
-
   (rows||[]).forEach(p=>profiles[p.id]=p);
  }
 
  if(projectIds.length){
-  const {data:rows,error:projectError}=await db
-   .from("projects")
-   .select("id,name")
-   .in("id",projectIds);
+  const {data:rows,error}=await db.from("projects")
+   .select("id,name").in("id",projectIds);
 
-  if(projectError){
-   list.innerHTML='<p class="error">Could not retrieve project names: '+safe(projectError.message)+'</p>';
+  if(error){
+   list.innerHTML='<p class="error">Could not load projects: '+safe(error.message)+'</p>';
    return;
   }
-
   (rows||[]).forEach(p=>projects[p.id]=p.name);
  }
 
@@ -205,30 +180,23 @@ async function loadApplications(){
 
 function updateStats(){
  document.getElementById("total").textContent=applications.length;
-
  document.getElementById("pending").textContent=
  applications.filter(a=>["submitted","pending","paid_pending_review"].includes((a.status||"").toLowerCase())).length;
-
  document.getElementById("approved").textContent=
  applications.filter(a=>(a.status||"").toLowerCase()==="approved").length;
-
  document.getElementById("rejected").textContent=
  applications.filter(a=>(a.status||"").toLowerCase()==="rejected").length;
 }
 
 function renderApplications(){
- const list=document.getElementById("applicationList");
  const term=document.getElementById("search").value.toLowerCase().trim();
+ const list=document.getElementById("applicationList");
 
  const filtered=applications.filter(a=>{
   const p=profiles[a.user_id]||{};
   const project=projects[a.project_id]||"Unknown project";
-  const text=[
-   p.full_name,p.email,p.phone,a.applicant_phone,
-   a.applicant_location,project,a.status
-  ].join(" ").toLowerCase();
-
-  return text.includes(term);
+  return [p.full_name,p.email,p.phone,a.applicant_phone,
+   a.applicant_location,project,a.status].join(" ").toLowerCase().includes(term);
  });
 
  if(!filtered.length){
@@ -238,51 +206,40 @@ function renderApplications(){
 
  list.innerHTML=filtered.map(a=>{
   const p=profiles[a.user_id]||{};
-  const name=p.full_name||"Name not available";
-  const phone=a.applicant_phone||p.phone||"Not provided";
-  const project=projects[a.project_id]||"Unknown project";
   const status=(a.status||"submitted").toLowerCase();
-  const amount=Number(a.amount||0).toFixed(2);
-  const quantity=Number(a.quantity||1);
   const date=a.created_at?new Date(a.created_at).toLocaleString():"Not available";
 
-  return `
-  <div class="application">
-   <h3>${safe(project)}</h3>
+  return `<article class="application">
+   <h3>${safe(projects[a.project_id]||"Unknown project")}</h3>
    <div class="details">
-    <strong>Customer name:</strong> ${safe(name)}<br>
-    <strong>Email:</strong> ${safe(p.email||"Not provided")}<br>
-    <strong>Customer ID:</strong> ${safe(a.user_id)}<br>
-    <strong>Phone:</strong> ${safe(phone)}<br>
-    <strong>Location:</strong> ${safe(a.applicant_location||"Not provided")}<br>
-    <strong>Amount:</strong> GH₵ ${amount}<br>
-    <strong>Quantity:</strong> ${quantity}<br>
-    <strong>Additional information:</strong> ${safe(a.additional_information||"None")}<br>
-    <strong>Submitted:</strong> ${safe(date)}<br>
-    <strong>Status:</strong> <span class="status ${safe(status)}">${safe(status.replaceAll("_"," "))}</span>
+   <strong>Customer name:</strong> ${safe(p.full_name||"Name unavailable")}<br>
+   <strong>Email:</strong> ${safe(p.email||"Not provided")}<br>
+   <strong>Customer ID:</strong> ${safe(a.user_id)}<br>
+   <strong>Phone:</strong> ${safe(a.applicant_phone||p.phone||"Not provided")}<br>
+   <strong>Location:</strong> ${safe(a.applicant_location||"Not provided")}<br>
+   <strong>Amount:</strong> GH₵ ${Number(a.amount||0).toFixed(2)}<br>
+   <strong>Quantity:</strong> ${Number(a.quantity||1)}<br>
+   <strong>Additional information:</strong> ${safe(a.additional_information||"None")}<br>
+   <strong>Submitted:</strong> ${safe(date)}<br>
+   <strong>Status:</strong> <span class="status ${safe(status)}">${safe(status.replaceAll("_"," "))}</span>
    </div>
-   <div style="margin-top:12px">
-    ${status!=="approved"?`<button class="green" onclick="changeStatus('${safe(a.id)}','approved')">Approve</button>`:""}
-    ${status!=="rejected"?`<button class="red" onclick="changeStatus('${safe(a.id)}','rejected')">Reject</button>`:""}
-   </div>
-  </div>`;
+   ${status!=="approved"?`<button class="green" onclick="changeStatus('${safe(a.id)}','approved')">Approve</button>`:""}
+   ${status!=="rejected"?`<button class="red" onclick="changeStatus('${safe(a.id)}','rejected')">Reject</button>`:""}
+  </article>`;
  }).join("");
 }
 
 async function changeStatus(id,status){
  if(!confirm("Are you sure you want to "+status+" this application?"))return;
 
- const {error}=await db
-  .from("applications")
-  .update({status})
-  .eq("id",id);
+ const {error}=await db.from("applications").update({status}).eq("id",id);
 
  if(error){
   alert("Update failed: "+error.message);
   return;
  }
 
- alert("Application "+status+".");
+ alert("Application "+status+" successfully.");
  await loadApplications();
 }
 
@@ -291,11 +248,10 @@ async function logout(){
  applications=[];
  profiles={};
  projects={};
-
  document.getElementById("dashboard").classList.add("hidden");
- document.getElementById("loginPanel").classList.remove("hidden");
- document.getElementById("password").value="";
- document.getElementById("loginError").textContent="";
+ document.getElementById("pinPanel").classList.remove("hidden");
+ document.getElementById("pin").value="";
+ document.getElementById("pinError").textContent="You have signed out.";
 }
 </script>
 </body>
