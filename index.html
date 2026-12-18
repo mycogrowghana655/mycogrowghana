@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102d20">
 <title>MYCOGROW GHANA | Mushroom Investment</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -11,80 +11,73 @@
 :root{--green:#123b2b;--dark:#091f16;--gold:#d7b45a;--cream:#f7f6ef;--muted:#68766d}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:#203329}
+body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:#203329}
 header{background:var(--dark);color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.brand{font-size:21px;font-weight:900;color:var(--gold);letter-spacing:1px}
+.brand{font-size:21px;font-weight:900;color:var(--gold)}
 nav{display:flex;gap:18px;flex-wrap:wrap}
 nav a{color:white;text-decoration:none;font-size:14px}
 nav a:hover{color:var(--gold)}
-.cart-button,.btn{background:var(--gold);color:#17271d;border:0;border-radius:6px;padding:13px 20px;font-weight:bold;cursor:pointer}
-.cart-button{border-radius:25px;padding:11px 17px}
+button,.btn{cursor:pointer;font-weight:bold;border:0;border-radius:6px;padding:12px 17px}
+.btn,.cart-button{background:var(--gold);color:#17271d}
+.cart-button{border-radius:25px}
+.small-btn{background:var(--green);color:white}
+.secondary{background:#e8eee8;color:var(--green)}
 .hero{background:linear-gradient(90deg,rgba(5,30,19,.9),rgba(5,30,19,.4)),url('https://commons.wikimedia.org/wiki/Special:FilePath/Oyster_Mushrooms.jpg?width=1600') center/cover;min-height:400px;color:white;display:flex;align-items:center;padding:55px 7%}
 .hero-content{max-width:650px}
 .hero h1{font-size:clamp(34px,6vw,58px);margin:0 0 15px;line-height:1.08}
 .hero p{font-size:18px;line-height:1.6}
 .gold{color:var(--gold)}
-section{padding:48px 5%}
-.section-title{text-align:center;margin:0 0 10px;color:var(--green);font-size:30px}
+section{padding:45px 5%}
+.section-title{text-align:center;color:var(--green);font-size:30px}
 .section-sub{text-align:center;color:var(--muted);margin:0 auto 28px;max-width:680px;line-height:1.6}
 .account-area,.investment-area{background:#e9eee8}
-.panel,.investment-box{max-width:850px;margin:auto;background:white;border-radius:12px;padding:22px;box-shadow:0 4px 15px #0000000d}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.panel,.investment-box{max-width:900px;margin:auto;background:white;border-radius:12px;padding:22px;box-shadow:0 4px 15px #0000000d}
 label{display:block;font-weight:bold;margin:13px 0 6px;color:var(--green)}
 input,textarea{width:100%;padding:13px;border:1px solid #cbd4cc;border-radius:6px;font:inherit;background:white}
-textarea{min-height:110px;resize:vertical}
-.small-btn{border:0;background:var(--green);color:white;padding:12px 16px;border-radius:6px;font-weight:bold;cursor:pointer}
-.secondary{background:#e8eee8;color:var(--green)}
+textarea{min-height:90px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .button-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .status{padding:12px;border-radius:6px;background:#f0f4ef;margin-top:12px;line-height:1.5}
 .hidden{display:none!important}
 .filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:20px 0 28px}
-.filters button{border:1px solid #cbd4cc;background:white;color:var(--green);padding:10px 15px;border-radius:22px;cursor:pointer}
-.filters button.active,.filters button:hover{background:var(--green);color:white}
+.filters button{border:1px solid #cbd4cc;background:white;color:var(--green);border-radius:22px}
+.filters button.active{background:var(--green);color:white}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
 .product{background:white;border-radius:12px;overflow:hidden;box-shadow:0 5px 18px #102d1c12;display:flex;flex-direction:column}
 .product img{width:100%;height:190px;object-fit:cover;background:#e5e8e2}
 .product-info{padding:16px;display:flex;flex-direction:column;flex:1}
 .product h3{margin:0 0 8px;color:var(--green);font-size:18px}
-.product p{margin:0 0 13px;color:var(--muted);font-size:13px;line-height:1.5;flex:1}
+.product p{color:var(--muted);font-size:13px;line-height:1.5;flex:1}
 .price{font-weight:900;color:#9b741c;font-size:20px;margin-bottom:13px}
-.invest{width:100%;border:0;background:var(--green);color:white;padding:13px;border-radius:6px;font-weight:bold;cursor:pointer}
-.invest:hover{background:#20563d}
-.photo-credit{font-size:10px;color:#66756b;padding:0 16px 12px}
-.photo-credit a{color:inherit}
+.invest{width:100%;background:var(--green);color:white}
+.photo-credit{font-size:10px;padding:0 16px 12px}
 .investment-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #e7eae5}
-.qty button{border:0;background:#e7eee8;border-radius:5px;padding:7px 11px;cursor:pointer}
+.qty button{background:#e7eee8;padding:7px 11px}
 .total{font-size:22px;font-weight:900;text-align:right;color:var(--green);margin:20px 0}
 .notice{background:#fff7df;border-left:4px solid var(--gold);padding:14px;margin:18px 0;line-height:1.6;font-size:14px}
-.application-card{border:1px solid #e1e7e1;border-radius:8px;padding:14px;margin:12px 0;background:#fff}
-.application-card strong{color:var(--green)}
+.application-card,.notification-card{border:1px solid #e1e7e1;border-radius:8px;padding:14px;margin:12px 0;background:white}
 .payment-box{background:#f3f7f1;border:1px solid #d9e5d9;border-radius:8px;padding:15px;margin-top:14px}
-.payment-number{font-size:25px;font-weight:900;color:var(--green);letter-spacing:1px;margin:8px 0}
-.payment-status{padding:9px;background:#fff7df;border-radius:6px;margin:10px 0;font-weight:bold}
-.notification-card{border:1px solid #dfe7df;border-radius:8px;padding:14px;margin:10px 0;background:#fff}
+.payment-number{font-size:25px;font-weight:900;color:var(--green);margin:8px 0}
+.wallet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}
+.wallet-card{background:#f0f5ef;padding:17px;border-radius:9px}
+.wallet-card strong{display:block;color:var(--green);font-size:13px}
+.wallet-card span{display:block;font-size:23px;font-weight:900;margin-top:8px}
 .notification-card.unread{border-left:4px solid var(--gold);background:#fffdf5}
-.notification-card h4{margin:0 0 7px;color:var(--green)}
-.notification-card p{margin:0 0 8px;line-height:1.5}
-.notification-card small{color:var(--muted)}
-.notification-card button{display:block;margin-top:10px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
 .step{background:white;padding:20px;border-radius:10px;text-align:center}
 .step strong{display:block;color:var(--green);font-size:18px;margin-bottom:8px}
 footer{background:var(--dark);color:#e9eee8;text-align:center;padding:30px 5%;line-height:1.7}
 footer strong{color:var(--gold)}
+small{color:var(--muted)}
 @media(max-width:600px){
-header{justify-content:center;text-align:center}
-nav{justify-content:center}
+header{justify-content:center;text-align:center}nav{justify-content:center}
 .hero{min-height:340px;padding:40px 6%}
 .form-grid{grid-template-columns:1fr}
-section{padding:38px 4%}
+section{padding:35px 4%}
 .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.product img{height:145px}
-.product-info{padding:11px}
-.product h3{font-size:15px}
-.product p{font-size:12px}
-.price{font-size:17px}
-.invest{font-size:12px;padding:11px 5px}
+.product img{height:145px}.product-info{padding:11px}
+.product h3{font-size:15px}.product p{font-size:12px}
+.price{font-size:17px}.invest{font-size:12px;padding:11px 5px}
 }
 </style>
 </head>
@@ -97,9 +90,7 @@ section{padding:38px 4%}
   <a href="#account">Account</a><a href="#how">How to Invest</a>
   <a href="#contact">Contact</a>
  </nav>
- <button class="cart-button" onclick="document.getElementById('investments').scrollIntoView()">
- My Investments (<span id="investmentCount">0</span>)
- </button>
+ <button class="cart-button" onclick="document.getElementById('investments').scrollIntoView()">My Investments (<span id="investmentCount">0</span>)</button>
 </header>
 
 <div class="hero" id="home">
@@ -112,45 +103,71 @@ section{padding:38px 4%}
 
 <section class="account-area" id="account">
  <h2 class="section-title">Customer Account</h2>
- <p class="section-sub">Create an account or sign in to submit and track your investment applications and payments.</p>
+ <p class="section-sub">Create an account or sign in to access your wallet and manage your investments.</p>
 
  <div class="panel" id="authPanel">
   <h3>Create Your Account / Sign In</h3>
-  <label for="authName">Full Name (for new accounts)</label>
-  <input id="authName" placeholder="Enter your full name">
-  <label for="authPhone">Phone Number</label>
-  <input id="authPhone" type="tel" placeholder="Enter your phone number">
-  <label for="authEmail">Email Address</label>
-  <input id="authEmail" type="email" placeholder="Enter your email">
-  <label for="authPassword">Password</label>
-  <input id="authPassword" type="password" placeholder="Enter your password">
+  <label>Full Name (new accounts)</label><input id="authName" placeholder="Enter your full name">
+  <label>Phone Number</label><input id="authPhone" type="tel" placeholder="Enter your phone number">
+  <label>Email Address</label><input id="authEmail" type="email" placeholder="Enter your email">
+  <label>Password</label><input id="authPassword" type="password" placeholder="Enter your password">
   <div class="button-row">
    <button class="small-btn" onclick="signUp()">CREATE ACCOUNT</button>
    <button class="small-btn secondary" onclick="signIn()">SIGN IN</button>
   </div>
-  <div id="authStatus" class="status" aria-live="polite">Please create an account or sign in.</div>
+  <div id="authStatus" class="status">Please create an account or sign in.</div>
  </div>
 
  <div class="panel hidden" id="customerPanel">
   <h3>Welcome, <span id="welcomeName">Customer</span>!</h3>
   <p id="customerEmail"></p>
   <div class="button-row">
-   <button class="small-btn" onclick="refreshCustomerDashboard()">REFRESH DASHBOARD</button>
+   <button class="small-btn" onclick="refreshDashboard()">REFRESH DASHBOARD</button>
    <button class="small-btn secondary" onclick="signOut()">LOG OUT</button>
   </div>
 
-  <h3>My Notifications <span id="unreadCount"></span></h3>
-  <p class="section-sub" style="text-align:left;margin:0 0 12px">Updates about your applications and payment verification from MYCOGROW GHANA.</p>
-  <div id="myNotifications">Loading your notifications...</div>
+  <h3>My Wallet</h3>
+  <div class="wallet-grid">
+   <div class="wallet-card"><strong>AVAILABLE BALANCE</strong><span id="walletBalance">GH₵0.00</span></div>
+   <div class="wallet-card"><strong>PENDING DEPOSITS</strong><span id="pendingDeposits">GH₵0.00</span></div>
+   <div class="wallet-card"><strong>PENDING WITHDRAWALS</strong><span id="pendingWithdrawals">GH₵0.00</span></div>
+  </div>
 
-  <h3>My Investment Applications & Payments</h3>
-  <div id="myApplications">Loading your applications...</div>
+  <div class="payment-box">
+   <h3>Deposit to Wallet</h3>
+   <p>Send your deposit to the Vodafone Cash account below. Then submit your transaction reference. Your wallet is credited only after admin verification.</p>
+   <strong>Account name: Joycelyn Obeng</strong>
+   <div class="payment-number">0501101288</div>
+   <label>Deposit Amount (GH₵)</label><input id="depositAmount" type="number" min="1" step="0.01" placeholder="Enter amount">
+   <label>Vodafone Cash Transaction Reference</label><input id="depositReference" placeholder="Enter transaction reference">
+   <button class="small-btn" onclick="submitDeposit()">SUBMIT DEPOSIT</button>
+   <p id="depositStatus" class="status"></p>
+  </div>
+
+  <div class="payment-box">
+   <h3>Request a Withdrawal</h3>
+   <p>Withdrawal requests are reviewed by the MYCOGROW GHANA admin team.</p>
+   <label>Amount (GH₵)</label><input id="withdrawAmount" type="number" min="1" step="0.01" placeholder="Enter amount">
+   <label>Mobile Money Number</label><input id="withdrawPhone" type="tel" placeholder="Number to receive payment">
+   <label>Account Name</label><input id="withdrawName" placeholder="Mobile Money account name">
+   <button class="small-btn" onclick="requestWithdrawal()">REQUEST WITHDRAWAL</button>
+   <p id="withdrawStatus" class="status"></p>
+  </div>
+
+  <h3>My Notifications <span id="unreadCount"></span></h3>
+  <div id="myNotifications">Loading notifications...</div>
+
+  <h3>My Wallet Transactions</h3>
+  <div id="myTransactions">Loading transactions...</div>
+
+  <h3>My Investment Applications</h3>
+  <div id="myApplications">Loading applications...</div>
  </div>
 </section>
 
 <section id="products">
  <h2 class="section-title">Our Mushroom Projects</h2>
- <p class="section-sub">Explore our mushroom products and project opportunities. Select an option to prepare an investment application.</p>
+ <p class="section-sub">Choose a project and add it to your investment selection.</p>
  <div class="filters">
   <button class="active" onclick="filterProducts('all',this)">All Projects</button>
   <button onclick="filterProducts('fresh',this)">Fresh Mushrooms</button>
@@ -163,39 +180,32 @@ section{padding:38px 4%}
 
 <section class="investment-area" id="investments">
  <h2 class="section-title">My Investment Selection</h2>
- <p class="section-sub">Review your selected projects and prepare your application.</p>
+ <p class="section-sub">Investments are deducted from your wallet when submitted successfully.</p>
  <div class="investment-box">
   <div id="investmentItems">Your investment selection is empty.</div>
   <div class="total">Estimated Selection: <span id="investmentTotal">GH₵0.00</span></div>
   <h3>Applicant Details</h3>
   <div class="form-grid">
-   <div><label for="customerName">Full Name</label><input id="customerName" placeholder="Enter your full name"></div>
-   <div><label for="customerPhone">Phone Number</label><input id="customerPhone" type="tel" placeholder="Enter your phone number"></div>
+   <div><label>Full Name</label><input id="customerName" placeholder="Enter your full name"></div>
+   <div><label>Phone Number</label><input id="customerPhone" type="tel" placeholder="Enter your phone number"></div>
   </div>
-  <label for="customerLocation">Location</label>
-  <input id="customerLocation" placeholder="Enter your town or location">
-  <label for="customerNote">Additional Information</label>
-  <textarea id="customerNote" placeholder="Enter any additional information"></textarea>
-  <div class="notice">
-   <strong>Important investment information:</strong>
-   Submitting an application does not mean it has been accepted.
-   MYCOGROW GHANA must confirm project details, availability and terms.
-   Returns are not guaranteed. Only pay after your application is approved.
-  </div>
-  <button class="btn" style="width:100%" onclick="submitApplication()">SUBMIT INVESTMENT APPLICATION</button>
-  <p id="applicationStatus" class="status" aria-live="polite"></p>
+  <label>Location</label><input id="customerLocation" placeholder="Enter your town or location">
+  <label>Additional Information</label><textarea id="customerNote" placeholder="Additional information"></textarea>
+  <div class="notice"><strong>Important:</strong> Your wallet will be charged when an investment application is successfully submitted. Applications are subject to admin review. If an investment is rejected, the amount will be returned to your wallet. Returns are not guaranteed.</div>
+  <button class="btn" style="width:100%" id="submitInvestmentButton" onclick="submitInvestment()">INVEST FROM MY WALLET</button>
+  <p id="applicationStatus" class="status"></p>
  </div>
 </section>
 
 <section id="how">
  <h2 class="section-title">How to Invest</h2>
- <p class="section-sub">Follow these steps to submit an application.</p>
+ <p class="section-sub">Follow these steps to use MYCOGROW GHANA.</p>
  <div class="steps">
-  <div class="step"><strong>1. Explore Projects</strong>Browse the available mushroom projects.</div>
-  <div class="step"><strong>2. Select a Project</strong>Tap INVEST NOW on your preferred option.</div>
-  <div class="step"><strong>3. Create an Account</strong>Register or sign in and submit your application.</div>
-  <div class="step"><strong>4. Approval</strong>Wait for MYCOGROW GHANA to review your application.</div>
-  <div class="step"><strong>5. Payment</strong>Pay using the confirmed Vodafone Cash details after approval.</div>
+  <div class="step"><strong>1. Create an Account</strong>Register or sign in.</div>
+  <div class="step"><strong>2. Deposit Funds</strong>Send Vodafone Cash and submit your reference.</div>
+  <div class="step"><strong>3. Admin Verification</strong>Wait for your deposit to be verified.</div>
+  <div class="step"><strong>4. Select a Project</strong>Choose an investment within your wallet balance.</div>
+  <div class="step"><strong>5. Admin Review</strong>Track your application in your account.</div>
  </div>
 </section>
 
@@ -216,348 +226,278 @@ section{padding:38px 4%}
 
 <script>
 const SUPABASE_URL="https://rpzaszzznbrkjzaaqlel.supabase.co";
-const SUPABASE_KEY="sb_publishable_avNAOq_qQ3-L9Pznbr7gfQ_W4ZXlX2g";
+
+/* Corrected publishable key: capital QQ */
+const SUPABASE_KEY="sb_publishable_avNAOq_QQ3-L9Pznbr7gfQ_W4ZXlX2g";
+
+if(!window.supabase) alert("Supabase library failed to load. Please refresh the page.");
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const PAYMENT_NUMBER="0501101288";
 const PAYMENT_NAME="Joycelyn Obeng";
 
 const products=[
-{id:1,name:"Fresh Oyster Mushrooms",price:50,cat:"fresh",desc:"Fresh oyster mushrooms with delicate flavour.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Oyster_Mushrooms.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Pleurotus"},
-{id:2,name:"Pink Oyster Mushrooms",price:60,cat:"fresh",desc:"Beautiful pink oyster mushroom variety.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/20210628_Pleurotus_djamor_3.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Pleurotus_djamor"},
-{id:3,name:"Golden Oyster Mushrooms",price:70,cat:"fresh",desc:"Golden yellow oyster mushroom variety.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Yellow_oyster_mushrooms_%2850267487963%29.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Pleurotus_citrinopileatus"},
-{id:4,name:"Fresh Shiitake Mushrooms",price:150,cat:"fresh",desc:"Rich and savoury shiitake mushrooms.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Shiitakegrowing.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Shiitake"},
-{id:5,name:"Dried Oyster Mushrooms",price:100,cat:"dried",desc:"Dried mushroom products for cooking.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Dried_shiitake_mushrooms.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Dried_mushrooms"},
-{id:6,name:"Mushroom Powder",price:80,cat:"dried",desc:"Mushroom powder product category.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Oyster_mushroom.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Mushrooms"},
-{id:7,name:"Lion's Mane Mushrooms",price:180,cat:"fresh",desc:"Distinctive white Lion's Mane mushroom.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Lion%27s_Mane_Mushroom_%2831744581192%29.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Hericium_erinaceus"},
-{id:8,name:"Portobello Mushrooms",price:200,cat:"fresh",desc:"Large, rich-flavoured Portobello mushrooms.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Portobello_mushrooms.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Portobello_mushrooms"},
-{id:9,name:"Mushroom Growing Spawn",price:100,cat:"supplies",desc:"Mushroom growing spawn product category.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Mycelium_Pleurotus_citrinopilatus_R.H._%283%29.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Mycelium"},
-{id:10,name:"Mushroom Starter Pack",price:200,cat:"supplies",desc:"Starter pack listing. Contents to be confirmed.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Pleurotus_citrinopilatus.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Pleurotus_citrinopilatus"},
-{id:11,name:"Family Mushroom Bundle",price:200,cat:"bundles",desc:"A family-sized selection of mushroom products.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Portobello_mushrooms_in_Hong_Kong.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Portobello_mushrooms"},
-{id:12,name:"Premium Mushroom Bundle",price:250,cat:"bundles",desc:"A premium mixed mushroom selection.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Yellow_Oyster_Mushrooms.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Oyster_mushrooms"}
+{id:1,name:"Fresh Oyster Mushrooms",price:50,cat:"fresh",desc:"Fresh oyster mushrooms with delicate flavour.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Oyster_Mushrooms.jpg?width=900"},
+{id:2,name:"Pink Oyster Mushrooms",price:60,cat:"fresh",desc:"Beautiful pink oyster mushroom variety.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/20210628_Pleurotus_djamor_3.jpg?width=900"},
+{id:3,name:"Golden Oyster Mushrooms",price:70,cat:"fresh",desc:"Golden yellow oyster mushroom variety.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Yellow_oyster_mushrooms_%2850267487963%29.jpg?width=900"},
+{id:4,name:"Fresh Shiitake Mushrooms",price:150,cat:"fresh",desc:"Rich and savoury shiitake mushrooms.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Shiitakegrowing.jpg?width=900"},
+{id:5,name:"Dried Oyster Mushrooms",price:100,cat:"dried",desc:"Dried mushroom products for cooking.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Dried_shiitake_mushrooms.jpg?width=900"},
+{id:6,name:"Mushroom Powder",price:80,cat:"dried",desc:"Mushroom powder product category.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Oyster_mushroom.jpg?width=900"},
+{id:7,name:"Lion's Mane Mushrooms",price:180,cat:"fresh",desc:"Distinctive white Lion's Mane mushroom.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Lion%27s_Mane_Mushroom_%2831744581192%29.jpg?width=900"},
+{id:8,name:"Portobello Mushrooms",price:200,cat:"fresh",desc:"Large, rich-flavoured Portobello mushrooms.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Portobello_mushrooms.jpg?width=900"},
+{id:9,name:"Mushroom Growing Spawn",price:100,cat:"supplies",desc:"Mushroom growing spawn product category.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Mycelium_Pleurotus_citrinopilatus_R.H._%283%29.jpg?width=900"},
+{id:10,name:"Mushroom Starter Pack",price:200,cat:"supplies",desc:"Starter pack listing. Contents to be confirmed.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Pleurotus_citrinopilatus.jpg?width=900"},
+{id:11,name:"Family Mushroom Bundle",price:200,cat:"bundles",desc:"A family-sized selection of mushroom products.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Portobello_mushrooms_in_Hong_Kong.jpg?width=900"},
+{id:12,name:"Premium Mushroom Bundle",price:250,cat:"bundles",desc:"A premium mixed mushroom selection.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Yellow_Oyster_Mushrooms.jpg?width=900"}
 ];
 
 let investments={};
 let currentUser=null;
+let busy=false;
 
-function money(value){return "GH₵"+Number(value).toFixed(2)}
-function showMessage(id,message){document.getElementById(id).textContent=message}
+function money(v){return "GH₵"+Number(v||0).toFixed(2)}
+function msg(id,text){document.getElementById(id).textContent=text}
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
 
 async function signUp(){
  const name=document.getElementById("authName").value.trim();
  const phone=document.getElementById("authPhone").value.trim();
  const email=document.getElementById("authEmail").value.trim();
  const password=document.getElementById("authPassword").value;
- if(!name||!phone||!email||!password){showMessage("authStatus","Please enter your name, phone, email and password.");return}
- if(password.length<6){showMessage("authStatus","Your password must contain at least 6 characters.");return}
- showMessage("authStatus","Creating your account...");
+ if(!name||!phone||!email||!password){msg("authStatus","Enter your name, phone, email and password.");return}
+ if(password.length<6){msg("authStatus","Password must contain at least 6 characters.");return}
+ msg("authStatus","Creating your account...");
  const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,phone}}});
- if(error){showMessage("authStatus","Registration error: "+error.message);return}
- if(data.session)showMessage("authStatus","Your account has been created. You are signed in.");
- else showMessage("authStatus","Account created. Please check your email for a confirmation link, then sign in.");
+ if(error){msg("authStatus","Registration error: "+error.message);return}
+ if(data.session){msg("authStatus","Account created. You are signed in.");}
+ else{msg("authStatus","Account created. Check your email for a confirmation link, then sign in.");}
 }
 
 async function signIn(){
  const email=document.getElementById("authEmail").value.trim();
  const password=document.getElementById("authPassword").value;
- if(!email||!password){showMessage("authStatus","Enter your email and password.");return}
- showMessage("authStatus","Signing in...");
+ if(!email||!password){msg("authStatus","Enter your email and password.");return}
+ msg("authStatus","Signing in...");
  const {error}=await db.auth.signInWithPassword({email,password});
- if(error)showMessage("authStatus","Sign-in error: "+error.message);
- else showMessage("authStatus","Signed in successfully.");
+ if(error)msg("authStatus","Sign-in error: "+error.message);
+ else msg("authStatus","Signed in successfully.");
 }
 
 async function signOut(){
  const {error}=await db.auth.signOut();
- if(error)showMessage("authStatus","Logout error: "+error.message);
+ if(error)msg("authStatus","Logout error: "+error.message);
 }
 
 function updateAccountView(){
- const authPanel=document.getElementById("authPanel");
- const customerPanel=document.getElementById("customerPanel");
+ const auth=document.getElementById("authPanel");
+ const panel=document.getElementById("customerPanel");
  if(currentUser){
-  authPanel.classList.add("hidden");
-  customerPanel.classList.remove("hidden");
-  document.getElementById("welcomeName").textContent=currentUser.user_metadata?.full_name||currentUser.email;
+  auth.classList.add("hidden");panel.classList.remove("hidden");
+  document.getElementById("welcomeName").textContent=currentUser.user_metadata?.full_name||currentUser.email||"Customer";
   document.getElementById("customerEmail").textContent=currentUser.email||"";
-  const nameInput=document.getElementById("customerName");
-  if(!nameInput.value)nameInput.value=currentUser.user_metadata?.full_name||"";
-  const phoneInput=document.getElementById("customerPhone");
-  if(!phoneInput.value)phoneInput.value=currentUser.user_metadata?.phone||"";
+  if(!document.getElementById("customerName").value)document.getElementById("customerName").value=currentUser.user_metadata?.full_name||"";
+  if(!document.getElementById("customerPhone").value)document.getElementById("customerPhone").value=currentUser.user_metadata?.phone||"";
  }else{
-  authPanel.classList.remove("hidden");
-  customerPanel.classList.add("hidden");
+  auth.classList.remove("hidden");panel.classList.add("hidden");
  }
 }
 
-/* CUSTOMER NOTIFICATIONS */
+/* WALLET BALANCE AND HISTORY */
+async function loadWallet(){
+ if(!currentUser)return;
+ const {data:wallet,error}=await db.from("wallets").select("balance").eq("user_id",currentUser.id).maybeSingle();
+ if(error){msg("walletBalance","Unavailable");console.error(error);return}
+ msg("walletBalance",money(wallet?.balance||0));
+
+ const [{data:deposits,error:de},{data:withdrawals,error:we}]=await Promise.all([
+  db.from("wallet_deposits").select("amount,status").eq("user_id",currentUser.id),
+  db.from("wallet_withdrawals").select("amount,status").eq("user_id",currentUser.id)
+ ]);
+ if(de){console.error(de);msg("pendingDeposits","Unavailable")}else{
+  msg("pendingDeposits",money((deposits||[]).filter(x=>x.status==="pending").reduce((s,x)=>s+Number(x.amount),0)));
+ }
+ if(we){console.error(we);msg("pendingWithdrawals","Unavailable")}else{
+  msg("pendingWithdrawals",money((withdrawals||[]).filter(x=>x.status==="pending").reduce((s,x)=>s+Number(x.amount),0)));
+ }
+}
+
+async function submitDeposit(){
+ if(!currentUser){msg("depositStatus","Please sign in first.");return}
+ const amount=Number(document.getElementById("depositAmount").value);
+ const reference=document.getElementById("depositReference").value.trim();
+ if(!Number.isFinite(amount)||amount<=0){msg("depositStatus","Enter a valid deposit amount.");return}
+ if(reference.length<4){msg("depositStatus","Enter the full Vodafone Cash transaction reference.");return}
+ if(!confirm("Have you already sent "+money(amount)+" to "+PAYMENT_NUMBER+" under "+PAYMENT_NAME+"?"))return;
+ msg("depositStatus","Submitting deposit...");
+ const {error}=await db.from("wallet_deposits").insert({
+  user_id:currentUser.id,amount,payment_method:"Vodafone Cash",reference,status:"pending"
+ });
+ if(error){msg("depositStatus","Deposit request failed: "+error.message);return}
+ document.getElementById("depositAmount").value="";
+ document.getElementById("depositReference").value="";
+ msg("depositStatus","Deposit reference submitted. Your wallet will be credited after admin verification.");
+ await refreshDashboard();
+}
+
+async function requestWithdrawal(){
+ if(!currentUser){msg("withdrawStatus","Please sign in first.");return}
+ const amount=Number(document.getElementById("withdrawAmount").value);
+ const phone=document.getElementById("withdrawPhone").value.trim();
+ const name=document.getElementById("withdrawName").value.trim();
+ if(!Number.isFinite(amount)||amount<=0){msg("withdrawStatus","Enter a valid withdrawal amount.");return}
+ if(!phone||!name){msg("withdrawStatus","Enter the receiving mobile number and account name.");return}
+ if(!confirm("Submit a withdrawal request for "+money(amount)+"? This amount will be reserved from your wallet."))return;
+ msg("withdrawStatus","Submitting withdrawal request...");
+ const {data,error}=await db.rpc("request_wallet_withdrawal",{
+  p_amount:amount,p_mobile_number:phone,p_account_name:name
+ });
+ if(error){msg("withdrawStatus","Withdrawal request failed: "+error.message);return}
+ msg("withdrawStatus",data?.message||"Withdrawal request submitted for admin review.");
+ document.getElementById("withdrawAmount").value="";
+ await refreshDashboard();
+}
+
+/* INVESTMENT */
+async function submitInvestment(){
+ if(!currentUser){msg("applicationStatus","Please sign in before investing.");document.getElementById("account").scrollIntoView({behavior:"smooth"});return}
+ const entries=Object.entries(investments);
+ if(!entries.length){msg("applicationStatus","Select at least one project.");return}
+ const phone=document.getElementById("customerPhone").value.trim();
+ const location=document.getElementById("customerLocation").value.trim();
+ const name=document.getElementById("customerName").value.trim();
+ const note=document.getElementById("customerNote").value.trim();
+ if(!name||!phone||!location){msg("applicationStatus","Enter your full name, phone number and location.");return}
+ if(busy)return;
+ busy=true;
+ const button=document.getElementById("submitInvestmentButton");
+ button.disabled=true;button.textContent="SUBMITTING...";
+ msg("applicationStatus","Checking your selected projects and wallet balance...");
+
+ try{
+  const selected=entries.map(([id,quantity])=>({product:products.find(p=>p.id===Number(id)),quantity:Number(quantity)}));
+  const names=selected.map(x=>x.product.name);
+  const {data:projects,error:projectError}=await db.from("projects").select("id,name,minimum_amount,is_open").in("name",names);
+  if(projectError)throw projectError;
+  const projectMap={};
+  (projects||[]).forEach(p=>projectMap[p.name]=p);
+  const missing=selected.filter(x=>!projectMap[x.product.name]||!projectMap[x.product.name].is_open);
+  if(missing.length)throw new Error("A selected project is unavailable: "+missing.map(x=>x.product.name).join(", "));
+
+  const items=selected.map(x=>({
+   project_id:projectMap[x.product.name].id,
+   quantity:x.quantity
+  }));
+
+  const {data,error}=await db.rpc("submit_wallet_investments",{
+   p_items:items,
+   p_applicant_phone:phone,
+   p_applicant_location:location,
+   p_additional_information:"Applicant: "+name+". "+(note||"No additional information.")
+  });
+  if(error)throw error;
+  if(data?.success===false)throw new Error(data.message||"Investment could not be submitted.");
+
+  msg("applicationStatus","Investment application submitted successfully. Amount deducted: "+money(data?.total_deducted)+". Remaining wallet balance: "+money(data?.remaining_balance)+". Your application is awaiting admin review.");
+  investments={};renderInvestments();
+  document.getElementById("customerNote").value="";
+  document.getElementById("customerLocation").value="";
+  await refreshDashboard();
+ }catch(error){
+  msg("applicationStatus","Investment was not submitted: "+(error.message||"Please try again."));
+ }finally{
+  busy=false;button.disabled=false;button.textContent="INVEST FROM MY WALLET";
+ }
+}
+
+/* DASHBOARD */
 async function loadNotifications(){
  if(!currentUser)return;
-
  const box=document.getElementById("myNotifications");
- const unreadLabel=document.getElementById("unreadCount");
- box.textContent="Loading your notifications...";
- unreadLabel.textContent="";
-
- const {data:notifications,error}=await db.from("notification_logs")
-  .select("id,title,message,type,is_read,created_at")
-  .eq("user_id",currentUser.id)
-  .order("created_at",{ascending:false});
-
- if(error){
-  box.textContent="Could not load notifications: "+error.message;
-  return;
- }
-
- const rows=notifications||[];
- const unread=rows.filter(n=>!n.is_read).length;
- unreadLabel.textContent=unread?"("+unread+" unread)":"";
-
- if(!rows.length){
-  box.textContent="You have no notifications yet. Updates from MYCOGROW GHANA will appear here.";
-  return;
- }
-
+ const {data,error}=await db.from("notification_logs").select("id,title,message,type,is_read,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false});
+ if(error){box.textContent="Could not load notifications: "+error.message;return}
+ const rows=data||[];
+ msg("unreadCount",rows.filter(n=>!n.is_read).length+" unread");
+ if(!rows.length){box.textContent="No notifications yet.";return}
  box.innerHTML="";
-
- rows.forEach(notification=>{
+ rows.forEach(n=>{
   const card=document.createElement("div");
-  card.className="notification-card"+(notification.is_read?"":" unread");
-
-  const title=document.createElement("h4");
-  title.textContent=notification.title||"MYCOGROW GHANA Update";
-
-  const message=document.createElement("p");
-  message.textContent=notification.message||"You have a new update.";
-
-  const date=document.createElement("small");
-  date.textContent=notification.created_at
-   ?new Date(notification.created_at).toLocaleString()
-   :"";
-
-  card.append(title,message,date);
-
-  if(!notification.is_read){
-   const button=document.createElement("button");
-   button.className="small-btn secondary";
-   button.textContent="MARK AS READ";
-   button.onclick=()=>markNotificationRead(notification.id,button);
-   card.appendChild(button);
+  card.className="notification-card"+(n.is_read?"":" unread");
+  const h=document.createElement("h4");h.textContent=n.title||"MYCOGROW GHANA Update";
+  const p=document.createElement("p");p.textContent=n.message||"You have an update.";
+  const d=document.createElement("small");d.textContent=n.created_at?new Date(n.created_at).toLocaleString():"";
+  card.append(h,p,d);
+  if(!n.is_read){
+   const b=document.createElement("button");b.className="small-btn secondary";b.textContent="MARK AS READ";
+   b.onclick=async()=>{
+    b.disabled=true;
+    const {error}=await db.from("notification_logs").update({is_read:true}).eq("id",n.id).eq("user_id",currentUser.id);
+    if(error){alert(error.message);b.disabled=false;return}
+    loadNotifications();
+   };
+   card.appendChild(b);
   }
-
   box.appendChild(card);
  });
 }
 
-async function markNotificationRead(notificationId,button){
+async function loadTransactions(){
  if(!currentUser)return;
-
- button.disabled=true;
- button.textContent="UPDATING...";
-
- const {error}=await db.from("notification_logs")
-  .update({is_read:true})
-  .eq("id",notificationId)
-  .eq("user_id",currentUser.id);
-
- if(error){
-  alert("Could not update notification: "+error.message);
-  button.disabled=false;
-  button.textContent="MARK AS READ";
-  return;
- }
-
- await loadNotifications();
+ const box=document.getElementById("myTransactions");
+ const {data,error}=await db.from("wallet_transactions").select("id,transaction_type,amount,description,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);
+ if(error){box.textContent="Could not load wallet transactions: "+error.message;return}
+ if(!data?.length){box.textContent="No wallet transactions yet.";return}
+ box.innerHTML="";
+ data.forEach(t=>{
+  const card=document.createElement("div");card.className="application-card";
+  const title=document.createElement("strong");title.textContent=(t.transaction_type||"Transaction").replaceAll("_"," ").toUpperCase();
+  const amount=document.createElement("p");amount.textContent=money(t.amount);
+  const desc=document.createElement("p");desc.textContent=t.description||"";
+  const date=document.createElement("small");date.textContent=t.created_at?new Date(t.created_at).toLocaleString():"";
+  card.append(title,amount,desc,date);box.appendChild(card);
+ });
 }
 
-async function refreshCustomerDashboard(){
- await Promise.all([loadNotifications(),loadApplications()]);
-}
-
-/* APPLICATIONS AND PAYMENTS */
 async function loadApplications(){
  if(!currentUser)return;
  const box=document.getElementById("myApplications");
- box.textContent="Loading your applications and payment details...";
-
- const {data:apps,error}=await db.from("applications")
-  .select("id,project_id,amount,quantity,status,created_at")
-  .eq("user_id",currentUser.id).order("created_at",{ascending:false});
-
+ const {data:apps,error}=await db.from("applications").select("id,project_id,amount,quantity,status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false});
  if(error){box.textContent="Could not load applications: "+error.message;return}
- if(!apps||!apps.length){box.textContent="You have not submitted any applications yet.";return}
-
- const [{data:projects,error:projectError},{data:payments,error:paymentError}]=await Promise.all([
-  db.from("projects").select("id,name"),
-  db.from("payments").select("id,application_id,amount,reference,status,created_at").eq("user_id",currentUser.id)
- ]);
-
- if(projectError){box.textContent="Could not load project details: "+projectError.message;return}
- if(paymentError){box.textContent="Could not load payment details: "+paymentError.message;return}
-
- const names={};
- (projects||[]).forEach(p=>names[p.id]=p.name);
- const paymentMap={};
- (payments||[]).forEach(p=>{
-  if(!paymentMap[p.application_id]||new Date(p.created_at||0)>new Date(paymentMap[p.application_id].created_at||0)){
-   paymentMap[p.application_id]=p;
-  }
- });
-
+ if(!apps?.length){box.textContent="You have not submitted any applications yet.";return}
+ const ids=[...new Set(apps.map(a=>a.project_id).filter(Boolean))];
+ const {data:projects,error:pe}=await db.from("projects").select("id,name").in("id",ids);
+ if(pe){box.textContent="Could not load project names: "+pe.message;return}
+ const names={};(projects||[]).forEach(p=>names[p.id]=p.name);
  box.innerHTML="";
- apps.forEach(app=>{
-  const card=document.createElement("div");
-  card.className="application-card";
-
-  const heading=document.createElement("strong");
-  heading.textContent=names[app.project_id]||"Mushroom project";
-
-  const details=document.createElement("p");
-  details.textContent="Quantity: "+app.quantity+" | Amount: "+money(app.amount);
-
-  const status=document.createElement("p");
-  status.textContent="Application status: "+(app.status||"submitted");
-
-  const date=document.createElement("small");
-  date.textContent=app.created_at?"Submitted: "+new Date(app.created_at).toLocaleString():"";
-
-  card.append(heading,details,status,date);
-
-  if(app.status==="approved"){
-   const paymentBox=document.createElement("div");
-   paymentBox.className="payment-box";
-
-   const title=document.createElement("h4");
-   title.textContent="Vodafone Cash Payment";
-   paymentBox.appendChild(title);
-
-   const instruction=document.createElement("p");
-   instruction.textContent="Your application has been approved. Send the exact approved amount using these payment details:";
-   paymentBox.appendChild(instruction);
-
-   const account=document.createElement("p");
-   account.innerHTML="<strong>Account name:</strong> "+PAYMENT_NAME;
-   paymentBox.appendChild(account);
-
-   const number=document.createElement("div");
-   number.className="payment-number";
-   number.textContent=PAYMENT_NUMBER;
-   paymentBox.appendChild(number);
-
-   const amount=document.createElement("p");
-   amount.innerHTML="<strong>Amount to pay:</strong> "+money(app.amount);
-   paymentBox.appendChild(amount);
-
-   const payment=paymentMap[app.id];
-
-   if(payment&&payment.status==="verified"){
-    const confirmed=document.createElement("div");
-    confirmed.className="payment-status";
-    confirmed.textContent="Payment verified by MYCOGROW GHANA.";
-    paymentBox.appendChild(confirmed);
-    const ref=document.createElement("p");
-    ref.textContent="Transaction reference: "+payment.reference;
-    paymentBox.appendChild(ref);
-   }else if(payment&&payment.status!=="rejected"){
-    const pending=document.createElement("div");
-    pending.className="payment-status";
-    pending.textContent="Payment reference submitted — awaiting admin verification.";
-    paymentBox.appendChild(pending);
-    const ref=document.createElement("p");
-    ref.textContent="Submitted reference: "+payment.reference;
-    paymentBox.appendChild(ref);
-   }else{
-    const form=document.createElement("div");
-    const label=document.createElement("label");
-    label.textContent="Vodafone Cash Transaction ID / Reference";
-    const input=document.createElement("input");
-    input.type="text";
-    input.id="payment-ref-"+app.id;
-    input.placeholder="Enter your payment transaction ID";
-    input.maxLength=120;
-    const button=document.createElement("button");
-    button.className="small-btn";
-    button.style.marginTop="12px";
-    button.textContent="SUBMIT PAYMENT REFERENCE";
-    button.onclick=()=>submitPaymentReference(app.id,app.amount);
-    form.append(label,input,button);
-    paymentBox.appendChild(form);
-    if(payment&&payment.status==="rejected"){
-     const rejected=document.createElement("p");
-     rejected.textContent="Your previous payment reference was not accepted. Please contact MYCOGROW GHANA before submitting another.";
-     paymentBox.appendChild(rejected);
-    }
-   }
-   card.appendChild(paymentBox);
-  }else if(app.status==="rejected"){
-   const rejected=document.createElement("p");
-   rejected.textContent="This application was not approved. Please contact MYCOGROW GHANA for more information.";
-   card.appendChild(rejected);
-  }else{
-   const waiting=document.createElement("p");
-   waiting.textContent="Payment instructions will appear here if your application is approved. Please do not pay yet.";
-   card.appendChild(waiting);
-  }
-
-  box.appendChild(card);
+ apps.forEach(a=>{
+  const card=document.createElement("div");card.className="application-card";
+  const h=document.createElement("strong");h.textContent=names[a.project_id]||"Mushroom project";
+  const p=document.createElement("p");p.textContent="Quantity: "+a.quantity+" | Amount: "+money(a.amount);
+  const s=document.createElement("p");s.textContent="Status: "+(a.status||"submitted").replaceAll("_"," ");
+  const d=document.createElement("small");d.textContent=a.created_at?new Date(a.created_at).toLocaleString():"";
+  card.append(h,p,s,d);box.appendChild(card);
  });
 }
 
-async function submitPaymentReference(applicationId,amount){
+async function refreshDashboard(){
  if(!currentUser)return;
- const input=document.getElementById("payment-ref-"+applicationId);
- const reference=input.value.trim();
- if(!reference){alert("Please enter your Vodafone Cash transaction ID.");return}
- if(reference.length<4){alert("Please check your transaction ID and enter the full reference.");return}
-
- if(!confirm("Have you sent "+money(amount)+" to Vodafone Cash "+PAYMENT_NUMBER+" under the name "+PAYMENT_NAME+"? Only submit the reference after making the payment."))return;
-
- const button=input.parentElement.querySelector("button");
- button.disabled=true;
- button.textContent="SUBMITTING...";
-
- const {error}=await db.from("payments").insert({
-  application_id:applicationId,
-  user_id:currentUser.id,
-  amount:Number(amount),
-  reference:reference,
-  status:"pending"
- });
-
- if(error){
-  alert("Payment reference was not saved: "+error.message);
-  button.disabled=false;
-  button.textContent="SUBMIT PAYMENT REFERENCE";
-  return;
- }
-
- alert("Your payment reference has been submitted. It is awaiting admin verification.");
- await loadApplications();
+ await Promise.all([loadWallet(),loadNotifications(),loadTransactions(),loadApplications()]);
 }
 
-/* PRODUCTS */
+/* PRODUCTS AND SELECTION */
 function renderProducts(list=products){
- const grid=document.getElementById("productGrid");
- grid.innerHTML="";
+ const grid=document.getElementById("productGrid");grid.innerHTML="";
  list.forEach(p=>{
-  const card=document.createElement("article");
-  card.className="product";
-  const img=document.createElement("img");
-  img.src=p.img;img.alt=p.name;img.loading="lazy";
+  const card=document.createElement("article");card.className="product";
+  const img=document.createElement("img");img.src=p.img;img.alt=p.name;img.loading="lazy";
   img.onerror=function(){this.onerror=null;this.src="https://commons.wikimedia.org/wiki/Special:FilePath/Oyster_mushroom.jpg?width=900"};
-  const info=document.createElement("div");
-  info.className="product-info";
-  const name=document.createElement("h3");name.textContent=p.name;
+  const info=document.createElement("div");info.className="product-info";
+  const h=document.createElement("h3");h.textContent=p.name;
   const desc=document.createElement("p");desc.textContent=p.desc;
   const price=document.createElement("div");price.className="price";price.textContent=money(p.price);
-  const button=document.createElement("button");
-  button.className="invest";button.textContent="INVEST NOW";
-  button.onclick=()=>addInvestment(p.id);
-  const credit=document.createElement("div");credit.className="photo-credit";
-  const link=document.createElement("a");link.href=p.src;link.target="_blank";link.rel="noopener";link.textContent="View photo source";
-  credit.appendChild(link);
-  info.append(name,desc,price,button);
-  card.append(img,info,credit);grid.appendChild(card);
+  const b=document.createElement("button");b.className="invest";b.textContent="INVEST NOW";b.onclick=()=>addInvestment(p.id);
+  info.append(h,desc,price,b);card.append(img,info);grid.appendChild(card);
  });
 }
 
@@ -583,9 +523,8 @@ function renderInvestments(){
  const area=document.getElementById("investmentItems");
  const entries=Object.entries(investments);
  let total=0,count=0;
- if(!entries.length){
-  area.textContent="Your investment selection is empty. Tap INVEST NOW on a project to select it.";
- }else{
+ if(!entries.length){area.textContent="Your investment selection is empty. Tap INVEST NOW on a project to select it."}
+ else{
   area.innerHTML="";
   entries.forEach(([id,qty])=>{
    const p=products.find(x=>x.id===Number(id));
@@ -602,66 +541,30 @@ function renderInvestments(){
    controls.append(minus,number,plus);row.append(details,controls);area.appendChild(row);
   });
  }
- document.getElementById("investmentTotal").textContent=money(total);
- document.getElementById("investmentCount").textContent=count;
+ msg("investmentTotal",money(total));msg("investmentCount",count);
 }
 
-/* SUBMIT APPLICATION */
-async function submitApplication(){
- if(!currentUser){
-  showMessage("applicationStatus","Please create an account or sign in before submitting your application.");
-  document.getElementById("account").scrollIntoView({behavior:"smooth"});return;
- }
- const entries=Object.entries(investments);
- if(!entries.length){showMessage("applicationStatus","Please select at least one project first.");return}
- const name=document.getElementById("customerName").value.trim();
- const phone=document.getElementById("customerPhone").value.trim();
- const location=document.getElementById("customerLocation").value.trim();
- const note=document.getElementById("customerNote").value.trim();
- if(!name||!phone||!location){showMessage("applicationStatus","Please enter your full name, phone number and location.");return}
-
- showMessage("applicationStatus","Submitting your application...");
- const selectedNames=entries.map(([id])=>products.find(p=>p.id===Number(id)).name);
- const {data:projectRows,error:projectError}=await db.from("projects").select("id,name").in("name",selectedNames);
- if(projectError){showMessage("applicationStatus","Could not find projects: "+projectError.message);return}
- const projectMap={};(projectRows||[]).forEach(p=>projectMap[p.name]=p.id);
- const missing=selectedNames.filter(n=>!projectMap[n]);
- if(missing.length){showMessage("applicationStatus","Some selected projects could not be found: "+missing.join(", "));return}
-
- const rows=entries.map(([id,qty])=>{
-  const p=products.find(x=>x.id===Number(id));
-  return {user_id:currentUser.id,project_id:projectMap[p.name],amount:p.price*qty,quantity:qty,applicant_phone:phone,applicant_location:location,additional_information:"Applicant: "+name+". "+(note||"No additional information."),status:"submitted"};
- });
-
- const {error}=await db.from("applications").insert(rows);
- if(error){showMessage("applicationStatus","Application was not saved: "+error.message);return}
-
- showMessage("applicationStatus","Success! Your application has been saved. It is awaiting review and confirmation. No payment has been taken.");
- investments={};renderInvestments();
- document.getElementById("customerNote").value="";
- document.getElementById("customerLocation").value="";
- await loadApplications();
-}
-
-/* INITIALIZE */
+/* STARTUP */
 document.getElementById("year").textContent=new Date().getFullYear();
-renderProducts();
-renderInvestments();
+renderProducts();renderInvestments();
 
 db.auth.getSession().then(({data,error})=>{
- if(error)showMessage("authStatus",error.message);
+ if(error)msg("authStatus",error.message);
  currentUser=data.session?.user||null;
  updateAccountView();
- if(currentUser)refreshCustomerDashboard();
+ if(currentUser)refreshDashboard();
 });
 
 db.auth.onAuthStateChange((_event,session)=>{
  currentUser=session?.user||null;
  updateAccountView();
- if(currentUser)setTimeout(refreshCustomerDashboard,0);
+ if(currentUser)setTimeout(refreshDashboard,0);
  else{
-  document.getElementById("myNotifications").textContent="";
-  document.getElementById("unreadCount").textContent="";
+  ["myNotifications","myTransactions","myApplications"].forEach(id=>msg(id,""));
+  msg("unreadCount","");
+  msg("walletBalance","GH₵0.00");
+  msg("pendingDeposits","GH₵0.00");
+  msg("pendingWithdrawals","GH₵0.00");
  }
 });
 </script>
