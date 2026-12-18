@@ -61,6 +61,12 @@ textarea{min-height:110px;resize:vertical}
 .payment-box{background:#f3f7f1;border:1px solid #d9e5d9;border-radius:8px;padding:15px;margin-top:14px}
 .payment-number{font-size:25px;font-weight:900;color:var(--green);letter-spacing:1px;margin:8px 0}
 .payment-status{padding:9px;background:#fff7df;border-radius:6px;margin:10px 0;font-weight:bold}
+.notification-card{border:1px solid #dfe7df;border-radius:8px;padding:14px;margin:10px 0;background:#fff}
+.notification-card.unread{border-left:4px solid var(--gold);background:#fffdf5}
+.notification-card h4{margin:0 0 7px;color:var(--green)}
+.notification-card p{margin:0 0 8px;line-height:1.5}
+.notification-card small{color:var(--muted)}
+.notification-card button{display:block;margin-top:10px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
 .step{background:white;padding:20px;border-radius:10px;text-align:center}
 .step strong{display:block;color:var(--green);font-size:18px;margin-bottom:8px}
@@ -129,9 +135,14 @@ section{padding:38px 4%}
   <h3>Welcome, <span id="welcomeName">Customer</span>!</h3>
   <p id="customerEmail"></p>
   <div class="button-row">
-   <button class="small-btn" onclick="loadApplications()">REFRESH MY APPLICATIONS</button>
+   <button class="small-btn" onclick="refreshCustomerDashboard()">REFRESH DASHBOARD</button>
    <button class="small-btn secondary" onclick="signOut()">LOG OUT</button>
   </div>
+
+  <h3>My Notifications <span id="unreadCount"></span></h3>
+  <p class="section-sub" style="text-align:left;margin:0 0 12px">Updates about your applications and payment verification from MYCOGROW GHANA.</p>
+  <div id="myNotifications">Loading your notifications...</div>
+
   <h3>My Investment Applications & Payments</h3>
   <div id="myApplications">Loading your applications...</div>
  </div>
@@ -279,6 +290,91 @@ function updateAccountView(){
  }
 }
 
+/* CUSTOMER NOTIFICATIONS */
+async function loadNotifications(){
+ if(!currentUser)return;
+
+ const box=document.getElementById("myNotifications");
+ const unreadLabel=document.getElementById("unreadCount");
+ box.textContent="Loading your notifications...";
+ unreadLabel.textContent="";
+
+ const {data:notifications,error}=await db.from("notification_logs")
+  .select("id,title,message,type,is_read,created_at")
+  .eq("user_id",currentUser.id)
+  .order("created_at",{ascending:false});
+
+ if(error){
+  box.textContent="Could not load notifications: "+error.message;
+  return;
+ }
+
+ const rows=notifications||[];
+ const unread=rows.filter(n=>!n.is_read).length;
+ unreadLabel.textContent=unread?"("+unread+" unread)":"";
+
+ if(!rows.length){
+  box.textContent="You have no notifications yet. Updates from MYCOGROW GHANA will appear here.";
+  return;
+ }
+
+ box.innerHTML="";
+
+ rows.forEach(notification=>{
+  const card=document.createElement("div");
+  card.className="notification-card"+(notification.is_read?"":" unread");
+
+  const title=document.createElement("h4");
+  title.textContent=notification.title||"MYCOGROW GHANA Update";
+
+  const message=document.createElement("p");
+  message.textContent=notification.message||"You have a new update.";
+
+  const date=document.createElement("small");
+  date.textContent=notification.created_at
+   ?new Date(notification.created_at).toLocaleString()
+   :"";
+
+  card.append(title,message,date);
+
+  if(!notification.is_read){
+   const button=document.createElement("button");
+   button.className="small-btn secondary";
+   button.textContent="MARK AS READ";
+   button.onclick=()=>markNotificationRead(notification.id,button);
+   card.appendChild(button);
+  }
+
+  box.appendChild(card);
+ });
+}
+
+async function markNotificationRead(notificationId,button){
+ if(!currentUser)return;
+
+ button.disabled=true;
+ button.textContent="UPDATING...";
+
+ const {error}=await db.from("notification_logs")
+  .update({is_read:true})
+  .eq("id",notificationId)
+  .eq("user_id",currentUser.id);
+
+ if(error){
+  alert("Could not update notification: "+error.message);
+  button.disabled=false;
+  button.textContent="MARK AS READ";
+  return;
+ }
+
+ await loadNotifications();
+}
+
+async function refreshCustomerDashboard(){
+ await Promise.all([loadNotifications(),loadApplications()]);
+}
+
+/* APPLICATIONS AND PAYMENTS */
 async function loadApplications(){
  if(!currentUser)return;
  const box=document.getElementById("myApplications");
@@ -439,6 +535,7 @@ async function submitPaymentReference(applicationId,amount){
  await loadApplications();
 }
 
+/* PRODUCTS */
 function renderProducts(list=products){
  const grid=document.getElementById("productGrid");
  grid.innerHTML="";
@@ -509,6 +606,7 @@ function renderInvestments(){
  document.getElementById("investmentCount").textContent=count;
 }
 
+/* SUBMIT APPLICATION */
 async function submitApplication(){
  if(!currentUser){
   showMessage("applicationStatus","Please create an account or sign in before submitting your application.");
@@ -545,20 +643,26 @@ async function submitApplication(){
  await loadApplications();
 }
 
+/* INITIALIZE */
 document.getElementById("year").textContent=new Date().getFullYear();
-renderProducts();renderInvestments();
+renderProducts();
+renderInvestments();
 
 db.auth.getSession().then(({data,error})=>{
  if(error)showMessage("authStatus",error.message);
  currentUser=data.session?.user||null;
  updateAccountView();
- if(currentUser)loadApplications();
+ if(currentUser)refreshCustomerDashboard();
 });
 
 db.auth.onAuthStateChange((_event,session)=>{
  currentUser=session?.user||null;
  updateAccountView();
- if(currentUser)setTimeout(loadApplications,0);
+ if(currentUser)setTimeout(refreshCustomerDashboard,0);
+ else{
+  document.getElementById("myNotifications").textContent="";
+  document.getElementById("unreadCount").textContent="";
+ }
 });
 </script>
 </body>
