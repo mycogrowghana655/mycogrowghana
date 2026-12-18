@@ -110,7 +110,7 @@ function init(){
   if(!window.supabase?.createClient)
     throw new Error("Supabase library did not load. Check your internet connection.");
 
-  const url=SUPABASE_URL.trim().replace(/\/+$/,"").replace(/\/rest\/v1$/i,"");
+  const url=SUPABASE_URL.trim().replace(/\/+$/,"").replace(/\/rest\/v\/1$/i,"");
   const parsed=new URL(url);
   if(parsed.protocol!=="https:")throw new Error("Supabase URL must use HTTPS.");
 
@@ -118,6 +118,21 @@ function init(){
     auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
   });
   return db;
+}
+
+/* Creates an in-app notification for one customer. */
+async function createNotification(userId,title,text,type){
+  if(!userId)throw new Error("Customer account ID is missing; notification was not created.");
+
+  const {error}=await db.from("notification_logs").insert({
+    user_id:userId,
+    title:title,
+    message:text,
+    type:type,
+    is_read:false
+  });
+
+  if(error)throw new Error("Notification could not be saved: "+error.message);
 }
 
 async function unlock(){
@@ -162,15 +177,21 @@ async function load(){
     ]);
     if(a.error)throw a.error;
     if(p.error)throw p.error;
+
     apps=a.data||[];
     payments=p.data||[];
+
     renderApps();
     renderPayments();
+
     $("total").textContent=apps.length;
     $("pending").textContent=apps.filter(x=>["submitted","pending","paid_pending_review"].includes(String(x.status||"").toLowerCase())).length;
     $("approved").textContent=apps.filter(x=>String(x.status||"").toLowerCase()==="approved").length;
+
     message("message","Dashboard updated successfully.","good");
-  }catch(e){message("message","Could not load dashboard: "+(e.message||e),"error")}
+  }catch(e){
+    message("message","Could not load dashboard: "+(e.message||e),"error");
+  }
 }
 
 function renderApps(){
@@ -181,7 +202,10 @@ function renderApps(){
     a.additional_information
   ].join(" ").toLowerCase().includes(term));
 
-  if(!list.length){$("applications").innerHTML="<p>No applications found.</p>";return}
+  if(!list.length){
+    $("applications").innerHTML="<p>No applications found.</p>";
+    return;
+  }
 
   $("applications").innerHTML=list.map(a=>{
     const s=String(a.status||"submitted").toLowerCase();
@@ -202,7 +226,11 @@ function renderApps(){
 }
 
 function renderPayments(){
-  if(!payments.length){$("payments").innerHTML="<p>No payment records found.</p>";return}
+  if(!payments.length){
+    $("payments").innerHTML="<p>No payment records found.</p>";
+    return;
+  }
+
   $("payments").innerHTML=payments.map(p=>{
     const s=String(p.status||"pending").toLowerCase();
     return `<div class="item">
@@ -219,39 +247,117 @@ function renderPayments(){
 }
 
 async function appAction(id,status){
+  const a=apps.find(x=>String(x.id)===String(id));
+  if(!a)return;
+
   if(!confirm("Are you sure you want to "+status+" this application?"))return;
+
   try{
-    const {error}=await db.from("applications").update({status}).eq("id",id);
+    const {error}=await db.from("applications")
+      .update({status})
+      .eq("id",id);
+
     if(error)throw error;
+
+    const project=a.project_name||a.project||"your application";
+    const title=status==="approved"?"Application Approved":"Application Rejected";
+    const text=status==="approved"
+      ?"Your application for "+project+" has been approved. Please sign in to your MYCOGROW GHANA account to view the next steps."
+      :"Your application for "+project+" has been rejected. Please sign in to your MYCOGROW GHANA account to view its status.";
+
+    try{
+      await createNotification(
+        a.user_id,
+        title,
+        text,
+        "application_"+status
+      );
+      message("message","Application "+status+" and customer notification sent.","good");
+    }catch(notificationError){
+      message("message","Application was "+status+", but the notification failed: "+notificationError.message,"error");
+    }
+
     await load();
-  }catch(e){message("message","Application update failed: "+e.message,"error")}
+  }catch(e){
+    message("message","Application update failed: "+e.message,"error");
+  }
 }
 
 async function paymentAction(id,status){
   const p=payments.find(x=>String(x.id)===String(id));
   if(!p)return;
-  if(!confirm(status==="verified"?"Only continue if you have confirmed the money arrived in your Vodafone Cash account.":"Reject this payment?"))return;
+
+  if(!confirm(status==="verified"
+    ?"Only continue if you have confirmed the money arrived in your Vodafone Cash account."
+    :"Reject this payment?"))return;
+
   try{
-    const {error}=await db.from("payments").update({status}).eq("id",id);
+    const {error}=await db.from("payments")
+      .update({status})
+      .eq("id",id);
+
     if(error)throw error;
 
-    if(status==="verified"&&p.application_id){
+    let customerId=p.user_id;
+
+    if(!customerId&&p.application_id){
       const {data:a,error:readError}=await db.from("applications")
-        .select("id,status").eq("id",p.application_id).maybeSingle();
+        .select("id,user_id,status")
+        .eq("id",p.application_id)
+        .maybeSingle();
+
+      if(readError)throw new Error("Payment updated, but customer account could not be identified: "+readError.message);
+      customerId=a?.user_id||null;
+
+      if(status==="verified"&&a&&!["approved","rejected"].includes(String(a.status||"").toLowerCase())){
+        const {error:appError}=await db.from("applications")
+          .update({status:"paid_pending_review"})
+          .eq("id",p.application_id);
+
+        if(appError)throw new Error("Payment verified, but application status update failed: "+appError.message);
+      }
+    }else if(status==="verified"&&p.application_id){
+      const {data:a,error:readError}=await db.from("applications")
+        .select("id,status")
+        .eq("id",p.application_id)
+        .maybeSingle();
+
       if(readError)throw new Error("Payment verified, but application could not be checked: "+readError.message);
 
       if(a&&!["approved","rejected"].includes(String(a.status||"").toLowerCase())){
         const {error:appError}=await db.from("applications")
-          .update({status:"paid_pending_review"}).eq("id",p.application_id);
+          .update({status:"paid_pending_review"})
+          .eq("id",p.application_id);
+
         if(appError)throw new Error("Payment verified, but application status update failed: "+appError.message);
       }
     }
+
+    try{
+      await createNotification(
+        customerId,
+        status==="verified"?"Payment Verified":"Payment Rejected",
+        status==="verified"
+          ?"Your payment of "+cash(p.amount)+" has been verified by MYCOGROW GHANA. Thank you."
+          :"Your payment of "+cash(p.amount)+" was rejected. Please contact MYCOGROW GHANA for assistance.",
+        "payment_"+status
+      );
+      message("message","Payment "+status+" and customer notification sent.","good");
+    }catch(notificationError){
+      message("message","Payment status was updated, but notification failed: "+notificationError.message,"error");
+    }
+
     await load();
-  }catch(e){message("message","Payment update issue: "+e.message,"error");await load()}
+  }catch(e){
+    message("message","Payment update issue: "+e.message,"error");
+    await load();
+  }
 }
 
 $("unlock").addEventListener("click",unlock);
-$("pin").addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
+$("pin").addEventListener("keydown",e=>{
+  if(e.key==="Enter")unlock();
+});
 $("refresh").addEventListener("click",load);
 $("search").addEventListener("input",renderApps);
 
@@ -259,6 +365,7 @@ $("applications").addEventListener("click",e=>{
   const b=e.target.closest("[data-app]");
   if(b)appAction(b.dataset.id,b.dataset.app);
 });
+
 $("payments").addEventListener("click",e=>{
   const b=e.target.closest("[data-payment]");
   if(b)paymentAction(b.dataset.id,b.dataset.payment);
@@ -269,11 +376,14 @@ $("logout").addEventListener("click",async()=>{
   try{
     const {error}=await db.auth.signOut();
     if(error)throw error;
+
     $("dashboard").classList.add("hidden");
     $("pinPanel").classList.remove("hidden");
     $("pin").value="";
     message("loginMessage","Signed out successfully.","good");
-  }catch(e){message("message","Sign out failed: "+e.message,"error")}
+  }catch(e){
+    message("message","Sign out failed: "+e.message,"error");
+  }
 });
 })();
 </script>
