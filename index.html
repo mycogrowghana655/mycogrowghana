@@ -6,254 +6,69 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102d20">
 <title>MYCOGROW GHANA | Mushroom Investment</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root {
- --green:#123b2b;
- --dark:#091f16;
- --gold:#d7b45a;
- --cream:#f7f6ef;
- --white:#fff;
- --muted:#68766d;
+:root{
+ --green:#123b2b;--dark:#091f16;--gold:#d7b45a;
+ --cream:#f7f6ef;--white:#fff;--muted:#68766d;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- margin:0;
- font-family:Arial,Helvetica,sans-serif;
- background:var(--cream);
- color:#203329;
-}
-header{
- background:var(--dark);
- color:white;
- padding:16px 5%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:15px;
- flex-wrap:wrap;
-}
-.brand{
- font-size:21px;
- font-weight:900;
- color:var(--gold);
- letter-spacing:1px;
-}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:#203329}
+header{background:var(--dark);color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:900;color:var(--gold);letter-spacing:1px}
 nav{display:flex;gap:18px;flex-wrap:wrap}
 nav a{color:white;text-decoration:none;font-size:14px}
 nav a:hover{color:var(--gold)}
-.cart-button{
- background:var(--gold);
- border:0;
- border-radius:25px;
- padding:11px 17px;
- font-weight:bold;
- cursor:pointer;
-}
-.hero{
- background:linear-gradient(90deg,rgba(5,30,19,.88),rgba(5,30,19,.4)),
- url('https://commons.wikimedia.org/wiki/Special:FilePath/Oyster_Mushrooms.jpg?width=1600') center/cover;
- min-height:400px;
- color:white;
- display:flex;
- align-items:center;
- padding:55px 7%;
-}
+.cart-button,.btn{background:var(--gold);color:#17271d;border:0;border-radius:6px;padding:13px 20px;font-weight:bold;cursor:pointer}
+.cart-button{border-radius:25px;padding:11px 17px}
+.hero{background:linear-gradient(90deg,rgba(5,30,19,.9),rgba(5,30,19,.4)),url('https://commons.wikimedia.org/wiki/Special:FilePath/Oyster_Mushrooms.jpg?width=1600') center/cover;min-height:400px;color:white;display:flex;align-items:center;padding:55px 7%}
 .hero-content{max-width:650px}
-.hero h1{
- font-size:clamp(34px,6vw,58px);
- margin:0 0 15px;
- line-height:1.08;
-}
+.hero h1{font-size:clamp(34px,6vw,58px);margin:0 0 15px;line-height:1.08}
 .hero p{font-size:18px;line-height:1.6}
 .gold{color:var(--gold)}
-.btn{
- display:inline-block;
- background:var(--gold);
- color:#17271d;
- text-decoration:none;
- padding:13px 22px;
- border-radius:6px;
- font-weight:bold;
- border:0;
- cursor:pointer;
-}
 section{padding:48px 5%}
-.section-title{
- text-align:center;
- margin:0 0 10px;
- color:var(--green);
- font-size:30px;
-}
-.section-sub{
- text-align:center;
- color:var(--muted);
- margin:0 auto 28px;
- max-width:680px;
- line-height:1.6;
-}
-.filters{
- display:flex;
- justify-content:center;
- gap:9px;
- flex-wrap:wrap;
- margin:20px 0 28px;
-}
-.filters button{
- border:1px solid #cbd4cc;
- background:white;
- color:var(--green);
- padding:10px 15px;
- border-radius:22px;
- cursor:pointer;
-}
-.filters button.active,.filters button:hover{
- background:var(--green);
- color:white;
-}
-.products{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:20px;
-}
-.product{
- background:white;
- border-radius:12px;
- overflow:hidden;
- box-shadow:0 5px 18px #102d1c12;
- display:flex;
- flex-direction:column;
-}
-.product img{
- width:100%;
- height:190px;
- object-fit:cover;
- background:#e5e8e2;
-}
-.product-info{
- padding:16px;
- display:flex;
- flex-direction:column;
- flex:1;
-}
-.product h3{
- margin:0 0 8px;
- color:var(--green);
- font-size:18px;
-}
-.product p{
- margin:0 0 13px;
- color:var(--muted);
- font-size:13px;
- line-height:1.5;
- flex:1;
-}
-.price{
- font-weight:900;
- color:#9b741c;
- font-size:20px;
- margin-bottom:13px;
-}
-.invest{
- width:100%;
- border:0;
- background:var(--green);
- color:white;
- padding:13px;
- border-radius:6px;
- font-weight:bold;
- cursor:pointer;
-}
+.section-title{text-align:center;margin:0 0 10px;color:var(--green);font-size:30px}
+.section-sub{text-align:center;color:var(--muted);margin:0 auto 28px;max-width:680px;line-height:1.6}
+.account-area{background:#e9eee8}
+.panel{max-width:850px;margin:auto;background:white;border-radius:12px;padding:22px;box-shadow:0 4px 15px #0000000d}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-weight:bold;margin:13px 0 6px;color:var(--green)}
+input,textarea{width:100%;padding:13px;border:1px solid #cbd4cc;border-radius:6px;font:inherit;background:white}
+textarea{min-height:110px;resize:vertical}
+.small-btn{border:0;background:var(--green);color:white;padding:12px 16px;border-radius:6px;font-weight:bold;cursor:pointer}
+.secondary{background:#e8eee8;color:var(--green)}
+.button-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.status{padding:12px;border-radius:6px;background:#f0f4ef;margin-top:12px;line-height:1.5}
+.hidden{display:none!important}
+.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:20px 0 28px}
+.filters button{border:1px solid #cbd4cc;background:white;color:var(--green);padding:10px 15px;border-radius:22px;cursor:pointer}
+.filters button.active,.filters button:hover{background:var(--green);color:white}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.product{background:white;border-radius:12px;overflow:hidden;box-shadow:0 5px 18px #102d1c12;display:flex;flex-direction:column}
+.product img{width:100%;height:190px;object-fit:cover;background:#e5e8e2}
+.product-info{padding:16px;display:flex;flex-direction:column;flex:1}
+.product h3{margin:0 0 8px;color:var(--green);font-size:18px}
+.product p{margin:0 0 13px;color:var(--muted);font-size:13px;line-height:1.5;flex:1}
+.price{font-weight:900;color:#9b741c;font-size:20px;margin-bottom:13px}
+.invest{width:100%;border:0;background:var(--green);color:white;padding:13px;border-radius:6px;font-weight:bold;cursor:pointer}
 .invest:hover{background:#20563d}
-.photo-credit{
- font-size:10px;
- color:#66756b;
- padding:0 16px 12px;
-}
+.photo-credit{font-size:10px;color:#66756b;padding:0 16px 12px}
 .photo-credit a{color:inherit}
 .investment-area{background:#e9eee8}
-.investment-box{
- max-width:850px;
- margin:auto;
- background:white;
- border-radius:12px;
- padding:22px;
- box-shadow:0 4px 15px #0000000d;
-}
-.investment-row{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- padding:12px 0;
- border-bottom:1px solid #e7eae5;
-}
-.qty button{
- border:0;
- background:#e7eee8;
- border-radius:5px;
- padding:7px 11px;
- cursor:pointer;
-}
-.total{
- font-size:22px;
- font-weight:900;
- text-align:right;
- color:var(--green);
- margin:20px 0;
-}
-label{
- display:block;
- font-weight:bold;
- margin:13px 0 6px;
- color:var(--green);
-}
-input,textarea{
- width:100%;
- padding:13px;
- border:1px solid #cbd4cc;
- border-radius:6px;
- font:inherit;
- background:white;
-}
-textarea{min-height:130px;resize:vertical}
-.form-grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
-}
-.notice{
- background:#fff7df;
- border-left:4px solid var(--gold);
- padding:14px;
- margin:18px 0;
- line-height:1.6;
- font-size:14px;
-}
-.steps{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
- gap:15px;
-}
-.step{
- background:white;
- padding:20px;
- border-radius:10px;
- text-align:center;
-}
-.step strong{
- display:block;
- color:var(--green);
- font-size:18px;
- margin-bottom:8px;
-}
-footer{
- background:var(--dark);
- color:#e9eee8;
- text-align:center;
- padding:30px 5%;
- line-height:1.7;
-}
+.investment-box{max-width:850px;margin:auto;background:white;border-radius:12px;padding:22px;box-shadow:0 4px 15px #0000000d}
+.investment-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #e7eae5}
+.qty button{border:0;background:#e7eee8;border-radius:5px;padding:7px 11px;cursor:pointer}
+.total{font-size:22px;font-weight:900;text-align:right;color:var(--green);margin:20px 0}
+.notice{background:#fff7df;border-left:4px solid var(--gold);padding:14px;margin:18px 0;line-height:1.6;font-size:14px}
+.application-card{border:1px solid #e1e7e1;border-radius:8px;padding:14px;margin:12px 0}
+.application-card strong{color:var(--green)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.step{background:white;padding:20px;border-radius:10px;text-align:center}
+.step strong{display:block;color:var(--green);font-size:18px;margin-bottom:8px}
+footer{background:var(--dark);color:#e9eee8;text-align:center;padding:30px 5%;line-height:1.7}
 footer strong{color:var(--gold)}
 @media(max-width:600px){
  header{justify-content:center;text-align:center}
@@ -279,6 +94,7 @@ footer strong{color:var(--gold)}
  <nav>
   <a href="#home">Home</a>
   <a href="#products">Projects</a>
+  <a href="#account">Account</a>
   <a href="#how">How to Invest</a>
   <a href="#contact">Contact</a>
  </nav>
@@ -295,12 +111,47 @@ footer strong{color:var(--gold)}
  </div>
 </div>
 
+<section class="account-area" id="account">
+ <h2 class="section-title">Customer Account</h2>
+ <p class="section-sub">Create an account or sign in to submit and track your investment applications.</p>
+
+ <div class="panel" id="authPanel">
+  <h3>Create Your Account / Sign In</h3>
+
+  <label for="authName">Full Name (for new accounts)</label>
+  <input id="authName" placeholder="Enter your full name">
+
+  <label for="authPhone">Phone Number</label>
+  <input id="authPhone" type="tel" placeholder="Enter your phone number">
+
+  <label for="authEmail">Email Address</label>
+  <input id="authEmail" type="email" placeholder="Enter your email">
+
+  <label for="authPassword">Password</label>
+  <input id="authPassword" type="password" placeholder="Enter your password">
+
+  <div class="button-row">
+   <button class="small-btn" onclick="signUp()">CREATE ACCOUNT</button>
+   <button class="small-btn secondary" onclick="signIn()">SIGN IN</button>
+  </div>
+  <div id="authStatus" class="status" aria-live="polite">Please create an account or sign in.</div>
+ </div>
+
+ <div class="panel hidden" id="customerPanel">
+  <h3>Welcome, <span id="welcomeName">Customer</span>!</h3>
+  <p id="customerEmail"></p>
+  <div class="button-row">
+   <button class="small-btn" onclick="loadApplications()">REFRESH MY APPLICATIONS</button>
+   <button class="small-btn secondary" onclick="signOut()">LOG OUT</button>
+  </div>
+  <h3>My Investment Applications</h3>
+  <div id="myApplications">Loading your applications...</div>
+ </div>
+</section>
+
 <section id="products">
  <h2 class="section-title">Our Mushroom Projects</h2>
- <p class="section-sub">
-  Explore our mushroom products and project opportunities.
-  Select an option to prepare an investment application.
- </p>
+ <p class="section-sub">Explore our mushroom products and project opportunities. Select an option to prepare an investment application.</p>
 
  <div class="filters">
   <button class="active" onclick="filterProducts('all',this)">All Projects</button>
@@ -309,27 +160,18 @@ footer strong{color:var(--gold)}
   <button onclick="filterProducts('supplies',this)">Growing Supplies</button>
   <button onclick="filterProducts('bundles',this)">Bundles</button>
  </div>
-
  <div class="products" id="productGrid"></div>
 </section>
 
 <section class="investment-area" id="investments">
  <h2 class="section-title">My Investment Selection</h2>
- <p class="section-sub">
-  Review your selected projects and prepare your application.
- </p>
+ <p class="section-sub">Review your selected projects and prepare your application.</p>
 
  <div class="investment-box">
-  <div id="investmentItems">
-   Your investment selection is empty.
-  </div>
-
-  <div class="total">
-   Estimated Selection: <span id="investmentTotal">GH₵0.00</span>
-  </div>
+  <div id="investmentItems">Your investment selection is empty.</div>
+  <div class="total">Estimated Selection: <span id="investmentTotal">GH₵0.00</span></div>
 
   <h3>Applicant Details</h3>
-
   <div class="form-grid">
    <div>
     <label for="customerName">Full Name</label>
@@ -350,55 +192,32 @@ footer strong{color:var(--gold)}
   <div class="notice">
    <strong>Important investment information:</strong>
    Selecting a project does not mean your investment has been accepted.
-   MYCOGROW GHANA must confirm the project details, availability, terms,
-   amount and payment instructions before any payment is made.
+   MYCOGROW GHANA must confirm project details, availability, terms and payment instructions before payment.
    Returns are not guaranteed. Do not send money to an unconfirmed number.
   </div>
 
-  <button class="btn" style="width:100%" onclick="prepareApplication()">
+  <button class="btn" style="width:100%" onclick="submitApplication()">
    SUBMIT INVESTMENT APPLICATION
   </button>
 
-  <label for="applicationMessage">Your Application Summary</label>
-  <textarea id="applicationMessage" readonly placeholder="Your application summary will appear here."></textarea>
-
-  <button class="invest" style="margin-top:10px" onclick="copyApplication()">
-   COPY APPLICATION
-  </button>
-
-  <p id="applicationStatus" style="color:green;text-align:center"></p>
+  <p id="applicationStatus" class="status" aria-live="polite"></p>
  </div>
 </section>
 
 <section id="how">
  <h2 class="section-title">How to Invest</h2>
  <p class="section-sub">Follow these steps to submit an application.</p>
-
  <div class="steps">
-  <div class="step">
-   <strong>1. Explore Projects</strong>
-   Browse the available mushroom projects.
-  </div>
-  <div class="step">
-   <strong>2. Select a Project</strong>
-   Tap INVEST NOW on your preferred option.
-  </div>
-  <div class="step">
-   <strong>3. Apply</strong>
-   Provide your details and submit your application.
-  </div>
-  <div class="step">
-   <strong>4. Confirmation</strong>
-   Wait for confirmation of terms and payment instructions.
-  </div>
+  <div class="step"><strong>1. Explore Projects</strong>Browse the available mushroom projects.</div>
+  <div class="step"><strong>2. Select a Project</strong>Tap INVEST NOW on your preferred option.</div>
+  <div class="step"><strong>3. Create an Account</strong>Register or sign in and submit your application.</div>
+  <div class="step"><strong>4. Confirmation</strong>Wait for confirmation of terms and payment instructions.</div>
  </div>
 </section>
 
 <section id="contact">
  <h2 class="section-title">Contact MYCOGROW GHANA</h2>
- <p class="section-sub">
-  Growing Nature. Feeding the Future.
- </p>
+ <p class="section-sub">Growing Nature. Feeding the Future.</p>
  <div style="text-align:center">
   <p>Thank you for your interest in MYCOGROW GHANA.</p>
   <p>Contact our team for project details and application enquiries.</p>
@@ -412,85 +231,156 @@ footer strong{color:var(--gold)}
 </footer>
 
 <script>
+/* MYCOGROW GHANA SUPABASE CONNECTION */
+const SUPABASE_URL = "https://rpzaszzznbrkjzaaqlel.supabase.co";
+const SUPABASE_KEY = "sb_publishable_avNAOq_qQ3-L9Pznbr7gfQ_W4ZXlX2g";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 const products = [
- {
-  id:1,name:"Fresh Oyster Mushrooms",price:50,cat:"fresh",
-  desc:"Fresh oyster mushrooms with delicate flavour.",
-  img:"https://commons.wikimedia.org/wiki/Special:FilePath/Oyster_Mushrooms.jpg?width=900",
-  src:"https://commons.wikimedia.org/wiki/Category:Pleurotus"
- },
- {
-  id:2,name:"Pink Oyster Mushrooms",price:60,cat:"fresh",
-  desc:"Beautiful pink oyster mushroom variety.",
-  img:"https://commons.wikimedia.org/wiki/Special:FilePath/20210628_Pleurotus_djamor_3.jpg?width=900",
-  src:"https://commons.wikimedia.org/wiki/Category:Pleurotus_djamor"
- },
- {
-  id:3,name:"Golden Oyster Mushrooms",price:70,cat:"fresh",
-  desc:"Golden yellow oyster mushroom variety.",
-  img:"https://commons.wikimedia.org/wiki/Special:FilePath/Yellow_oyster_mushrooms_%2850267487963%29.jpg?width=900",
-  src:"https://commons.wikimedia.org/wiki/Category:Pleurotus_citrinopileatus"
- },
- {
-  id:4,name:"Fresh Shiitake Mushrooms",price:150,cat:"fresh",
-  desc:"Rich and savoury shiitake mushrooms.",
-  img:"https://commons.wikimedia.org/wiki/Special:FilePath/Shiitakegrowing.jpg?width=900",
-  src:"https://commons.wikimedia.org/wiki/Category:Shiitake"
- },
- {
-  id:5,name:"Dried Oyster Mushrooms",price:100,cat:"dried",
-  desc:"Dried mushroom products for cooking.",
-  img:"https://commons.wikimedia.org/wiki/Special:FilePath/Dried_shiitake_mushrooms.jpg?width=900",
-  src:"https://commons.wikimedia.org/wiki/Category:Dried_mushrooms"
- },
- {
-  id:6,name:"Mushroom Powder",price:80,cat:"dried",
-  desc:"Mushroom powder product category.",
-  img:"https://commons.wikimedia.org/wiki/Special:FilePath/Oyster_mushroom.jpg?width=900",
-  src:"https://commons.wikimedia.org/wiki/Category:Mushrooms"
- },
- {
-  id:7,name:"Lion's Mane Mushrooms",price:180,cat:"fresh",
-  desc:"Distinctive white Lion's Mane mushroom.",
-  img:"https://commons.wikimedia.org/wiki/Special:FilePath/Lion%27s_Mane_Mushroom_%2831744581192%29.jpg?width=900",
-  src:"https://commons.wikimedia.org/wiki/Category:Hericium_erinaceus"
- },
- {
-  id:8,name:"Portobello Mushrooms",price:200,cat:"fresh",
-  desc:"Large, rich-flavoured Portobello mushrooms.",
-  img:"https://commons.wikimedia.org/wiki/Special:FilePath/Portobello_mushrooms.jpg?width=900",
-  src:"https://commons.wikimedia.org/wiki/Category:Portobello_mushrooms"
- },
- {
-  id:9,name:"Mushroom Growing Spawn",price:100,cat:"supplies",
-  desc:"Mushroom growing spawn product category.",
-  img:"https://commons.wikimedia.org/wiki/Special:FilePath/Mycelium_Pleurotus_citrinopileatus_R.H._%283%29.jpg?width=900",
-  src:"https://commons.wikimedia.org/wiki/Category:Mycelium"
- },
- {
-  id:10,name:"Mushroom Starter Pack",price:200,cat:"supplies",
-  desc:"Starter pack listing. Contents to be confirmed.",
-  img:"https://commons.wikimedia.org/wiki/Special:FilePath/Pleurotus_citrinopileatus.jpg?width=900",
-  src:"https://commons.wikimedia.org/wiki/Category:Pleurotus_citrinopileatus"
- },
- {
-  id:11,name:"Family Mushroom Bundle",price:200,cat:"bundles",
-  desc:"A family-sized selection of mushroom products.",
-  img:"https://commons.wikimedia.org/wiki/Special:FilePath/Portobello_mushrooms_in_Hong_Kong.jpg?width=900",
-  src:"https://commons.wikimedia.org/wiki/Category:Portobello_mushrooms"
- },
- {
-  id:12,name:"Premium Mushroom Bundle",price:250,cat:"bundles",
-  desc:"A premium mixed mushroom selection.",
-  img:"https://commons.wikimedia.org/wiki/Special:FilePath/Yellow_Oyster_Mushrooms.jpg?width=900",
-  src:"https://commons.wikimedia.org/wiki/Category:Oyster_mushrooms"
- }
+{id:1,name:"Fresh Oyster Mushrooms",price:50,cat:"fresh",desc:"Fresh oyster mushrooms with delicate flavour.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Oyster_Mushrooms.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Pleurotus"},
+{id:2,name:"Pink Oyster Mushrooms",price:60,cat:"fresh",desc:"Beautiful pink oyster mushroom variety.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/20210628_Pleurotus_djamor_3.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Pleurotus_djamor"},
+{id:3,name:"Golden Oyster Mushrooms",price:70,cat:"fresh",desc:"Golden yellow oyster mushroom variety.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Yellow_oyster_mushrooms_%2850267487963%29.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Pleurotus_citrinopileatus"},
+{id:4,name:"Fresh Shiitake Mushrooms",price:150,cat:"fresh",desc:"Rich and savoury shiitake mushrooms.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Shiitakegrowing.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Shiitake"},
+{id:5,name:"Dried Oyster Mushrooms",price:100,cat:"dried",desc:"Dried mushroom products for cooking.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Dried_shiitake_mushrooms.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Dried_mushrooms"},
+{id:6,name:"Mushroom Powder",price:80,cat:"dried",desc:"Mushroom powder product category.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Oyster_mushroom.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Mushrooms"},
+{id:7,name:"Lion's Mane Mushrooms",price:180,cat:"fresh",desc:"Distinctive white Lion's Mane mushroom.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Lion%27s_Mane_Mushroom_%2831744581192%29.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Hericium_erinaceus"},
+{id:8,name:"Portobello Mushrooms",price:200,cat:"fresh",desc:"Large, rich-flavoured Portobello mushrooms.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Portobello_mushrooms.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Portobello_mushrooms"},
+{id:9,name:"Mushroom Growing Spawn",price:100,cat:"supplies",desc:"Mushroom growing spawn product category.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Mycelium_Pleurotus_citrinopileatus_R.H._%283%29.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Mycelium"},
+{id:10,name:"Mushroom Starter Pack",price:200,cat:"supplies",desc:"Starter pack listing. Contents to be confirmed.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Pleurotus_citrinopileatus.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Pleurotus_citrinopileatus"},
+{id:11,name:"Family Mushroom Bundle",price:200,cat:"bundles",desc:"A family-sized selection of mushroom products.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Portobello_mushrooms_in_Hong_Kong.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Portobello_mushrooms"},
+{id:12,name:"Premium Mushroom Bundle",price:250,cat:"bundles",desc:"A premium mixed mushroom selection.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Yellow_Oyster_Mushrooms.jpg?width=900",src:"https://commons.wikimedia.org/wiki/Category:Oyster_mushrooms"}
 ];
 
 let investments = {};
+let currentUser = null;
 
-function money(value){
- return "GH₵"+value.toFixed(2);
+function money(value){return "GH₵"+Number(value).toFixed(2)}
+function showMessage(id,message){document.getElementById(id).textContent=message}
+
+async function signUp(){
+ const name=document.getElementById("authName").value.trim();
+ const phone=document.getElementById("authPhone").value.trim();
+ const email=document.getElementById("authEmail").value.trim();
+ const password=document.getElementById("authPassword").value;
+
+ if(!name||!phone||!email||!password){
+  showMessage("authStatus","Please enter your name, phone, email and password.");
+  return;
+ }
+ if(password.length<6){
+  showMessage("authStatus","Your password must contain at least 6 characters.");
+  return;
+ }
+
+ showMessage("authStatus","Creating your account...");
+ const {data,error}=await db.auth.signUp({
+  email,password,
+  options:{data:{full_name:name,phone:phone}}
+ });
+
+ if(error){
+  showMessage("authStatus","Registration error: "+error.message);
+  return;
+ }
+
+ if(data.session){
+  showMessage("authStatus","Your account has been created. You are signed in.");
+ }else{
+  showMessage("authStatus","Account created. Please check your email for a confirmation link, then sign in.");
+ }
+}
+
+async function signIn(){
+ const email=document.getElementById("authEmail").value.trim();
+ const password=document.getElementById("authPassword").value;
+
+ if(!email||!password){
+  showMessage("authStatus","Enter your email and password.");
+  return;
+ }
+
+ showMessage("authStatus","Signing in...");
+ const {error}=await db.auth.signInWithPassword({email,password});
+
+ if(error){
+  showMessage("authStatus","Sign-in error: "+error.message);
+ }else{
+  showMessage("authStatus","Signed in successfully.");
+ }
+}
+
+async function signOut(){
+ const {error}=await db.auth.signOut();
+ if(error) showMessage("authStatus","Logout error: "+error.message);
+}
+
+function updateAccountView(){
+ const authPanel=document.getElementById("authPanel");
+ const customerPanel=document.getElementById("customerPanel");
+
+ if(currentUser){
+  authPanel.classList.add("hidden");
+  customerPanel.classList.remove("hidden");
+  document.getElementById("welcomeName").textContent=
+   currentUser.user_metadata?.full_name || currentUser.email;
+  document.getElementById("customerEmail").textContent=currentUser.email||"";
+  const nameInput=document.getElementById("customerName");
+  if(!nameInput.value) nameInput.value=currentUser.user_metadata?.full_name||"";
+  const phoneInput=document.getElementById("customerPhone");
+  if(!phoneInput.value) phoneInput.value=currentUser.user_metadata?.phone||"";
+  loadApplications();
+ }else{
+  authPanel.classList.remove("hidden");
+  customerPanel.classList.add("hidden");
+ }
+}
+
+async function loadApplications(){
+ if(!currentUser)return;
+ const box=document.getElementById("myApplications");
+ box.textContent="Loading your applications...";
+
+ const {data:apps,error}=await db
+  .from("applications")
+  .select("id,project_id,amount,quantity,status,created_at")
+  .eq("user_id",currentUser.id)
+  .order("created_at",{ascending:false});
+
+ if(error){
+  box.textContent="Could not load applications: "+error.message;
+  return;
+ }
+
+ if(!apps||apps.length===0){
+  box.textContent="You have not submitted any applications yet.";
+  return;
+ }
+
+ const {data:projects}=await db.from("projects").select("id,name");
+ const names={};
+ (projects||[]).forEach(p=>names[p.id]=p.name);
+
+ box.innerHTML="";
+ apps.forEach(app=>{
+  const card=document.createElement("div");
+  card.className="application-card";
+
+  const heading=document.createElement("strong");
+  heading.textContent=names[app.project_id]||"Mushroom project";
+
+  const details=document.createElement("p");
+  details.textContent="Quantity: "+app.quantity+" | Amount: "+money(Number(app.amount));
+
+  const status=document.createElement("p");
+  status.textContent="Status: "+(app.status||"submitted");
+
+  const date=document.createElement("small");
+  date.textContent=app.created_at?"Submitted: "+new Date(app.created_at).toLocaleString():"";
+
+  card.append(heading,details,status,date);
+  box.appendChild(card);
+ });
 }
 
 function renderProducts(list=products){
@@ -502,9 +392,7 @@ function renderProducts(list=products){
   card.className="product";
 
   const img=document.createElement("img");
-  img.src=p.img;
-  img.alt=p.name;
-  img.loading="lazy";
+  img.src=p.img;img.alt=p.name;img.loading="lazy";
   img.onerror=function(){
    this.onerror=null;
    this.src="https://commons.wikimedia.org/wiki/Special:FilePath/Oyster_mushroom.jpg?width=900";
@@ -530,14 +418,11 @@ function renderProducts(list=products){
 
   const credit=document.createElement("div");
   credit.className="photo-credit";
-
   const link=document.createElement("a");
-  link.href=p.src;
-  link.target="_blank";
-  link.rel="noopener";
+  link.href=p.src;link.target="_blank";link.rel="noopener";
   link.textContent="View photo source";
-
   credit.appendChild(link);
+
   info.append(name,desc,price,button);
   card.append(img,info,credit);
   grid.appendChild(card);
@@ -547,12 +432,7 @@ function renderProducts(list=products){
 function filterProducts(category,button){
  document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
  button.classList.add("active");
-
- renderProducts(
-  category==="all"
-   ? products
-   : products.filter(p=>p.cat===category)
- );
+ renderProducts(category==="all"?products:products.filter(p=>p.cat===category));
 }
 
 function addInvestment(id){
@@ -563,34 +443,33 @@ function addInvestment(id){
 
 function changeInvestment(id,amount){
  investments[id]=(investments[id]||0)+amount;
- if(investments[id]<=0) delete investments[id];
+ if(investments[id]<=0)delete investments[id];
  renderInvestments();
 }
 
 function renderInvestments(){
  const area=document.getElementById("investmentItems");
  const entries=Object.entries(investments);
- let total=0;
- let count=0;
+ let total=0,count=0;
 
  if(!entries.length){
   area.textContent="Your investment selection is empty. Tap INVEST NOW on a project to select it.";
  }else{
   area.innerHTML="";
-
   entries.forEach(([id,qty])=>{
    const p=products.find(x=>x.id===Number(id));
    const subtotal=p.price*qty;
-   total+=subtotal;
-   count+=qty;
+   total+=subtotal;count+=qty;
 
    const row=document.createElement("div");
    row.className="investment-row";
 
    const details=document.createElement("div");
-   details.innerHTML="<strong></strong><br><small></small>";
-   details.querySelector("strong").textContent=p.name;
-   details.querySelector("small").textContent=money(p.price)+" each · "+money(subtotal);
+   const strong=document.createElement("strong");
+   strong.textContent=p.name;
+   const small=document.createElement("small");
+   small.textContent=money(p.price)+" each · "+money(subtotal);
+   details.append(strong,document.createElement("br"),small);
 
    const controls=document.createElement("div");
    controls.className="qty";
@@ -617,11 +496,16 @@ function renderInvestments(){
  document.getElementById("investmentCount").textContent=count;
 }
 
-function prepareApplication(){
- const entries=Object.entries(investments);
+async function submitApplication(){
+ if(!currentUser){
+  showMessage("applicationStatus","Please create an account or sign in before submitting your application.");
+  document.getElementById("account").scrollIntoView({behavior:"smooth"});
+  return;
+ }
 
+ const entries=Object.entries(investments);
  if(!entries.length){
-  alert("Please select a project first.");
+  showMessage("applicationStatus","Please select at least one project first.");
   return;
  }
 
@@ -631,64 +515,79 @@ function prepareApplication(){
  const note=document.getElementById("customerNote").value.trim();
 
  if(!name||!phone||!location){
-  alert("Please enter your name, phone number and location.");
+  showMessage("applicationStatus","Please enter your full name, phone number and location.");
   return;
  }
 
- let total=0;
+ showMessage("applicationStatus","Submitting your application...");
 
- const lines=entries.map(([id,qty])=>{
+ /* Find the matching project records in Supabase */
+ const selectedNames=entries.map(([id])=>products.find(p=>p.id===Number(id)).name);
+
+ const {data:projectRows,error:projectError}=await db
+  .from("projects")
+  .select("id,name")
+  .in("name",selectedNames);
+
+ if(projectError){
+  showMessage("applicationStatus","Could not find projects: "+projectError.message);
+  return;
+ }
+
+ const projectMap={};
+ (projectRows||[]).forEach(p=>projectMap[p.name]=p.id);
+
+ const missing=selectedNames.filter(n=>!projectMap[n]);
+ if(missing.length){
+  showMessage("applicationStatus","Some selected projects could not be found in the database: "+missing.join(", "));
+  return;
+ }
+
+ const rows=entries.map(([id,qty])=>{
   const p=products.find(x=>x.id===Number(id));
-  total+=p.price*qty;
-  return "- "+p.name+" x "+qty+" = "+money(p.price*qty);
+  return {
+   user_id:currentUser.id,
+   project_id:projectMap[p.name],
+   amount:p.price*qty,
+   quantity:qty,
+   applicant_phone:phone,
+   applicant_location:location,
+   additional_information:"Applicant: "+name+". "+(note||"No additional information."),
+   status:"submitted"
+  };
  });
 
- const message=
-`MYCOGROW GHANA
-INVESTMENT APPLICATION
+ const {error}=await db.from("applications").insert(rows);
 
-Applicant: ${name}
-Phone: ${phone}
-Location: ${location}
-
-SELECTED PROJECTS:
-${lines.join("\n")}
-
-Estimated selection amount: ${money(total)}
-
-Additional information: ${note||"None"}
-
-Please contact me to confirm the project details, terms, availability and payment instructions.
-
-I understand that this is an application and not a confirmed investment. Returns are not guaranteed.`;
-
- document.getElementById("applicationMessage").value=message;
- document.getElementById("applicationStatus").textContent="Your application summary is ready to copy.";
-}
-
-async function copyApplication(){
- const message=document.getElementById("applicationMessage").value;
-
- if(!message){
-  alert("Prepare your application first.");
+ if(error){
+  showMessage("applicationStatus","Application was not saved: "+error.message);
   return;
  }
 
- try{
-  await navigator.clipboard.writeText(message);
-  document.getElementById("applicationStatus").textContent="Application copied successfully.";
- }catch(e){
-  const box=document.getElementById("applicationMessage");
-  box.select();
-  document.execCommand("copy");
-  document.getElementById("applicationStatus").textContent="Select and copy your application.";
- }
+ showMessage("applicationStatus","Success! Your application has been saved. It is awaiting review and confirmation. No payment has been taken.");
+
+ investments={};
+ renderInvestments();
+ document.getElementById("customerNote").value="";
+ document.getElementById("customerLocation").value="";
+ await loadApplications();
 }
 
 document.getElementById("year").textContent=new Date().getFullYear();
+
 renderProducts();
 renderInvestments();
-</script>
 
+db.auth.getSession().then(({data,error})=>{
+ if(error)showMessage("authStatus",error.message);
+ currentUser=data.session?.user||null;
+ updateAccountView();
+});
+
+db.auth.onAuthStateChange((_event,session)=>{
+ currentUser=session?.user||null;
+ updateAccountView();
+});
+</script>
 </body>
 </html>
