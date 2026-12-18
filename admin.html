@@ -1,212 +1,331 @@
 
+
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width,initial-scale=1">
+
 <title>MYCOGROW GHANA Admin</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
+
 *{box-sizing:border-box}
+
 body{margin:0;background:#f2f5f1;color:#193b2a;font-family:Arial}
+
 header{background:#10251b;color:white;padding:22px}
+
 header h1{color:#d6ad55;margin:0}
+
 main{max-width:1050px;margin:24px auto;padding:0 14px}
+
 .panel,.application,.payment{background:white;padding:19px;border-radius:12px;margin-bottom:17px}
+
 input{width:100%;padding:14px;border:1px solid #ccc;border-radius:8px;margin:8px 0;font-size:16px}
+
 button{padding:12px 16px;border:0;border-radius:7px;font-weight:bold;margin:4px;cursor:pointer}
+
 .gold{background:#d6ad55;color:#10251b}
+
 .dark{background:#193b2a;color:white}
+
 .green{background:#dff3e5;color:#176b35}
+
 .red{background:#fde4e4;color:#a52d2d}
+
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+
 .stat{background:#193b2a;color:white;padding:17px;border-radius:10px}
+
 .stat small{color:#e6cb88}
+
 .stat strong{display:block;font-size:27px;margin-top:8px}
+
 .details{font-size:14px;line-height:1.9;overflow-wrap:anywhere}
+
 .status{display:inline-block;padding:5px 9px;border-radius:20px;background:#fff0ca}
+
 .status.approved,.status.verified{background:#dff3e5;color:#176b35}
+
 .status.rejected{background:#fde4e4;color:#a52d2d}
-.status.pending,.status.submitted{background:#fff0ca;color:#805800}
+
 .hidden{display:none}
+
 .error{color:#b32626}
+
 .note{background:#fff7df;border-left:4px solid #d6ad55;padding:12px;border-radius:7px;font-size:14px;line-height:1.6}
+
 .reference{font-size:18px;font-weight:bold;overflow-wrap:anywhere;color:#10251b}
+
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}}
+
 </style>
+
 </head>
+
 <body>
 
 <header>
+
 <h1>MYCOGROW GHANA</h1>
-<p>ADMIN DASHBOARD — PIN ACCESS VERSION 3</p>
+
+<p>ADMIN DASHBOARD</p>
+
 </header>
 
 <main>
 
 <section id="pinPanel" class="panel">
+
 <h2>Admin PIN</h2>
+
 <p>Enter your PIN to open the dashboard.</p>
+
 <input id="pin" type="password" inputmode="numeric" placeholder="Enter PIN">
+
 <button class="gold" onclick="unlock()">OPEN DASHBOARD</button>
+
 <p id="pinError" class="error"></p>
+
 </section>
 
 <section id="dashboard" class="hidden">
 
 <div class="panel">
+
 <h2>Admin Overview</h2>
+
 <p id="adminEmail"></p>
+
 <button class="dark" onclick="loadApplications()">Refresh Dashboard</button>
+
 <button class="gold" onclick="logout()">Sign Out</button>
+
 </div>
 
 <div class="stats">
+
 <div class="stat"><small>Total Applications</small><strong id="total">0</strong></div>
-<div class="stat"><small>Pending Applications</small><strong id="pending">0</strong></div>
-<div class="stat"><small>Approved Applications</small><strong id="approved">0</strong></div>
-<div class="stat"><small>Rejected Applications</small><strong id="rejected">0</strong></div>
+
+<div class="stat"><small>Pending</small><strong id="pending">0</strong></div>
+
+<div class="stat"><small>Approved</small><strong id="approved">0</strong></div>
+
+<div class="stat"><small>Rejected</small><strong id="rejected">0</strong></div>
+
 </div>
 
 <div class="panel">
+
 <h2>Customer Applications</h2>
+
 <input id="search" placeholder="Search customer, phone or project..." oninput="renderApplications()">
+
 <div id="applicationList">Loading...</div>
+
 </div>
 
 <div class="panel">
+
 <h2>Vodafone Cash Payment Verification</h2>
-<p>Review customer payment references and update their payment status.</p>
+
 <div class="note">
-<strong>Important:</strong> Check the actual transaction in your Vodafone Cash wallet before marking any payment as verified. A submitted reference alone does not prove that payment was received.
+
+<strong>Important:</strong> Check the actual transaction in your Vodafone Cash wallet before marking a payment as verified. A submitted reference alone does not prove payment was received.
+
 </div>
+
 <div id="paymentList" style="margin-top:18px">Loading payments...</div>
+
 </div>
 
 </section>
+
 </main>
 
 <script>
+
 const URL="https://rpzaszzznbrkjzaaqlel.supabase.co";
+
 const KEY="sb_publishable_avNAOq_qQ3-L9Pznbr7gfQ_W4ZXlX2g";
+
 const PIN="8505";
 
 const db=window.supabase.createClient(URL,KEY);
 
 let apps=[];
+
 let payments=[];
+
 let profiles={};
+
 let projects={};
 
 function esc(v){
+
  return String(v??"").replace(/[&<>"']/g,c=>({
+
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+
  })[c]);
+
 }
 
 async function unlock(){
+
  const msg=document.getElementById("pinError");
 
  if(document.getElementById("pin").value!==PIN){
+
   msg.textContent="Incorrect PIN.";
+
   return;
+
  }
 
- msg.textContent="Checking admin access...";
+ msg.textContent="";
 
  const {data,error}=await db.auth.getSession();
 
  if(error||!data.session){
-  msg.textContent="Your admin session has expired. Sign in to Supabase in this browser first, then return here.";
+
+  msg.textContent="Admin session expired. Please sign in to your authorized Supabase admin account in this browser.";
+
   return;
+
  }
 
  const {data:p,error:e}=await db.from("profiles")
+
   .select("role,email").eq("id",data.session.user.id).single();
 
  if(e||!p||p.role!=="admin"){
+
   msg.textContent="Admin access could not be verified.";
+
   return;
+
  }
 
  document.getElementById("pinPanel").classList.add("hidden");
+
  document.getElementById("dashboard").classList.remove("hidden");
 
  document.getElementById("adminEmail").textContent=
+
   "Signed in as "+(p.email||data.session.user.email);
 
  await loadApplications();
+
 }
 
 document.getElementById("pin").addEventListener("keydown",e=>{
+
  if(e.key==="Enter")unlock();
+
 });
 
 async function loadApplications(){
 
  const list=document.getElementById("applicationList");
+
  const paymentList=document.getElementById("paymentList");
 
  list.textContent="Loading applications...";
+
  paymentList.textContent="Loading payments...";
 
  const {data,error}=await db.from("applications")
+
   .select("*").order("created_at",{ascending:false});
 
  if(error){
+
   list.textContent="Application error: "+error.message;
+
   paymentList.textContent="Payments could not be loaded.";
+
   return;
+
  }
 
  apps=data||[];
+
  profiles={};
+
  projects={};
 
  const u=[...new Set(apps.map(a=>a.user_id).filter(Boolean))];
+
  const ids=[...new Set(apps.map(a=>a.project_id).filter(Boolean))];
 
  if(u.length){
+
   const {data,error}=await db.from("profiles")
+
    .select("id,full_name,email,phone").in("id",u);
 
   if(error){
+
    list.textContent="Customer details error: "+error.message;
+
    return;
+
   }
 
   (data||[]).forEach(p=>profiles[p.id]=p);
+
  }
 
  if(ids.length){
+
   const {data,error}=await db.from("projects")
+
    .select("id,name").in("id",ids);
 
   if(error){
+
    list.textContent="Project error: "+error.message;
+
    return;
+
   }
 
   (data||[]).forEach(p=>projects[p.id]=p.name);
+
  }
 
  updateStats();
+
  renderApplications();
 
  await loadPayments();
+
 }
 
 function updateStats(){
+
  document.getElementById("total").textContent=apps.length;
 
  document.getElementById("pending").textContent=apps.filter(a=>
+
   ["submitted","pending","paid_pending_review"].includes((a.status||"").toLowerCase())).length;
 
  document.getElementById("approved").textContent=apps.filter(a=>
+
   (a.status||"").toLowerCase()==="approved").length;
 
  document.getElementById("rejected").textContent=apps.filter(a=>
+
   (a.status||"").toLowerCase()==="rejected").length;
+
 }
 
 function renderApplications(){
@@ -214,44 +333,71 @@ function renderApplications(){
  const term=document.getElementById("search").value.toLowerCase().trim();
 
  const filtered=apps.filter(a=>{
+
   const p=profiles[a.user_id]||{};
 
   return [
+
    p.full_name,p.email,p.phone,a.applicant_phone,
+
    a.applicant_location,projects[a.project_id],a.status
+
   ].join(" ").toLowerCase().includes(term);
+
  });
 
  const list=document.getElementById("applicationList");
 
  if(!filtered.length){
+
   list.innerHTML="<p>No applications found.</p>";
+
   return;
+
  }
 
  list.innerHTML=filtered.map(a=>{
+
   const p=profiles[a.user_id]||{};
+
   const s=(a.status||"submitted").toLowerCase();
 
   return `<article class="application">
+
   <h3>${esc(projects[a.project_id]||"Unknown project")}</h3>
+
   <div class="details">
+
   <b>Customer name:</b> ${esc(p.full_name||"Name unavailable")}<br>
+
   <b>Email:</b> ${esc(p.email||"Not provided")}<br>
+
   <b>Customer ID:</b> ${esc(a.user_id)}<br>
+
   <b>Phone:</b> ${esc(a.applicant_phone||p.phone||"Not provided")}<br>
+
   <b>Location:</b> ${esc(a.applicant_location||"Not provided")}<br>
+
   <b>Amount:</b> GH₵ ${Number(a.amount||0).toFixed(2)}<br>
+
   <b>Quantity:</b> ${Number(a.quantity||1)}<br>
+
   <b>Additional information:</b> ${esc(a.additional_information||"None")}<br>
+
   <b>Submitted:</b> ${esc(a.created_at?new Date(a.created_at).toLocaleString():"Not available")}<br>
+
   <b>Status:</b> <span class="status ${esc(s)}">${esc(s.replaceAll("_"," "))}</span>
+
   </div>
 
   ${s!=="approved"?`<button class="green" onclick="changeStatus('${esc(a.id)}','approved')">Approve</button>`:""}
+
   ${s!=="rejected"?`<button class="red" onclick="changeStatus('${esc(a.id)}','rejected')">Reject</button>`:""}
+
   </article>`;
+
  }).join("");
+
 }
 
 async function changeStatus(id,status){
@@ -259,15 +405,21 @@ async function changeStatus(id,status){
  if(!confirm("Confirm "+status+" application?"))return;
 
  const {error}=await db.from("applications")
+
   .update({status}).eq("id",id);
 
  if(error){
+
   alert("Could not update application: "+error.message);
+
   return;
+
  }
 
  alert("Application "+status+".");
+
  await loadApplications();
+
 }
 
 async function loadPayments(){
@@ -277,16 +429,23 @@ async function loadPayments(){
  list.textContent="Loading payments...";
 
  const {data,error}=await db.from("payments")
+
   .select("id,application_id,user_id,amount,reference,status,created_at")
+
   .order("created_at",{ascending:false});
 
  if(error){
+
   list.innerHTML='<p class="error">Payment loading error: '+esc(error.message)+'</p>';
+
   return;
+
  }
 
  payments=data||[];
+
  renderPayments();
+
 }
 
 function renderPayments(){
@@ -294,48 +453,73 @@ function renderPayments(){
  const list=document.getElementById("paymentList");
 
  if(!payments.length){
+
   list.innerHTML="<p>No customer payment references have been submitted yet.</p>";
+
   return;
+
  }
 
  list.innerHTML=payments.map(payment=>{
 
   const app=apps.find(a=>a.id===payment.application_id)||{};
+
   const p=profiles[payment.user_id]||{};
+
   const status=(payment.status||"pending").toLowerCase();
 
   const projectName=projects[app.project_id]||"Unknown project";
+
   const phone=app.applicant_phone||p.phone||"Not provided";
 
   let actions="";
 
   if(status==="pending"){
+
    actions=`
+
     <button class="green" onclick="changePaymentStatus('${esc(payment.id)}','verified')">VERIFY PAYMENT</button>
-    <button class="red" onclick="changePaymentStatus('${esc(payment.id)}','rejected')">REJECT PAYMENT</button>
-   `;
+
+    <button class="red" onclick="changePaymentStatus('${esc(payment.id)}','rejected')">REJECT PAYMENT</button>`;
+
   }
 
   return `<article class="payment">
+
    <h3>${esc(projectName)}</h3>
 
    <div class="details">
+
     <b>Customer name:</b> ${esc(p.full_name||"Name unavailable")}<br>
+
     <b>Customer email:</b> ${esc(p.email||"Not provided")}<br>
+
     <b>Customer phone:</b> ${esc(phone)}<br>
+
     <b>Payment amount:</b> GH₵ ${Number(payment.amount||0).toFixed(2)}<br>
+
     <b>Transaction reference:</b><br>
+
     <div class="reference">${esc(payment.reference||"Not provided")}</div>
+
     <b>Application ID:</b> ${esc(payment.application_id)}<br>
+
     <b>Submitted:</b> ${esc(payment.created_at?new Date(payment.created_at).toLocaleString():"Not available")}<br>
+
     <b>Application status:</b> ${esc(app.status||"Not available")}<br>
+
     <b>Payment status:</b>
+
     <span class="status ${esc(status)}">${esc(status.replaceAll("_"," "))}</span>
+
    </div>
 
    ${actions}
+
   </article>`;
+
  }).join("");
+
 }
 
 async function changePaymentStatus(id,status){
@@ -347,22 +531,35 @@ async function changePaymentStatus(id,status){
  if(!confirm("Are you sure you want to "+action+" this payment? Check the Vodafone Cash transaction before verifying."))return;
 
  const {error}=await db.from("payments")
+
   .update({status:status})
+
   .eq("id",id);
 
  if(error){
+
   alert("Payment update failed: "+error.message);
+
   return;
+
  }
 
  alert("Payment marked as "+status+".");
+
  await loadApplications();
+
 }
 
 async function logout(){
+
  await db.auth.signOut();
+
  location.reload();
+
 }
+
 </script>
+
 </body>
+
 </html>
