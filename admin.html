@@ -3,132 +3,124 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MYCOGROW GHANA | Admin Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MYCOGROW GHANA - Admin V2</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f5f1;color:#183426}
-header{background:#10251b;color:white;padding:22px 16px}
-header h1{margin:0;color:#d6ad55;font-size:23px}
-header p{margin:7px 0 0;color:#dce5dd}
-main{max-width:1100px;margin:25px auto;padding:0 14px}
-.panel{background:white;padding:20px;border-radius:13px;margin-bottom:18px;box-shadow:0 3px 15px #0000000b}
+body{margin:0;background:#f2f5f1;color:#193b2a;font-family:Arial,sans-serif}
+header{background:#10251b;color:white;padding:24px 16px}
+header h1{margin:0;color:#d6ad55}
+header p{margin-bottom:0}
+main{max-width:1050px;margin:24px auto;padding:0 14px}
+.panel{background:white;border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 3px 12px #0001}
 h2{margin-top:0}
-input{width:100%;padding:13px;border:1px solid #ccd5cd;border-radius:8px;margin:8px 0;font-size:15px}
-button{border:0;padding:11px 15px;border-radius:8px;font-weight:bold;cursor:pointer;margin:4px}
-.primary{background:#193b2a;color:white}
-.gold{background:#d6ad55;color:#17271d}
-.approve{background:#dff3e5;color:#176b35}
-.reject{background:#fde4e4;color:#a52d2d}
-.neutral{background:#e9eee9;color:#183426}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+input{width:100%;padding:14px;margin:8px 0;border:1px solid #ccd5cd;border-radius:8px;font-size:15px}
+button{padding:12px 16px;border:0;border-radius:7px;font-weight:bold;cursor:pointer;margin:4px}
+.gold{background:#d6ad55;color:#10251b}
+.dark{background:#193b2a;color:white}
+.green{background:#dff3e5;color:#176b35}
+.red{background:#fde4e4;color:#a52d2d}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
 .stat{background:#193b2a;color:white;padding:18px;border-radius:12px}
-.stat span{display:block;color:#e4c779;font-size:13px}
-.stat strong{display:block;font-size:27px;margin-top:8px}
-.application{border:1px solid #e0e7e0;border-radius:12px;padding:17px;margin:14px 0}
-.application h3{margin:0 0 12px;color:#193b2a}
-.detail{font-size:14px;line-height:1.8;overflow-wrap:anywhere}
-.status{display:inline-block;padding:6px 10px;border-radius:20px;background:#eee;font-size:12px;font-weight:bold}
+.stat small{color:#e6cb88}
+.stat strong{display:block;font-size:28px;margin-top:9px}
+.application{background:white;padding:18px;border:1px solid #dce5dc;border-radius:12px;margin:14px 0}
+.application h3{margin-top:0}
+.details{line-height:1.9;font-size:14px;overflow-wrap:anywhere}
+.status{display:inline-block;padding:5px 10px;border-radius:20px;background:#fff0ca;color:#805d13;font-weight:bold}
 .status.approved{background:#dff3e5;color:#176b35}
 .status.rejected{background:#fde4e4;color:#a52d2d}
-.status.submitted,.status.pending{background:#fff2cf;color:#805d13}
-.status.paid_pending_review{background:#e2edff;color:#24549a}
 .hidden{display:none}
-.muted{color:#65746a;font-size:13px}
+.muted{color:#68766d;font-size:13px}
 .error{color:#b32626}
-@media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
 
 <header>
 <h1>MYCOGROW GHANA</h1>
-<p>Administration Dashboard</p>
+<p>Admin Dashboard <strong>• VERSION 2</strong></p>
 </header>
 
 <main>
 
 <section id="pinPanel" class="panel">
-<h2>Admin Access</h2>
+<h2>Admin PIN</h2>
 <p>Enter your admin PIN to continue.</p>
-<input id="pinInput" type="password" placeholder="Enter admin PIN">
+<input id="pin" type="password" placeholder="Enter PIN">
 <button class="gold" onclick="checkPin()">Continue</button>
-<p id="pinMessage" class="error"></p>
+<p id="pinError" class="error"></p>
 </section>
 
 <section id="loginPanel" class="panel hidden">
 <h2>Admin Login</h2>
-<p>Sign in with your authorized Supabase admin account.</p>
 <input id="email" type="email" placeholder="Admin email">
 <input id="password" type="password" placeholder="Password">
-<button class="primary" onclick="login()">Sign In</button>
-<p id="loginMessage" class="error"></p>
+<button class="dark" onclick="login()">Sign In</button>
+<p id="loginError" class="error"></p>
 </section>
 
 <section id="dashboard" class="hidden">
 
 <div class="panel">
 <h2>Admin Overview</h2>
-<p id="signedInAs" class="muted"></p>
-<button class="primary" onclick="loadApplications()">Refresh Applications</button>
-<button class="neutral" onclick="logout()">Sign Out</button>
+<p id="adminEmail" class="muted"></p>
+<button class="dark" onclick="loadApplications()">Refresh Applications</button>
+<button class="gold" onclick="logout()">Sign Out</button>
 </div>
 
 <div class="stats">
-<div class="stat"><span>Total Applications</span><strong id="totalCount">0</strong></div>
-<div class="stat"><span>Pending</span><strong id="pendingCount">0</strong></div>
-<div class="stat"><span>Approved</span><strong id="approvedCount">0</strong></div>
-<div class="stat"><span>Rejected</span><strong id="rejectedCount">0</strong></div>
+<div class="stat"><small>Total Applications</small><strong id="total">0</strong></div>
+<div class="stat"><small>Pending</small><strong id="pending">0</strong></div>
+<div class="stat"><small>Approved</small><strong id="approved">0</strong></div>
+<div class="stat"><small>Rejected</small><strong id="rejected">0</strong></div>
 </div>
 
-<div class="panel" style="margin-top:18px">
+<div class="panel">
 <h2>Customer Applications</h2>
-<input id="searchInput" placeholder="Search customer, phone or project..." oninput="renderApplications()">
-<div id="applicationsList">
-<p>Loading applications...</p>
-</div>
+<input id="search" placeholder="Search by customer, phone or project..." oninput="renderApplications()">
+<div id="applicationList">Loading applications...</div>
 </div>
 
 </section>
 </main>
 
 <script>
-const SUPABASE_URL = "https://rpzaszzznbrkjzaaqlel.supabase.co";
-const SUPABASE_KEY = "sb_publishable_avNAOq_qQ3-L9Pznbr7gfQ_W4ZXlX2g";
-const ADMIN_PIN = "8505";
+const SUPABASE_URL="https://rpzaszzznbrkjzaaqlel.supabase.co";
+const SUPABASE_KEY="sb_publishable_avNAOq_qQ3-L9Pznbr7gfQ_W4ZXlX2g";
+const ADMIN_PIN="8505";
 
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let allApplications = [];
-let profileMap = {};
-let projectMap = {};
+let applications=[];
+let profiles={};
+let projects={};
 
-function escapeHTML(value){
- return String(value ?? "").replace(/[&<>"']/g,c=>({
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  })[c]);
 }
 
 function checkPin(){
- const entered=document.getElementById("pinInput").value;
- if(entered===ADMIN_PIN){
+ if(document.getElementById("pin").value===ADMIN_PIN){
   document.getElementById("pinPanel").classList.add("hidden");
   document.getElementById("loginPanel").classList.remove("hidden");
  }else{
-  document.getElementById("pinMessage").textContent="Incorrect PIN. Try again.";
+  document.getElementById("pinError").textContent="Incorrect PIN.";
  }
 }
 
-document.getElementById("pinInput").addEventListener("keydown",e=>{
+document.getElementById("pin").addEventListener("keydown",e=>{
  if(e.key==="Enter")checkPin();
 });
 
 async function login(){
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
- const message=document.getElementById("loginMessage");
-
+ const message=document.getElementById("loginError");
  message.textContent="Signing in...";
 
  const {data,error}=await db.auth.signInWithPassword({email,password});
@@ -138,177 +130,172 @@ async function login(){
   return;
  }
 
- const user=data.user;
-
  const {data:profile,error:profileError}=await db
-  .from("profiles")
-  .select("role,email")
-  .eq("id",user.id)
-  .single();
+ .from("profiles")
+ .select("role,email")
+ .eq("id",data.user.id)
+ .single();
 
- if(profileError || !profile || profile.role!=="admin"){
+ if(profileError||!profile||profile.role!=="admin"){
   await db.auth.signOut();
-  message.textContent="Access denied. This account is not an admin.";
+  message.textContent="This account does not have admin access.";
   return;
  }
 
  document.getElementById("loginPanel").classList.add("hidden");
  document.getElementById("dashboard").classList.remove("hidden");
- document.getElementById("signedInAs").textContent="Signed in as "+(profile.email||user.email);
+ document.getElementById("adminEmail").textContent="Signed in as "+(profile.email||data.user.email);
 
  await loadApplications();
 }
 
 async function loadApplications(){
- const list=document.getElementById("applicationsList");
- list.innerHTML="<p>Loading applications...</p>";
+ const list=document.getElementById("applicationList");
+ list.textContent="Loading applications...";
 
- const {data:apps,error}=await db
+ const {data,error}=await db
   .from("applications")
   .select("*")
   .order("created_at",{ascending:false});
 
  if(error){
-  list.innerHTML='<p class="error">Could not load applications: '+escapeHTML(error.message)+'</p>';
+  list.innerHTML='<p class="error">Applications error: '+safe(error.message)+'</p>';
   return;
  }
 
- allApplications=apps||[];
+ applications=data||[];
+ profiles={};
+ projects={};
 
- const userIds=[...new Set(allApplications.map(a=>a.user_id).filter(Boolean))];
- const projectIds=[...new Set(allApplications.map(a=>a.project_id).filter(Boolean))];
-
- profileMap={};
- projectMap={};
+ const userIds=[...new Set(applications.map(a=>a.user_id).filter(Boolean))];
+ const projectIds=[...new Set(applications.map(a=>a.project_id).filter(Boolean))];
 
  if(userIds.length){
-  const {data:profiles,error:profilesError}=await db
+  const {data:rows,error:profileError}=await db
    .from("profiles")
-   .select("id,full_name,phone,email")
+   .select("id,full_name,email,phone")
    .in("id",userIds);
 
-  if(profilesError){
-   list.innerHTML='<p class="error">Applications loaded, but customer names could not be loaded: '+escapeHTML(profilesError.message)+'</p>';
+  if(profileError){
+   list.innerHTML='<p class="error">Could not retrieve customer names: '+safe(profileError.message)+'</p><p>Check the admin profile access policy in Supabase.</p>';
+   updateStats();
    return;
   }
 
-  (profiles||[]).forEach(p=>profileMap[p.id]=p);
+  (rows||[]).forEach(p=>profiles[p.id]=p);
  }
 
  if(projectIds.length){
-  const {data:projects,error:projectsError}=await db
+  const {data:rows,error:projectError}=await db
    .from("projects")
    .select("id,name")
    .in("id",projectIds);
 
-  if(projectsError){
-   list.innerHTML='<p class="error">Could not load project names: '+escapeHTML(projectsError.message)+'</p>';
+  if(projectError){
+   list.innerHTML='<p class="error">Could not retrieve project names: '+safe(projectError.message)+'</p>';
    return;
   }
 
-  (projects||[]).forEach(p=>projectMap[p.id]=p.name);
+  (rows||[]).forEach(p=>projects[p.id]=p.name);
  }
 
- updateStatistics();
+ updateStats();
  renderApplications();
 }
 
-function updateStatistics(){
- document.getElementById("totalCount").textContent=allApplications.length;
+function updateStats(){
+ document.getElementById("total").textContent=applications.length;
 
- document.getElementById("pendingCount").textContent=
-  allApplications.filter(a=>["submitted","pending","paid_pending_review"].includes((a.status||"").toLowerCase())).length;
+ document.getElementById("pending").textContent=
+ applications.filter(a=>["submitted","pending","paid_pending_review"].includes((a.status||"").toLowerCase())).length;
 
- document.getElementById("approvedCount").textContent=
-  allApplications.filter(a=>(a.status||"").toLowerCase()==="approved").length;
+ document.getElementById("approved").textContent=
+ applications.filter(a=>(a.status||"").toLowerCase()==="approved").length;
 
- document.getElementById("rejectedCount").textContent=
-  allApplications.filter(a=>(a.status||"").toLowerCase()==="rejected").length;
+ document.getElementById("rejected").textContent=
+ applications.filter(a=>(a.status||"").toLowerCase()==="rejected").length;
 }
 
 function renderApplications(){
- const list=document.getElementById("applicationsList");
- const term=document.getElementById("searchInput").value.toLowerCase().trim();
+ const list=document.getElementById("applicationList");
+ const term=document.getElementById("search").value.toLowerCase().trim();
 
- const filtered=allApplications.filter(a=>{
-  const p=profileMap[a.user_id]||{};
-  const name=p.full_name||"";
-  const phone=a.applicant_phone||p.phone||"";
-  const project=projectMap[a.project_id]||"Unknown project";
+ const filtered=applications.filter(a=>{
+  const p=profiles[a.user_id]||{};
+  const project=projects[a.project_id]||"Unknown project";
+  const text=[
+   p.full_name,p.email,p.phone,a.applicant_phone,
+   a.applicant_location,project,a.status
+  ].join(" ").toLowerCase();
 
-  return (name+" "+phone+" "+project+" "+(p.email||""))
-   .toLowerCase().includes(term);
+  return text.includes(term);
  });
 
  if(!filtered.length){
-  list.innerHTML="<p>No matching applications found.</p>";
+  list.innerHTML="<p>No applications found.</p>";
   return;
  }
 
  list.innerHTML=filtered.map(a=>{
-  const p=profileMap[a.user_id]||{};
-  const name=p.full_name||"Customer name unavailable";
+  const p=profiles[a.user_id]||{};
+  const name=p.full_name||"Name not available";
   const phone=a.applicant_phone||p.phone||"Not provided";
-  const project=projectMap[a.project_id]||"Unknown project";
-  const status=(a.status||"pending").toLowerCase();
-  const date=a.created_at?new Date(a.created_at).toLocaleString():"Not available";
+  const project=projects[a.project_id]||"Unknown project";
+  const status=(a.status||"submitted").toLowerCase();
   const amount=Number(a.amount||0).toFixed(2);
   const quantity=Number(a.quantity||1);
-  const info=a.additional_information||"None";
-  const location=a.applicant_location||"Not provided";
-  const customerId=a.user_id||"Not available";
+  const date=a.created_at?new Date(a.created_at).toLocaleString():"Not available";
 
   return `
-  <article class="application">
-   <h3>${escapeHTML(project)}</h3>
-   <div class="detail">
-    <strong>Customer:</strong> ${escapeHTML(name)}<br>
-    <strong>Email:</strong> ${escapeHTML(p.email||"Not provided")}<br>
-    <strong>Customer ID:</strong> ${escapeHTML(customerId)}<br>
-    <strong>Phone:</strong> ${escapeHTML(phone)}<br>
-    <strong>Location:</strong> ${escapeHTML(location)}<br>
+  <div class="application">
+   <h3>${safe(project)}</h3>
+   <div class="details">
+    <strong>Customer name:</strong> ${safe(name)}<br>
+    <strong>Email:</strong> ${safe(p.email||"Not provided")}<br>
+    <strong>Customer ID:</strong> ${safe(a.user_id)}<br>
+    <strong>Phone:</strong> ${safe(phone)}<br>
+    <strong>Location:</strong> ${safe(a.applicant_location||"Not provided")}<br>
     <strong>Amount:</strong> GH₵ ${amount}<br>
     <strong>Quantity:</strong> ${quantity}<br>
-    <strong>Additional information:</strong> ${escapeHTML(info)}<br>
-    <strong>Submitted:</strong> ${escapeHTML(date)}<br>
-    <strong>Status:</strong> <span class="status ${escapeHTML(status)}">${escapeHTML(status.replaceAll("_"," "))}</span>
+    <strong>Additional information:</strong> ${safe(a.additional_information||"None")}<br>
+    <strong>Submitted:</strong> ${safe(date)}<br>
+    <strong>Status:</strong> <span class="status ${safe(status)}">${safe(status.replaceAll("_"," "))}</span>
    </div>
    <div style="margin-top:12px">
-    ${status!=="approved"?`<button class="approve" onclick="changeStatus('${escapeHTML(a.id)}','approved')">Approve</button>`:""}
-    ${status!=="rejected"?`<button class="reject" onclick="changeStatus('${escapeHTML(a.id)}','rejected')">Reject</button>`:""}
+    ${status!=="approved"?`<button class="green" onclick="changeStatus('${safe(a.id)}','approved')">Approve</button>`:""}
+    ${status!=="rejected"?`<button class="red" onclick="changeStatus('${safe(a.id)}','rejected')">Reject</button>`:""}
    </div>
-  </article>`;
+  </div>`;
  }).join("");
 }
 
 async function changeStatus(id,status){
- const action=status==="approved"?"approve":"reject";
- if(!confirm("Are you sure you want to "+action+" this application?"))return;
+ if(!confirm("Are you sure you want to "+status+" this application?"))return;
 
  const {error}=await db
   .from("applications")
-  .update({status:status})
+  .update({status})
   .eq("id",id);
 
  if(error){
-  alert("Could not update application: "+error.message);
+  alert("Update failed: "+error.message);
   return;
  }
 
- alert("Application "+status+" successfully.");
+ alert("Application "+status+".");
  await loadApplications();
 }
 
 async function logout(){
  await db.auth.signOut();
- allApplications=[];
- profileMap={};
- projectMap={};
+ applications=[];
+ profiles={};
+ projects={};
 
  document.getElementById("dashboard").classList.add("hidden");
  document.getElementById("loginPanel").classList.remove("hidden");
  document.getElementById("password").value="";
- document.getElementById("loginMessage").textContent="";
+ document.getElementById("loginError").textContent="";
 }
 </script>
 </body>
