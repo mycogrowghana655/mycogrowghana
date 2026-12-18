@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MYCOGROW GHANA | Admin Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10251b;color:#f6f4ed;font-family:Arial,sans-serif}
+header{background:#193b2a;padding:22px 16px;border-bottom:2px solid #d6ad55}
+header h1{margin:0;color:#d6ad55;font-size:23px}
+header p{margin:7px 0 0;color:#ddd}
+main{max-width:1100px;margin:25px auto;padding:15px}
+.card{background:#193b2a;padding:20px;border-radius:13px;margin-bottom:18px}
+h2{color:#d6ad55;margin-top:0}
+input{width:100%;padding:13px;margin:8px 0;border:1px solid #777;border-radius:7px;font-size:15px}
+button{background:#d6ad55;color:#10251b;border:0;border-radius:7px;padding:12px 16px;font-weight:bold;cursor:pointer;margin:4px}
+button:disabled{opacity:.5}
+.secondary{background:#eee}
+.reject{background:#a83c36;color:white}
+.status{padding:6px 10px;border-radius:15px;background:#344b3d;font-size:12px}
+.application{border:1px solid #56705d;border-radius:10px;padding:16px;margin:14px 0;background:#142e21}
+.application p{margin:8px 0;overflow-wrap:anywhere}
+.muted{color:#c8d0c8;font-size:13px}
+.hidden{display:none}
+#message{padding:12px;border-radius:7px;margin:10px 0}
+.error{background:#542b2b}
+.success{background:#244a31}
+.actions{display:flex;flex-wrap:wrap;gap:5px}
+</style>
+</head>
+<body>
+<header>
+<h1>MYCOGROW GHANA</h1>
+<p>Administrator Dashboard</p>
+</header>
+
+<main>
+<div id="message" class="hidden"></div>
+
+<section id="loginBox" class="card">
+<h2>Administrator Sign In</h2>
+<p class="muted">Sign in using your MYCOGROW administrator account.</p>
+<input id="email" type="email" placeholder="Admin email address">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Sign In</button>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="card">
+<h2>Admin Overview</h2>
+<p id="adminEmail" class="muted"></p>
+<button onclick="loadApplications()">Refresh Applications</button>
+<button class="secondary" onclick="logout()">Sign Out</button>
+</div>
+
+<div class="card">
+<h2>Customer Applications</h2>
+<div id="applications">
+<p>Loading applications...</p>
+</div>
+</div>
+</section>
+</main>
+
+<script>
+const SUPABASE_URL = "https://rpzaszzznbrkjzaaqlel.supabase.co";
+const SUPABASE_KEY = "sb_publishable_avNAOq_qQ3-L9Pznbr7gfQ_W4ZXlX2g";
+
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let currentUser = null;
+
+function message(text,type="success"){
+ const box=document.getElementById("message");
+ box.textContent=text;
+ box.className=type;
+}
+
+async function checkAdmin(user){
+ const {data,error}=await db
+ .from("profiles")
+ .select("role")
+ .eq("id",user.id)
+ .single();
+
+ if(error) throw error;
+ if(data.role!=="admin") throw new Error("Access denied. This account is not an administrator.");
+
+ currentUser=user;
+ document.getElementById("loginBox").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ document.getElementById("adminEmail").textContent="Signed in as "+user.email;
+ await loadApplications();
+}
+
+async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+
+ if(!email||!password){
+  message("Enter your email and password.","error");
+  return;
+ }
+
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+
+ if(error){
+  message(error.message,"error");
+  return;
+ }
+
+ try{
+  await checkAdmin(data.user);
+  message("Administrator signed in successfully.");
+ }catch(e){
+  await db.auth.signOut();
+  document.getElementById("loginBox").classList.remove("hidden");
+  document.getElementById("dashboard").classList.add("hidden");
+  message(e.message,"error");
+ }
+}
+
+async function loadApplications(){
+ const container=document.getElementById("applications");
+ container.innerHTML="<p>Loading applications...</p>";
+
+ const {data:apps,error}=await db
+ .from("applications")
+ .select("*")
+ .order("created_at",{ascending:false});
+
+ if(error){
+  container.textContent="Could not load applications: "+error.message;
+  return;
+ }
+
+ if(!apps||apps.length===0){
+  container.innerHTML="<p>No customer applications found yet.</p>";
+  return;
+ }
+
+ const projectIds=[...new Set(apps.map(a=>a.project_id).filter(Boolean))];
+
+ let projectMap={};
+
+ if(projectIds.length){
+  const {data:projects}=await db
+   .from("projects")
+   .select("id,name")
+   .in("id",projectIds);
+
+  if(projects){
+   projects.forEach(p=>projectMap[p.id]=p.name);
+  }
+ }
+
+ container.innerHTML="";
+
+ apps.forEach(app=>{
+  const projectName=projectMap[app.project_id]||"Project ID: "+(app.project_id||"Not available");
+  const status=(app.status||"pending").toLowerCase();
+  const date=app.created_at?new Date(app.created_at).toLocaleString():"Not available";
+
+  const item=document.createElement("div");
+  item.className="application";
+
+  const title=document.createElement("h3");
+  title.textContent=projectName;
+  title.style.color="#d6ad55";
+  item.appendChild(title);
+
+  function addLine(label,value){
+   const p=document.createElement("p");
+   const strong=document.createElement("strong");
+   strong.textContent=label+": ";
+   p.appendChild(strong);
+   p.appendChild(document.createTextNode(value==null||value===""?"Not provided":String(value)));
+   item.appendChild(p);
+  }
+
+  addLine("Customer ID",app.user_id);
+  addLine("Phone",app.applicant_phone);
+  addLine("Location",app.applicant_location);
+  addLine("Amount","GH₵ "+Number(app.amount||0).toFixed(2));
+  addLine("Quantity",app.quantity||1);
+  addLine("Additional information",app.additional_information);
+  addLine("Submitted",date);
+  addLine("Status",status);
+
+  const actions=document.createElement("div");
+  actions.className="actions";
+
+  if(status!=="approved"&&status!=="rejected"){
+   const approve=document.createElement("button");
+   approve.textContent="Approve";
+   approve.onclick=()=>updateStatus(app.id,"approved");
+   actions.appendChild(approve);
+
+   const reject=document.createElement("button");
+   reject.textContent="Reject";
+   reject.className="reject";
+   reject.onclick=()=>updateStatus(app.id,"rejected");
+   actions.appendChild(reject);
+  }else{
+   const label=document.createElement("span");
+   label.className="status";
+   label.textContent="Decision: "+status;
+   actions.appendChild(label);
+  }
+
+  item.appendChild(actions);
+  container.appendChild(item);
+ });
+}
+
+async function updateStatus(id,status){
+ const decision=status==="approved"?"approve":"reject";
+
+ if(!confirm("Are you sure you want to "+decision+" this application?"))return;
+
+ const {error}=await db
+  .from("applications")
+  .update({status:status})
+  .eq("id",id);
+
+ if(error){
+  message("Could not update application: "+error.message,"error");
+  return;
+ }
+
+ message("Application successfully marked as "+status+".");
+ await loadApplications();
+}
+
+async function logout(){
+ await db.auth.signOut();
+ currentUser=null;
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("loginBox").classList.remove("hidden");
+ document.getElementById("password").value="";
+ message("You have signed out.");
+}
+
+async function start(){
+ const {data}=await db.auth.getSession();
+ if(data.session){
+  try{
+   await checkAdmin(data.session.user);
+  }catch(e){
+   await db.auth.signOut();
+   message(e.message,"error");
+  }
+ }
+}
+
+start();
+</script>
+</body>
+</html>
