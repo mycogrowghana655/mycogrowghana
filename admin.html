@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MYCOGROW GHANA Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -11,79 +11,70 @@
 body{margin:0;background:#f2f5f1;color:#193b2a;font-family:Arial,sans-serif}
 header{background:#193b2a;color:white;padding:22px 16px}
 header h1{margin:0;font-size:22px}
-header p{margin:7px 0 0;color:#d9e7dc;font-size:13px}
-main{max-width:1000px;margin:22px auto;padding:0 14px}
-.panel{background:white;border-radius:13px;padding:18px;margin-bottom:16px;box-shadow:0 2px 12px #0000000c}
-h2{font-size:18px;margin:0 0 14px}
-input,button{font:inherit}
-input{width:100%;padding:13px;border:1px solid #ccd6ce;border-radius:8px;margin:7px 0 12px}
-button{border:0;border-radius:8px;padding:11px 15px;background:#193b2a;color:white;font-weight:bold;cursor:pointer;margin:4px 4px 4px 0}
-button:disabled{opacity:.55;cursor:not-allowed}
-.secondary{background:#e6eee8;color:#193b2a}
-.danger{background:#a52e2e}
-.success{background:#287345}
-.small{font-size:12px;color:#64766a}
-.status{padding:10px;border-radius:8px;background:#eef3ef;margin:10px 0;font-size:13px;white-space:pre-wrap}
+main{max-width:950px;margin:22px auto;padding:0 14px}
+.panel{background:white;padding:18px;border-radius:12px;margin-bottom:16px}
+h2{font-size:18px}
+input{width:100%;padding:13px;border:1px solid #ccd6ce;border-radius:8px;margin:8px 0 12px;font-size:16px}
+button{padding:11px 15px;border:0;border-radius:8px;background:#193b2a;color:white;font-weight:bold;margin:4px;cursor:pointer}
+button:disabled{opacity:.5}
+.green{background:#287345}
+.red{background:#a52e2e}
+.light{background:#e6eee8;color:#193b2a}
+.status{padding:11px;background:#edf3ee;border-radius:8px;margin:10px 0;white-space:pre-wrap;font-size:13px}
 .error{background:#fff0ef;color:#9a2929}
 .good{background:#e9f6ed;color:#216b39}
 .hidden{display:none!important}
-.item{border:1px solid #e0e8e1;border-radius:10px;padding:14px;margin:12px 0}
-.item p{margin:7px 0;font-size:14px;overflow-wrap:anywhere}
-.tag{display:inline-block;background:#edf2ee;padding:5px 8px;border-radius:6px;font-size:12px}
+.item{padding:14px;border:1px solid #e0e8e1;border-radius:10px;margin:12px 0}
+.item p{font-size:14px;overflow-wrap:anywhere}
+.small{font-size:12px;color:#64766a}
+.tag{background:#edf2ee;padding:5px 8px;border-radius:6px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:#edf3ee;padding:14px;border-radius:9px}
+.stat{background:#edf3ee;padding:14px;border-radius:8px}
 .stat strong{display:block;font-size:22px;margin-top:6px}
 @media(max-width:600px){.grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-
-<header>
-<h1>MYCOGROW GHANA</h1>
-<p>Administrator Dashboard</p>
-</header>
-
+<header><h1>MYCOGROW GHANA</h1><p>Administrator Dashboard</p></header>
 <main>
 
 <section id="pinPanel" class="panel">
 <h2>Admin PIN</h2>
-<p class="small">Enter your administrator PIN to continue.</p>
-<input id="pinInput" type="password" inputmode="numeric" placeholder="Enter admin PIN">
-<button id="unlockBtn" style="width:100%">Unlock Admin Dashboard</button>
+<p class="small">Enter your administrator PIN.</p>
+<input id="pin" type="password" inputmode="numeric" placeholder="Enter PIN">
+<button id="unlock" style="width:100%">Unlock Dashboard</button>
 <div id="loginMessage" class="status hidden"></div>
 </section>
 
 <section id="dashboard" class="hidden">
-
 <div class="panel">
-<h2>Admin Overview</h2>
-<p id="signedInAs" class="small"></p>
-<button id="refreshBtn">Refresh Dashboard</button>
-<button id="signOutBtn" class="secondary">Sign Out</button>
-<div id="pageMessage" class="status hidden"></div>
+<h2>Admin Dashboard</h2>
+<p id="adminEmail" class="small"></p>
+<button id="refresh">Refresh Dashboard</button>
+<button id="logout" class="light">Sign Out</button>
+<div id="message" class="status hidden"></div>
 </div>
 
 <div class="panel">
 <h2>Application Summary</h2>
 <div class="grid">
-<div class="stat">Total Applications<strong id="totalApps">0</strong></div>
-<div class="stat">Pending<strong id="pendingApps">0</strong></div>
-<div class="stat">Approved<strong id="approvedApps">0</strong></div>
+<div class="stat">Total Applications<strong id="total">0</strong></div>
+<div class="stat">Pending<strong id="pending">0</strong></div>
+<div class="stat">Approved<strong id="approved">0</strong></div>
 </div>
 </div>
 
 <div class="panel">
 <h2>Customer Applications</h2>
-<input id="searchInput" placeholder="Search by name, phone, location or project">
-<div id="applicationsList">Loading applications...</div>
+<input id="search" placeholder="Search applications">
+<div id="applications">Loading...</div>
 </div>
 
 <div class="panel">
 <h2>Vodafone Cash Payments</h2>
-<p class="small">Check your Vodafone Cash account before verifying a customer's payment.</p>
-<div id="paymentsList">Loading payments...</div>
+<p class="small">Check your Vodafone Cash account before verifying payments.</p>
+<div id="payments">Loading...</div>
 </div>
-
 </section>
 </main>
 
@@ -91,462 +82,199 @@ button:disabled{opacity:.55;cursor:not-allowed}
 (() => {
 "use strict";
 
-/* SUPABASE CONNECTION */
 const SUPABASE_URL = "https://rpzaszzznbrkjzaaqlel.supabase.co";
-const SUPABASE_KEY = "sb_publishable_avNAOq_QQ3-L9Pznbr7gfQ_W4ZXlX2g";
+const SUPABASE_KEY = "sb_publishable_avNAOq_qQ3-L9Pznbr7gfQ_W4ZXlX2g";
 const ADMIN_PIN = "8505";
 
-/* Clean and validate the project URL before creating the client. */
-function cleanProjectUrl(value) {
-  let cleaned = String(value || "").trim();
-
-  cleaned = cleaned.replace(/\/+$/, "");
-  cleaned = cleaned.replace(/\/rest\/v1$/i, "");
-  cleaned = cleaned.replace(/\/+$/, "");
-
-  const parsed = new URL(cleaned);
-
-  if (parsed.protocol !== "https:" && parsed.hostname !== "localhost") {
-    throw new Error("The Supabase URL must use HTTPS.");
-  }
-
-  if (!parsed.hostname || !parsed.hostname.includes(".")) {
-    throw new Error("The Supabase Project URL is incomplete.");
-  }
-
-  return parsed.origin;
-}
-
+const $ = id => document.getElementById(id);
 let db = null;
-let currentApplications = [];
-let currentPayments = [];
+let apps = [];
+let payments = [];
 
-const el = id => document.getElementById(id);
-
-function showMessage(id, message, type = "") {
-  const box = el(id);
-  box.textContent = message;
-  box.className = "status" + (type ? " " + type : "");
-  box.classList.remove("hidden");
+function message(id,text,type=""){
+  $(id).textContent=text;
+  $(id).className="status "+type;
+  $(id).classList.remove("hidden");
 }
-
-function hideMessage(id) {
-  el(id).classList.add("hidden");
+function hide(id){$(id).classList.add("hidden")}
+function esc(v){
+  return String(v??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[c]);
 }
+function cash(v){return "GH₵ "+Number(v||0).toFixed(2)}
+function date(v){return v?new Date(v).toLocaleString():"Not available"}
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
-}
+function init(){
+  if(db)return db;
+  if(!window.supabase?.createClient)
+    throw new Error("Supabase library did not load. Check your internet connection.");
 
-function money(value) {
-  const amount = Number(value || 0);
-  return "GH₵ " + amount.toFixed(2);
-}
+  const url=SUPABASE_URL.trim().replace(/\/+$/,"").replace(/\/rest\/v1$/i,"");
+  const parsed=new URL(url);
+  if(parsed.protocol!=="https:")throw new Error("Supabase URL must use HTTPS.");
 
-function dateText(value) {
-  if (!value) return "Not available";
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "Not available" : date.toLocaleString();
-}
-
-function getStatus(value) {
-  return String(value || "pending").replaceAll("_", " ");
-}
-
-function setButtonLoading(button, loading, label) {
-  button.disabled = loading;
-  if (loading) {
-    button.dataset.originalText = button.textContent;
-    button.textContent = label || "Please wait...";
-  } else {
-    button.textContent = button.dataset.originalText || label || "Submit";
-  }
-}
-
-/* Create the Supabase client once. */
-function initialiseSupabase() {
-  if (db) return db;
-
-  if (!window.supabase || typeof window.supabase.createClient !== "function") {
-    throw new Error("Supabase could not load. Check your internet connection and reload the page.");
-  }
-
-  const projectUrl = cleanProjectUrl(SUPABASE_URL);
-
-  if (!SUPABASE_KEY || SUPABASE_KEY.includes("PASTE_")) {
-    throw new Error("The Supabase publishable key is missing.");
-  }
-
-  db = window.supabase.createClient(projectUrl, SUPABASE_KEY, {
-    auth: {
-      persistSession: true,
-      autoRefreshToken: true,
-      detectSessionInUrl: true
-    }
+  db=window.supabase.createClient(parsed.origin,SUPABASE_KEY,{
+    auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
   });
-
   return db;
 }
 
-/* PIN unlock and actual Supabase admin verification. */
-async function unlockDashboard() {
-  const button = el("unlockBtn");
-  const enteredPin = el("pinInput").value.trim();
+async function unlock(){
+  $("unlock").disabled=true;
+  hide("loginMessage");
+  try{
+    if($("pin").value.trim()!==ADMIN_PIN)
+      throw new Error("Incorrect PIN.");
 
-  hideMessage("loginMessage");
+    init();
 
-  if (enteredPin !== ADMIN_PIN) {
-    showMessage("loginMessage", "Incorrect PIN. Please try again.", "error");
-    el("pinInput").value = "";
-    return;
-  }
+    const {data,error}=await db.auth.getSession();
+    if(error)throw error;
+    if(!data.session?.user)
+      throw new Error("No signed-in administrator session was found. Sign in to your Supabase admin account in this browser first.");
 
-  setButtonLoading(button, true, "Checking access...");
-
-  try {
-    initialiseSupabase();
-
-    const { data: sessionData, error: sessionError } =
-      await db.auth.getSession();
-
-    if (sessionError) throw sessionError;
-
-    const session = sessionData?.session;
-
-    if (!session?.user) {
-      throw new Error(
-        "No signed-in administrator session was found on this browser. Sign in to your authorized Supabase admin account first, then return to this page."
-      );
-    }
-
-    const { data: profile, error: profileError } = await db
+    const {data:profile,error:profileError}=await db
       .from("profiles")
-      .select("id,full_name,email,role")
-      .eq("id", session.user.id)
+      .select("id,email,full_name,role")
+      .eq("id",data.session.user.id)
       .maybeSingle();
 
-    if (profileError) throw profileError;
+    if(profileError)throw profileError;
+    if(!profile||profile.role!=="admin")
+      throw new Error("This signed-in account does not have the admin role.");
 
-    if (!profile || profile.role !== "admin") {
-      throw new Error("Access denied. This account does not have the admin role.");
-    }
-
-    el("signedInAs").textContent =
-      "Signed in as " + (profile.email || session.user.email || "Administrator");
-
-    el("pinPanel").classList.add("hidden");
-    el("dashboard").classList.remove("hidden");
-
-    await loadDashboard();
-
-  } catch (error) {
-    showMessage(
-      "loginMessage",
-      "Something went wrong: " + (error.message || String(error)),
-      "error"
-    );
-  } finally {
-    setButtonLoading(button, false, "Unlock Admin Dashboard");
-  }
+    $("adminEmail").textContent="Administrator: "+(profile.email||data.session.user.email||"");
+    $("pinPanel").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+    await load();
+  }catch(e){
+    message("loginMessage","Something went wrong: "+(e.message||e),"error");
+  }finally{$("unlock").disabled=false}
 }
 
-/* Load applications and payments. */
-async function loadDashboard() {
-  showMessage("pageMessage", "Refreshing dashboard...");
-
-  try {
-    const [applicationsResult, paymentsResult] = await Promise.all([
-      db.from("applications").select("*").order("created_at", {ascending:false}),
-      db.from("payments")
-        .select("id,application_id,user_id,amount,reference,status,created_at")
-        .order("created_at", {ascending:false})
+async function load(){
+  message("message","Loading dashboard...");
+  try{
+    const [a,p]=await Promise.all([
+      db.from("applications").select("*").order("created_at",{ascending:false}),
+      db.from("payments").select("id,application_id,user_id,amount,reference,status,created_at").order("created_at",{ascending:false})
     ]);
-
-    if (applicationsResult.error) throw applicationsResult.error;
-    if (paymentsResult.error) throw paymentsResult.error;
-
-    currentApplications = applicationsResult.data || [];
-    currentPayments = paymentsResult.data || [];
-
-    renderApplications();
+    if(a.error)throw a.error;
+    if(p.error)throw p.error;
+    apps=a.data||[];
+    payments=p.data||[];
+    renderApps();
     renderPayments();
-    updateStats();
-
-    showMessage("pageMessage", "Dashboard updated successfully.", "good");
-
-  } catch (error) {
-    showMessage(
-      "pageMessage",
-      "Could not load dashboard: " + (error.message || String(error)),
-      "error"
-    );
-  }
+    $("total").textContent=apps.length;
+    $("pending").textContent=apps.filter(x=>["submitted","pending","paid_pending_review"].includes(String(x.status||"").toLowerCase())).length;
+    $("approved").textContent=apps.filter(x=>String(x.status||"").toLowerCase()==="approved").length;
+    message("message","Dashboard updated successfully.","good");
+  }catch(e){message("message","Could not load dashboard: "+(e.message||e),"error")}
 }
 
-function updateStats() {
-  el("totalApps").textContent = currentApplications.length;
+function renderApps(){
+  const term=$("search").value.toLowerCase().trim();
+  const list=apps.filter(a=>[
+    a.full_name,a.applicant_name,a.applicant_phone,a.phone,
+    a.applicant_location,a.location,a.status,a.project_name,
+    a.additional_information
+  ].join(" ").toLowerCase().includes(term));
 
-  el("pendingApps").textContent =
-    currentApplications.filter(a =>
-      ["submitted","pending","paid_pending_review"].includes(
-        String(a.status || "").toLowerCase()
-      )
-    ).length;
+  if(!list.length){$("applications").innerHTML="<p>No applications found.</p>";return}
 
-  el("approvedApps").textContent =
-    currentApplications.filter(a =>
-      String(a.status || "").toLowerCase() === "approved"
-    ).length;
-}
-
-/* Application display and search. */
-function renderApplications() {
-  const search = el("searchInput").value.trim().toLowerCase();
-
-  const filtered = currentApplications.filter(app => {
-    const content = [
-      app.full_name,
-      app.applicant_name,
-      app.applicant_phone,
-      app.phone,
-      app.applicant_location,
-      app.location,
-      app.additional_information,
-      app.status,
-      app.project_name
-    ].join(" ").toLowerCase();
-
-    return content.includes(search);
-  });
-
-  const container = el("applicationsList");
-
-  if (!filtered.length) {
-    container.innerHTML = "<p class='small'>No applications found.</p>";
-    return;
-  }
-
-  container.innerHTML = filtered.map(app => {
-    const projectName =
-      app.project_name || app.project || app.project_id || "Project";
-
-    const customerName =
-      app.full_name || app.applicant_name || "Customer";
-
-    const phone =
-      app.applicant_phone || app.phone || "Not provided";
-
-    const location =
-      app.applicant_location || app.location || "Not provided";
-
-    const status = String(app.status || "submitted").toLowerCase();
-
-    return `
-      <div class="item">
-        <strong>${escapeHTML(projectName)}</strong>
-        <p><b>Applicant:</b> ${escapeHTML(customerName)}</p>
-        <p><b>Customer ID:</b> ${escapeHTML(app.user_id || "Not available")}</p>
-        <p><b>Phone:</b> ${escapeHTML(phone)}</p>
-        <p><b>Location:</b> ${escapeHTML(location)}</p>
-        <p><b>Amount:</b> ${money(app.amount)}</p>
-        <p><b>Quantity:</b> ${escapeHTML(app.quantity ?? "Not specified")}</p>
-        <p><b>Additional information:</b> ${escapeHTML(app.additional_information || "None")}</p>
-        <p><b>Date:</b> ${escapeHTML(dateText(app.created_at))}</p>
-        <p><b>Status:</b> <span class="tag">${escapeHTML(getStatus(status))}</span></p>
-        <button class="success" data-app-action="approve" data-id="${escapeHTML(app.id)}"
-          ${["approved","rejected"].includes(status) ? "disabled" : ""}>Approve</button>
-        <button class="danger" data-app-action="reject" data-id="${escapeHTML(app.id)}"
-          ${["approved","rejected"].includes(status) ? "disabled" : ""}>Reject</button>
-      </div>
-    `;
+  $("applications").innerHTML=list.map(a=>{
+    const s=String(a.status||"submitted").toLowerCase();
+    return `<div class="item">
+      <b>${esc(a.project_name||a.project||a.project_id||"Investment Application")}</b>
+      <p><b>Customer:</b> ${esc(a.full_name||a.applicant_name||"Not provided")}</p>
+      <p><b>Phone:</b> ${esc(a.applicant_phone||a.phone||"Not provided")}</p>
+      <p><b>Location:</b> ${esc(a.applicant_location||a.location||"Not provided")}</p>
+      <p><b>Amount:</b> ${cash(a.amount)}</p>
+      <p><b>Quantity:</b> ${esc(a.quantity??"Not specified")}</p>
+      <p><b>Information:</b> ${esc(a.additional_information||"None")}</p>
+      <p><b>Date:</b> ${esc(date(a.created_at))}</p>
+      <p><b>Status:</b> <span class="tag">${esc(s.replaceAll("_"," "))}</span></p>
+      <button class="green" data-app="approved" data-id="${esc(a.id)}" ${["approved","rejected"].includes(s)?"disabled":""}>Approve</button>
+      <button class="red" data-app="rejected" data-id="${esc(a.id)}" ${["approved","rejected"].includes(s)?"disabled":""}>Reject</button>
+    </div>`;
   }).join("");
 }
 
-/* Approve or reject an application. */
-async function updateApplication(id, status) {
-  const confirmation = confirm(
-    "Are you sure you want to " + status + " this application?"
-  );
-
-  if (!confirmation) return;
-
-  showMessage("pageMessage", "Updating application...");
-
-  try {
-    const { error } = await db
-      .from("applications")
-      .update({status})
-      .eq("id", id);
-
-    if (error) throw error;
-
-    await loadDashboard();
-
-  } catch (error) {
-    showMessage(
-      "pageMessage",
-      "Application update failed: " + (error.message || String(error)),
-      "error"
-    );
-  }
-}
-
-/* Payment display. */
-function renderPayments() {
-  const container = el("paymentsList");
-
-  if (!currentPayments.length) {
-    container.innerHTML = "<p class='small'>No payment records found.</p>";
-    return;
-  }
-
-  container.innerHTML = currentPayments.map(payment => {
-    const status = String(payment.status || "pending").toLowerCase();
-
-    return `
-      <div class="item">
-        <p><b>Payment ID:</b> ${escapeHTML(payment.id)}</p>
-        <p><b>Application ID:</b> ${escapeHTML(payment.application_id || "Not linked")}</p>
-        <p><b>Customer ID:</b> ${escapeHTML(payment.user_id || "Not available")}</p>
-        <p><b>Amount:</b> ${money(payment.amount)}</p>
-        <p><b>Payment reference:</b> ${escapeHTML(payment.reference || "Not provided")}</p>
-        <p><b>Date:</b> ${escapeHTML(dateText(payment.created_at))}</p>
-        <p><b>Status:</b> <span class="tag">${escapeHTML(getStatus(status))}</span></p>
-        <button class="success" data-payment-action="verify" data-id="${escapeHTML(payment.id)}"
-          ${status === "verified" || status === "rejected" ? "disabled" : ""}>Verify Payment</button>
-        <button class="danger" data-payment-action="reject" data-id="${escapeHTML(payment.id)}"
-          ${status === "verified" || status === "rejected" ? "disabled" : ""}>Reject Payment</button>
-      </div>
-    `;
+function renderPayments(){
+  if(!payments.length){$("payments").innerHTML="<p>No payment records found.</p>";return}
+  $("payments").innerHTML=payments.map(p=>{
+    const s=String(p.status||"pending").toLowerCase();
+    return `<div class="item">
+      <p><b>Payment ID:</b> ${esc(p.id)}</p>
+      <p><b>Application ID:</b> ${esc(p.application_id||"Not linked")}</p>
+      <p><b>Amount:</b> ${cash(p.amount)}</p>
+      <p><b>Reference:</b> ${esc(p.reference||"Not provided")}</p>
+      <p><b>Date:</b> ${esc(date(p.created_at))}</p>
+      <p><b>Status:</b> <span class="tag">${esc(s.replaceAll("_"," "))}</span></p>
+      <button class="green" data-payment="verified" data-id="${esc(p.id)}" ${["verified","rejected"].includes(s)?"disabled":""}>Verify Payment</button>
+      <button class="red" data-payment="rejected" data-id="${esc(p.id)}" ${["verified","rejected"].includes(s)?"disabled":""}>Reject Payment</button>
+    </div>`;
   }).join("");
 }
 
-/* Verify payment, then update application to paid_pending_review.
-   This does not automatically approve the application. */
-async function updatePayment(id, status) {
-  const payment = currentPayments.find(p => String(p.id) === String(id));
-  if (!payment) return;
-
-  const instruction = status === "verified"
-    ? "Confirm that you have checked your Vodafone Cash account and received this payment."
-    : "Are you sure you want to reject this payment?";
-
-  if (!confirm(instruction)) return;
-
-  showMessage("pageMessage", "Updating payment...");
-
-  try {
-    const { error: paymentError } = await db
-      .from("payments")
-      .update({status})
-      .eq("id", id);
-
-    if (paymentError) throw paymentError;
-
-    if (status === "verified" && payment.application_id) {
-      const { data: application, error: readError } = await db
-        .from("applications")
-        .select("id,status")
-        .eq("id", payment.application_id)
-        .maybeSingle();
-
-      if (readError) {
-        await loadDashboard();
-        throw new Error(
-          "Payment was verified, but the application could not be checked: " +
-          readError.message
-        );
-      }
-
-      if (application &&
-          !["approved","rejected"].includes(String(application.status || "").toLowerCase())) {
-        const { error: appError } = await db
-          .from("applications")
-          .update({status:"paid_pending_review"})
-          .eq("id", payment.application_id);
-
-        if (appError) {
-          await loadDashboard();
-          throw new Error(
-            "Payment was verified, but the application status could not be updated: " +
-            appError.message
-          );
-        }
-      }
-    }
-
-    await loadDashboard();
-
-  } catch (error) {
-    showMessage(
-      "pageMessage",
-      "Payment update issue: " + (error.message || String(error)),
-      "error"
-    );
-  }
+async function appAction(id,status){
+  if(!confirm("Are you sure you want to "+status+" this application?"))return;
+  try{
+    const {error}=await db.from("applications").update({status}).eq("id",id);
+    if(error)throw error;
+    await load();
+  }catch(e){message("message","Application update failed: "+e.message,"error")}
 }
 
-/* Button event handling. */
-el("unlockBtn").addEventListener("click", unlockDashboard);
+async function paymentAction(id,status){
+  const p=payments.find(x=>String(x.id)===String(id));
+  if(!p)return;
+  if(!confirm(status==="verified"?"Only continue if you have confirmed the money arrived in your Vodafone Cash account.":"Reject this payment?"))return;
+  try{
+    const {error}=await db.from("payments").update({status}).eq("id",id);
+    if(error)throw error;
 
-el("pinInput").addEventListener("keydown", event => {
-  if (event.key === "Enter") unlockDashboard();
-});
+    if(status==="verified"&&p.application_id){
+      const {data:a,error:readError}=await db.from("applications")
+        .select("id,status").eq("id",p.application_id).maybeSingle();
+      if(readError)throw new Error("Payment verified, but application could not be checked: "+readError.message);
 
-el("refreshBtn").addEventListener("click", loadDashboard);
-
-el("searchInput").addEventListener("input", renderApplications);
-
-el("applicationsList").addEventListener("click", event => {
-  const button = event.target.closest("button[data-app-action]");
-  if (!button) return;
-
-  updateApplication(
-    button.dataset.id,
-    button.dataset.appAction === "approve" ? "approved" : "rejected"
-  );
-});
-
-el("paymentsList").addEventListener("click", event => {
-  const button = event.target.closest("button[data-payment-action]");
-  if (!button) return;
-
-  updatePayment(
-    button.dataset.id,
-    button.dataset.paymentAction === "verify" ? "verified" : "rejected"
-  );
-});
-
-el("signOutBtn").addEventListener("click", async () => {
-  if (!confirm("Sign out of the administrator session?")) return;
-
-  try {
-    if (db) {
-      const {error} = await db.auth.signOut();
-      if (error) throw error;
+      if(a&&!["approved","rejected"].includes(String(a.status||"").toLowerCase())){
+        const {error:appError}=await db.from("applications")
+          .update({status:"paid_pending_review"}).eq("id",p.application_id);
+        if(appError)throw new Error("Payment verified, but application status update failed: "+appError.message);
+      }
     }
+    await load();
+  }catch(e){message("message","Payment update issue: "+e.message,"error");await load()}
+}
 
-    el("dashboard").classList.add("hidden");
-    el("pinPanel").classList.remove("hidden");
-    el("pinInput").value = "";
-    hideMessage("loginMessage");
-    showMessage("loginMessage", "Signed out successfully.", "good");
+$("unlock").addEventListener("click",unlock);
+$("pin").addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
+$("refresh").addEventListener("click",load);
+$("search").addEventListener("input",renderApps);
 
-  } catch (error) {
-    showMessage(
-      "pageMessage",
-      "Sign out failed: " + (error.message || String(error)),
-      "error"
-    );
-  }
+$("applications").addEventListener("click",e=>{
+  const b=e.target.closest("[data-app]");
+  if(b)appAction(b.dataset.id,b.dataset.app);
+});
+$("payments").addEventListener("click",e=>{
+  const b=e.target.closest("[data-payment]");
+  if(b)paymentAction(b.dataset.id,b.dataset.payment);
 });
 
+$("logout").addEventListener("click",async()=>{
+  if(!confirm("Sign out?"))return;
+  try{
+    const {error}=await db.auth.signOut();
+    if(error)throw error;
+    $("dashboard").classList.add("hidden");
+    $("pinPanel").classList.remove("hidden");
+    $("pin").value="";
+    message("loginMessage","Signed out successfully.","good");
+  }catch(e){message("message","Sign out failed: "+e.message,"error")}
+});
 })();
 </script>
 </body>
